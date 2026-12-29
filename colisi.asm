@@ -43,9 +43,6 @@ MACRO_COLISION_ALIEN_JUGADOR MACRO alien_x, alien_y, alien_ancho
     ; COLISIÓN DETECTADA
     mov jugador_vivo, 0         ; Marcar jugador como muerto
     dec jugador_vidas           ; Restar una vida
-    mov bx, puntaje_total       ; Guardar puntaje en global
-    mov puntaje_global, bx
-    mov puntaje_total, 0        ; Reiniciar puntaje actual
     call control_vidas_pantalla ; Actualizar pantalla de vidas
     
     jmp fin_macro_colision

@@ -407,7 +407,8 @@ mostrar_game_over:
     mov ax, 0013h
     int 10h
 
-    mov ax, puntaje_global
+    mov ax, puntaje_total
+    mov puntaje_global, ax
     call actualizar_top_3
     call MENU_GAMEOVER          ; Mostrar menú y esperar selección
     
@@ -416,12 +417,12 @@ mostrar_game_over:
     je reiniciar_juego          ; Reintentar (volver al juego)
     
     cmp opcion_seleccionada, 1
-    je volver_menu              ; Menú principal
+    je volver_menu_sin_guardar  ; Ya se guardó al entrar al Game Over
     
     cmp opcion_seleccionada, 2
     je salir_juego              ; Salir
     
-    jmp volver_menu
+    jmp volver_menu_sin_guardar
   
 reiniciar_juego:              
     mov ax, 0003h               ; Limpiar pantalla
@@ -491,8 +492,12 @@ mostrar_ranking:
     jmp principal
 
 volver_menu:
+    mov ax, puntaje_total
     call actualizar_top_3
+
+volver_menu_sin_guardar:
     mov puntaje_total,0
+    mov puntaje_global,0
     mov ax, 0003h               ; Limpiar pantalla
     int 10h
     jmp principal
@@ -1359,9 +1364,6 @@ verificar_colision_jugador PROC
     ; Limpiar la pila antes de salir
     mov jugador_vivo, 0
     dec jugador_vidas
-    mov bx, puntaje_total
-    mov puntaje_global, bx
-    mov puntaje_total, 0
     mov bala_alien_activa, 0
     call control_vidas_pantalla
     jmp no_colision_jugador
