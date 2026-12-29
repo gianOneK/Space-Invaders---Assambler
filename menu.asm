@@ -11,15 +11,15 @@
 DIBUJAR_BORDE MACRO x1, y1, x2, y2, color
     LOCAL linea_superior, linea_inferior, loop_linea_inf, linea_izq
     LOCAL loop_linea_izq, linea_der, loop_linea_der, fin_borde
-    
+
     push ax
     push cx
     push dx
-    
+
     mov ah, 0Ch
     mov al, color
     mov bh, 0
-    
+
     ; Línea superior (Y = y1, X desde x1 hasta x2)
     mov dx, y1
     mov cx, x1
@@ -29,7 +29,7 @@ linea_superior:
     int 10h
     inc cx
     jmp linea_superior
-    
+
     ; Línea inferior (Y = y2, X desde x1 hasta x2)
 linea_inferior:
     mov dx, y2
@@ -40,7 +40,7 @@ loop_linea_inf:
     int 10h
     inc cx
     jmp loop_linea_inf
-    
+
     ; Línea izquierda (X = x1, Y desde y1 hasta y2)
 linea_izq:
     mov cx, x1
@@ -51,7 +51,7 @@ loop_linea_izq:
     int 10h
     inc dx
     jmp loop_linea_izq
-    
+
     ; Línea derecha (X = x2, Y desde y1 hasta y2)
 linea_der:
     mov cx, x2
@@ -62,7 +62,7 @@ loop_linea_der:
     int 10h
     inc dx
     jmp loop_linea_der
-    
+
 fin_borde:
     pop dx
     pop cx
@@ -120,28 +120,28 @@ ENDM
 DIBUJAR_L MACRO pos_x, pos_y, color, escala
 
 ; Columna Vertical 1
-; y1 
+; y1
 mov ax, 0
 mov cx, escala
 mul cx
 mov cx, ax
 add cx, pos_y
 
-; y2 
+; y2
 mov ax, 6
 mov si, escala
 mul si
 mov si, ax
 add si, pos_y
 
-; x1 
+; x1
 mov ax, 0
 mov di, escala
 mul di
 mov di, ax
 add di, pos_x
 
-; x2 
+; x2
 mov ax, 1
 mov bx, escala
 mul bx
@@ -161,14 +161,14 @@ mul cx
 mov cx, ax
 add cx, pos_y
 
-; y2 
+; y2
 mov ax, 6
 mov si, escala
 mul si
 mov si, ax
 add si, pos_y
 
-; x1 
+; x1
 mov ax, 0
 mov di, escala
 mul di
@@ -190,30 +190,30 @@ ENDM
 
 DIBUJAR_M MACRO pos_x, pos_y, color, escala
 
-; Columna Izquierda 
+; Columna Izquierda
 
-; y1 
+; y1
 mov ax, 0
 mov cx, escala
 mul cx
 mov cx, ax
 add cx, pos_y
 
-; y2 
+; y2
 mov ax, 6
 mov si, escala
 mul si
 mov si, ax
 add si, pos_y
 
-; x1 
+; x1
 mov ax, 0
 mov di, escala
 mul di
 mov di, ax
 add di, pos_x
 
-; x2 
+; x2
 mov ax, 1
 mov bx, escala
 mul bx
@@ -225,7 +225,7 @@ call DibujarQuad
 
 
 
-; Pico izquierdo 
+; Pico izquierdo
 
 ; y1
 mov ax, 1
@@ -234,21 +234,21 @@ mul cx
 mov cx, ax
 add cx, pos_y
 
-; y2 
+; y2
 mov ax, 2
 mov si, escala
 mul si
 mov si, ax
 add si, pos_y
 
-; x1 
+; x1
 mov ax, 1
 mov di, escala
 mul di
 mov di, ax
 add di, pos_x
 
-; x2 
+; x2
 mov ax, 2
 mov bx, escala
 mul bx
@@ -262,28 +262,28 @@ call DibujarQuad
 
 ; Pico central (x=2, y=0-1)
 
-; y1 
+; y1
 mov ax, 2
 mov cx, escala
 mul cx
 mov cx, ax
 add cx, pos_y
 
-; y2 
+; y2
 mov ax, 3
 mov si, escala
 mul si
 mov si, ax
 add si, pos_y
 
-; x1 
+; x1
 mov ax, 2
 mov di, escala
 mul di
 mov di, ax
 add di, pos_x
 
-; x2 
+; x2
 mov ax, 3
 mov bx, escala
 mul bx
@@ -294,16 +294,16 @@ mov al, color
 call DibujarQuad
 
 
-; Pico derecho 
+; Pico derecho
 
-; y1 
+; y1
 mov ax, 1
 mov cx, escala
 mul cx
 mov cx, ax
 add cx, pos_y
 
-; y2 
+; y2
 mov ax, 2
 mov si, escala
 mul si
@@ -317,7 +317,7 @@ mul di
 mov di, ax
 add di, pos_x
 
-; x2 
+; x2
 mov ax, 4
 mov bx, escala
 mul bx
@@ -329,16 +329,16 @@ call DibujarQuad
 
 
 
-; Columna Derecha 
+; Columna Derecha
 
-; y1 
+; y1
 mov ax, 0
 mov cx, escala
 mul cx
 mov cx, ax
 add cx, pos_y
 
-; y2 
+; y2
 mov ax, 6
 mov si, escala
 mul si
@@ -352,7 +352,7 @@ mul di
 mov di, ax
 add di, pos_x
 
-; x2 
+; x2
 mov ax, 5
 mov bx, escala
 mul bx
@@ -366,8 +366,8 @@ ENDM
 
 DIBUJAR_S MACRO pos_x, pos_y, color, escala
 
-; Fila 1: 
-; y1 
+; Fila 1:
+; y1
 mov ax, 0
 mov cx, escala
 mul cx
@@ -388,7 +388,7 @@ mul di
 mov di, ax
 add di, pos_x
 
-; x2 
+; x2
 mov ax, 20
 mov bx, escala
 mul bx
@@ -399,9 +399,9 @@ mov al, color
 call DibujarQuad
 
 
-; Fila 2 
+; Fila 2
 
-; y1 
+; y1
 mov ax, 4
 mov cx, escala
 mul cx
@@ -1696,25 +1696,25 @@ DIBUJAR_V_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 5
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 0
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 1
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
     mov al, color
     call DibujarQuad
 
@@ -1723,25 +1723,25 @@ DIBUJAR_V_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 5
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 3
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 4
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
     mov al, color
     call DibujarQuad
 
@@ -1750,25 +1750,25 @@ DIBUJAR_V_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 6
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 1
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 3
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
  mov al, color
     call DibujarQuad
 
@@ -1784,25 +1784,25 @@ DIBUJAR_V MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 7
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 0
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 2
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
     mov al, color
     call DibujarQuad
 
@@ -1811,25 +1811,25 @@ DIBUJAR_V MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 7
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 4
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 6
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
     mov al, color
     call DibujarQuad
 
@@ -1839,25 +1839,25 @@ DIBUJAR_V MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 8
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 1
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 5
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
  mov al, color
     call DibujarQuad
 
@@ -1867,25 +1867,25 @@ DIBUJAR_V MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 9
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 2
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 4
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
     mov al, color
     call DibujarQuad
 
@@ -1905,25 +1905,25 @@ DIBUJAR_J_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 1
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 0
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 4
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
   mov al, color
     call DibujarQuad
 
@@ -1933,25 +1933,25 @@ DIBUJAR_J_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 5
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 3
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 4
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
  mov al, color
     call DibujarQuad
 
@@ -1961,25 +1961,25 @@ DIBUJAR_J_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 5
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 0
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 1
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
     mov al, color
     call DibujarQuad
 
@@ -1989,32 +1989,32 @@ DIBUJAR_J_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 6
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 1
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 3
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
     mov al, color
     call DibujarQuad
 
 ENDM
 
 ; ---------------------------
-; LETRA O 
+; LETRA O
 ; ---------------------------
 DIBUJAR_O_PE MACRO pos_x, pos_y, color, escala
     ; Fila 1
@@ -2023,25 +2023,25 @@ DIBUJAR_O_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 1
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 1
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 3
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
    mov al, color
     call DibujarQuad
 
@@ -2051,25 +2051,25 @@ DIBUJAR_O_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 5
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 0
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 1
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
      mov al, color
     call DibujarQuad
 
@@ -2079,25 +2079,25 @@ DIBUJAR_O_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 5
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 3
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 4
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
    mov al, color
     call DibujarQuad
 
@@ -2107,25 +2107,25 @@ DIBUJAR_O_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 6
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 1
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 3
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
  mov al, color
     call DibujarQuad
 
@@ -2134,7 +2134,7 @@ ENDM
 
 
 ; ---------------------------
-; LETRA U 
+; LETRA U
 ; ---------------------------
 
 DIBUJAR_U_PE MACRO pos_x, pos_y, color, escala
@@ -2144,25 +2144,25 @@ DIBUJAR_U_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 6
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 0
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 1
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
     mov al, color
     call DibujarQuad
 
@@ -2172,25 +2172,25 @@ DIBUJAR_U_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 6
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 3
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 4
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
     mov al, color
     call DibujarQuad
 
@@ -2200,25 +2200,25 @@ DIBUJAR_U_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 6
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 1
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 3
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
     mov al, color
     call DibujarQuad
 
@@ -2228,31 +2228,31 @@ ENDM
 ; (basada en la forma clásica; convertida a 2x2)
 ; ---------------------------
 DIBUJAR_G_PE MACRO pos_x, pos_y, color, escala
-    ; Fila 1 
+    ; Fila 1
     ;y1
     mov ax, 0
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 1
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 1
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 3
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
     mov al, color
     call DibujarQuad
 
@@ -2262,25 +2262,25 @@ DIBUJAR_G_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 3
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 2
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 3
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
     mov al, color
     call DibujarQuad
 
@@ -2290,25 +2290,25 @@ DIBUJAR_G_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 5
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 0
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 1
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
      mov al, color
     call DibujarQuad
 
@@ -2318,25 +2318,25 @@ DIBUJAR_G_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 6
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 3
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 4
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
  mov al, color
     call DibujarQuad
 
@@ -2346,25 +2346,25 @@ DIBUJAR_G_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 6
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 1
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 4
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
     mov al, color
     call DibujarQuad
 
@@ -2380,25 +2380,25 @@ DIBUJAR_A_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 1
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 1
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 3
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
     mov al, color
     call DibujarQuad
 
@@ -2408,25 +2408,25 @@ DIBUJAR_A_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 6
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 0
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 1
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
    mov al, color
     call DibujarQuad
 
@@ -2436,60 +2436,60 @@ DIBUJAR_A_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 6
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 3
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 4
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
      mov al, color
     call DibujarQuad
 
-    ; Fila 4 
+    ; Fila 4
     ;y1
     mov ax, 3
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 4
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 1
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 3
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
      mov al, color
     call DibujarQuad
 
 ENDM
 
 ; ---------------------------
-; LETRA R 
+; LETRA R
 ; ---------------------------
 DIBUJAR_R_PE MACRO pos_x, pos_y, color, escala
     ; Fila 1 (top horizontal)
@@ -2498,81 +2498,81 @@ DIBUJAR_R_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 1
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 0
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 3
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
     mov al, color
     call DibujarQuad
 
-    ; Fila 2 
+    ; Fila 2
     ;y1
     mov ax, 1
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 3
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 3
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 4
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
     mov al, color
     call DibujarQuad
 
-    ; Columna 
+    ; Columna
     ;y1
     mov ax, 1
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 6
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 0
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 1
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
      mov al, color
     call DibujarQuad
 
@@ -2582,81 +2582,81 @@ DIBUJAR_R_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 3
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 3
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 4
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
    mov al, color
     call DibujarQuad
 
-    ; Fila 4 
+    ; Fila 4
     ;y1
     mov ax, 3
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 4
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 1
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 3
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
    mov al, color
     call DibujarQuad
-   
+
     ; Fila 5
     ;y1
     mov ax, 4
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 5
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 2
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 3
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
        mov al, color
     call DibujarQuad
 
@@ -2666,25 +2666,25 @@ DIBUJAR_R_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 6
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 3
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 4
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
       mov al, color
     call DibujarQuad
 
@@ -2697,81 +2697,81 @@ DIBUJAR_P_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 1
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 0
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 3
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
    mov al, color
     call DibujarQuad
 
-    ; Fila 2 
+    ; Fila 2
     ;y1
     mov ax, 1
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 3
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 3
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 4
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
    mov al, color
     call DibujarQuad
 
-    ; Columna 
+    ; Columna
     ;y1
     mov ax, 1
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 6
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 0
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 1
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
      mov al, color
     call DibujarQuad
 
@@ -2781,53 +2781,53 @@ DIBUJAR_P_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 3
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 3
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 4
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
      mov al, color
     call DibujarQuad
 
-    ; Fila 4 
+    ; Fila 4
     ;y1
     mov ax, 3
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 4
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 1
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 3
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
       mov al, color
     call DibujarQuad
 
@@ -2843,53 +2843,53 @@ DIBUJAR_D_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 1
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 0
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 3
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
      mov al, color
     call DibujarQuad
-    
+
     ;Columna 1
     ;y1
     mov ax, 1
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 5
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 0
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 1
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
      mov al, color
     call DibujarQuad
 
@@ -2899,53 +2899,53 @@ DIBUJAR_D_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 5
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 3
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 4
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
      mov al, color
     call DibujarQuad
-    
+
     ;Fila inferior
     ;y1
     mov ax, 5
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 6
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 0
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 3
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
     mov al, color
     call DibujarQuad
 
@@ -2961,25 +2961,25 @@ DIBUJAR_I_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 1
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 0
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 3
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
       mov al, color
     call DibujarQuad
 
@@ -2989,25 +2989,25 @@ DIBUJAR_I_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 6
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 1
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 2
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
      mov al, color
     call DibujarQuad
 
@@ -3017,25 +3017,25 @@ DIBUJAR_I_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 6
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 0
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 3
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
       mov al, color
     call DibujarQuad
 
@@ -3052,25 +3052,25 @@ DIBUJAR_S_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 1
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 1
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 3
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
      mov al, color
     call DibujarQuad
 
@@ -3080,25 +3080,25 @@ DIBUJAR_S_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 2
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 0
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 1
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
   mov al, color
     call DibujarQuad
 
@@ -3107,25 +3107,25 @@ DIBUJAR_S_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 2
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 3
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 4
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
   mov al, color
     call DibujarQuad
 
@@ -3135,25 +3135,25 @@ DIBUJAR_S_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 3
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 1
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 2
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
   mov al, color
     call DibujarQuad
 
@@ -3163,25 +3163,25 @@ DIBUJAR_S_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 4
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 2
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 3
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
     mov al, color
     call DibujarQuad
 
@@ -3191,25 +3191,25 @@ DIBUJAR_S_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 5
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 0
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 1
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
   mov al, color
     call DibujarQuad
 
@@ -3218,25 +3218,25 @@ DIBUJAR_S_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 5
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 3
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 4
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
    mov al, color
     call DibujarQuad
 
@@ -3246,25 +3246,25 @@ DIBUJAR_S_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 6
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 1
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 3
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
       mov al, color
     call DibujarQuad
 
@@ -3275,31 +3275,31 @@ ENDM
 ; (convertida a 2x2)
 ; ---------------------------
 DIBUJAR_E_PE MACRO pos_x, pos_y, color, escala
-    ; Fila 1 
+    ; Fila 1
     ;y1
     mov ax, 0
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 1
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 0
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 4
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
      mov al, color
     call DibujarQuad
 
@@ -3309,53 +3309,53 @@ DIBUJAR_E_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 6
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 0
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 1
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
       mov al, color
     call DibujarQuad
-    
+
     ;Fila 3
     ;y1
     mov ax, 2
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 3
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 0
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 3
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
       mov al, color
     call DibujarQuad
 
@@ -3365,25 +3365,25 @@ DIBUJAR_E_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 6
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 0
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 4
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
     mov al, color
     call DibujarQuad
 
@@ -3394,31 +3394,31 @@ ENDM
 ; (convertida a 2x2)
 ; ---------------------------
 DIBUJAR_N_PE MACRO pos_x, pos_y, color, escala
-    ; Columna 1 
+    ; Columna 1
     ;y1
     mov ax, 0
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 6
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 0
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 1
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
       mov al, color
     call DibujarQuad
 
@@ -3428,25 +3428,25 @@ DIBUJAR_N_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 6
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 3
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 4
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
      mov al, color
     call DibujarQuad
 
@@ -3456,25 +3456,25 @@ DIBUJAR_N_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 2
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 1
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 2
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
       mov al, color
     call DibujarQuad
 
@@ -3483,25 +3483,25 @@ DIBUJAR_N_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 3
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 2
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 3
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
       mov al, color
     call DibujarQuad
 
@@ -3517,53 +3517,53 @@ DIBUJAR_N_TILDE_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, -1
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 1
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 3
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
       mov al, color
     call DibujarQuad
-    
-    ; Columna 1 
+
+    ; Columna 1
     ;y1
     mov ax, 0
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 6
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 0
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 1
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
       mov al, color
     call DibujarQuad
 
@@ -3573,25 +3573,25 @@ DIBUJAR_N_TILDE_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 6
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 3
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 4
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
      mov al, color
     call DibujarQuad
 
@@ -3601,25 +3601,25 @@ DIBUJAR_N_TILDE_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 2
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 1
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 2
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
     mov al, color
     call DibujarQuad
 
@@ -3628,25 +3628,25 @@ DIBUJAR_N_TILDE_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 3
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 2
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 3
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
     mov al, color
     call DibujarQuad
 
@@ -3662,53 +3662,53 @@ DIBUJAR_T_PE MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 1
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 0
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 3
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
     mov al, color
     call DibujarQuad
-    
-    ; Columna 1 
+
+    ; Columna 1
     ;y1
     mov ax, 0
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 6
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 1
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 2
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
     mov al, color
     call DibujarQuad
 
@@ -3722,13 +3722,13 @@ DibujarQuad PROC NEAR
     push cx
     push dx
     push si
-    mov [y1], cx        
-    mov [y2], SI        
-    mov [x1], di    
-    mov [x2], bx        
-    mov [col],al 
+    mov [y1], cx
+    mov [y2], SI
+    mov [x1], di
+    mov [x2], bx
+    mov [col],al
 
-    DIBUJAR_CUADRILATERO [x1], [y1], [x2], [y2], [col] 
+    DIBUJAR_CUADRILATERO [x1], [y1], [x2], [y2], [col]
 
     pop si
     pop dx
@@ -3744,7 +3744,7 @@ DibujarQuad ENDP
 ;           ¨SPACE  INVADERS"
 ; ==========================================
 DIBUJAR_TITULO MACRO pos_x, pos_y, color
-    
+
     DIBUJAR_S (pos_x- 4), pos_y, color,1
     DIBUJAR_P (pos_x+26), pos_y, color,1
     DIBUJAR_A (pos_x+56), pos_y, color,1
@@ -3766,9 +3766,9 @@ ENDM
 ; MACRO: DIBUJAR OPCIONES
 ; "JUGAR - DISEÑO - PUNTAJES"
 ; ==========================================
-DIBUJAR_OPCIONES MACRO pos_x, pos_y, color    
+DIBUJAR_OPCIONES MACRO pos_x, pos_y, color
 
-    
+
     DIBUJAR_J_PE (pos_x), (pos_y), color,2
     DIBUJAR_U_PE (pos_x+10), (pos_y), color,2
     DIBUJAR_G_PE (pos_x+20), (pos_y), color,2
@@ -3796,7 +3796,7 @@ ENDM
 
 
 
-DIBUJAR_PUNTERO MACRO pos_x, pos_y, color 
+DIBUJAR_PUNTERO MACRO pos_x, pos_y, color
     ; ----- Cuadrilátero 1 -----
 
     mov di, pos_x
@@ -3842,7 +3842,7 @@ ENDM
 MENU_PRINCIPAL MACRO opcion_menu
     LOCAL esperar_menu, mover_arriba, mover_abajo
     LOCAL opcion_salir_menu, confirmar_opcion
-    LOCAL fin_menu_principal, arriba_2, arriba_3, abajo_1, abajo_2 
+    LOCAL fin_menu_principal, arriba_2, arriba_3, abajo_1, abajo_2
 
 
     push bx
@@ -3851,12 +3851,12 @@ MENU_PRINCIPAL MACRO opcion_menu
 
     mov ax, 0013h
     int 10h
-    
+
     mov dx, opcion_menu
 
     ; DIBUJAR TÍTULO Y OPCIONES
-    DIBUJAR_TITULO   90, 40, 10 
-    DIBUJAR_OPCIONES 140, 125, 15  
+    DIBUJAR_TITULO   90, 40, 10
+    DIBUJAR_OPCIONES 140, 125, 15
 
     ; ===== CONFIGURAR PUNTERO =====
     mov dx, 1
@@ -3931,7 +3931,7 @@ arriba_3:
 
 
 ; ===== MOVER PUNTERO ABAJO =====
-mover_abajo: 
+mover_abajo:
     cmp dx, 1
     je abajo_1           ; Si es 1, ir a abajo_1
 
@@ -3996,7 +3996,7 @@ ENDM
 
 
 ; ==========================================
-; DIBUJAR PUNTERO 
+; DIBUJAR PUNTERO
 ; ==========================================
 
 DIBUJAR_PUNTERO_PROC PROC NEAR
@@ -4005,7 +4005,7 @@ DIBUJAR_PUNTERO_PROC PROC NEAR
     mov x_au, ax
     mov y_au, cx
     DIBUJAR_PUNTERO [x_au], [y_au], 15
-    pop cx 
+    pop cx
     pop ax
     ret
 DIBUJAR_PUNTERO_PROC ENDP
@@ -4016,8 +4016,8 @@ BORRAR_PUNTERO_PROC PROC NEAR
     mov x_au, ax
     mov y_au, cx
     DIBUJAR_PUNTERO [x_au], [y_au], 0
-   
-    pop cx 
+
+    pop cx
     pop ax
     ret
 BORRAR_PUNTERO_PROC ENDP
@@ -4027,17 +4027,17 @@ BORRAR_PUNTERO_PROC ENDP
 ; MENU GAME OVER
 ; ==========================================
 MENU_GAMEOVER PROC NEAR
-    
+
     push ax
     push bx
     push cx
     push dx
-    
-    mov opcion_seleccionada, 0
-    
+
+    mov menu.opcion_seleccionada, 0
+
     mov ax, 0003h
-    int 10h     
-    
+    int 10h
+
     mov ax, 0013h
     int 10h
 
@@ -4052,9 +4052,9 @@ MENU_GAMEOVER PROC NEAR
     DIBUJAR_E_PE 162, 65, 15, 6
     DIBUJAR_R 192, 65, 15, 1
 
-    mov ax, puntaje_global    
+    mov ax, score.puntaje_global
     DIGITOS_PUNTAJES ax
-    DIBUJAR_PUNTAJE digito_1, digito_2, digito_3, digito_4, digito_5, 130, 115
+    DIBUJAR_PUNTAJE score.digito_1, score.digito_2, score.digito_3, score.digito_4, score.digito_5, 130, 115
 
     ; Dibujar opciones
 
@@ -4077,7 +4077,7 @@ MENU_GAMEOVER PROC NEAR
 
     ; ===== CONFIGURAR PUNTERO INICIAL =====
     mov dx, 0  ; 0=Reintentar (posición inicial)
-    
+
     mov ax, 125
     mov cx, 145
     call DIBUJAR_PUNTERO_PROC
@@ -4086,20 +4086,20 @@ bucle_menu_go:
     ; Esperar entrada del usuario
     mov ah, 00h
     int 16h
-    
-    
+
+
     ; Flecha arriba
     cmp ah, 48h
     je mover_arriba_go
-    
+
     ; Flecha abajo
     cmp ah, 50h
     je mover_abajo_go
-    
+
     ; ENTER
     cmp ah, 1Ch
     je seleccionar_opcion_go
-    
+
     jmp bucle_menu_go
 
 
@@ -4114,16 +4114,16 @@ mover_arriba_go:
 
     cmp dx, 2
     je arriba_3_go        ; Si es 2, ir a arriba_3
-     
+
     jmp bucle_menu_go
 
 arriba_2_go:
-    ; Borrar puntero en posición 1 
+    ; Borrar puntero en posición 1
     mov ax, 125
     mov cx, 165
     call BORRAR_PUNTERO_PROC
 
-    ; Dibujar puntero en posición 0 
+    ; Dibujar puntero en posición 0
     mov ax, 125
     mov cx, 145
     call DIBUJAR_PUNTERO_PROC
@@ -4190,10 +4190,10 @@ abajo_2_go:
 seleccionar_opcion_go:
     ; Guardar la opción seleccionada en DL para devolverla
     mov al, dl
-    mov opcion_seleccionada, al
-    
-    mov puntaje_total, 0
-    mov jugador_vidas, 3
+    mov menu.opcion_seleccionada, al
+
+    mov score.puntaje_total, 0
+    mov player.jugador_vidas, 3
     jmp fin_menu_go
 
 

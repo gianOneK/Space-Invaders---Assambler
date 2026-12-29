@@ -4,11 +4,11 @@ DIBUJAR_ALIEN MACRO alien_x, alien_y
     push ax
     push cx
     push dx
-    
+
     mov ah, 0Ch
-    mov al, 09h      
+    mov al, 09h
     mov bh, 0
- 
+
     ; Fila 1
     mov cx, alien_x
     add cx, 5
@@ -21,7 +21,7 @@ DIBUJAR_ALIEN MACRO alien_x, alien_y
     mov dx, alien_y
     add dx, 1
     int 10h
-    
+
     mov cx, alien_x
     add cx, 4
     int 10h
@@ -37,7 +37,7 @@ DIBUJAR_ALIEN MACRO alien_x, alien_y
     mov cx, alien_x
     add cx, 7
     int 10h
-    
+
     ; Fila 3
     mov cx, alien_x
     add cx, 2
@@ -47,18 +47,18 @@ DIBUJAR_ALIEN MACRO alien_x, alien_y
     mov cx, alien_x
     add cx, 3
     int 10h
-    
+
     mov cx, alien_x
     add cx, 5
     int 10h
-    
+
     mov cx, alien_x
     add cx, 7
     int 10h
     mov cx, alien_x
     add cx, 8
     int 10h
-      
+
     ;Fila 4
     mov cx, alien_x
     add cx, 2
@@ -103,7 +103,7 @@ DIBUJAR_ALIEN MACRO alien_x, alien_y
     mov dx, alien_y
     add dx, 6
     int 10h
- 
+
     mov cx, alien_x
     add cx, 7
     int 10h
@@ -114,7 +114,7 @@ DIBUJAR_ALIEN MACRO alien_x, alien_y
     mov dx, alien_y
     add dx, 5
     int 10h
- 
+
     mov cx, alien_x
     add cx, 8
     int 10h
@@ -128,16 +128,16 @@ DIBUJAR_ALIEN2 MACRO alien_x, alien_y
     push ax
     push cx
     push dx
-    
+
     mov ah, 0Ch
     mov al, 0Ah         ; Color verde
     mov bh, 0
-    
+
     ; Fila 1
     mov cx, alien_x
     add cx, 3
     mov dx, alien_y
- 
+
     int 10h
     mov cx, alien_x
     add cx, 4
@@ -151,7 +151,7 @@ DIBUJAR_ALIEN2 MACRO alien_x, alien_y
     mov cx, alien_x
     add cx, 7
     int 10h
-        
+
     ; Fila 2
     mov cx, alien_x
     add cx, 2
@@ -215,7 +215,7 @@ DIBUJAR_ALIEN2 MACRO alien_x, alien_y
     mov cx, alien_x
     add cx, 8
     int 10h
-  
+
     pop dx
     pop cx
     pop ax
@@ -230,9 +230,9 @@ DIBUJAR_ALIEN3 MACRO alien_x, alien_y
     push dx
 
     mov ah, 0Ch
-    mov al, 0Dh         
+    mov al, 0Dh
     mov bh, 0
-    
+
     ; Fila 1
     mov cx, alien_x
     add cx, 3
@@ -248,7 +248,7 @@ DIBUJAR_ALIEN3 MACRO alien_x, alien_y
     mov dx, alien_y
     add dx, 1
     int 10h
-    
+
     mov cx, alien_x
     add cx, 5
     int 10h
@@ -264,7 +264,7 @@ DIBUJAR_ALIEN3 MACRO alien_x, alien_y
     int 10h
     mov cx, alien_x
     add cx, 5
-    int 10h 
+    int 10h
     mov cx, alien_x
     add cx, 7
     int 10h
@@ -429,12 +429,12 @@ actualizar_todos_aliens PROC
     push di
     push si
 
-    inc contador_delay_global
-    mov ax, contador_delay_global
-    cmp ax, delay_max
+    inc level.contador_delay_global
+    mov ax, level.contador_delay_global
+    cmp ax, level.delay_max
     jl actualizar_alien_done
 
-    mov contador_delay_global, 0
+    mov level.contador_delay_global, 0
 
     mov bp, 0
 limpiar_alien_loop:
@@ -450,7 +450,7 @@ limpiar_alien_loop:
 
 limpiar_alien_done:
     mov bp, 0
-    mov ax, direccion_fila
+    mov ax, level.direccion_fila
     cmp ax, 1
     je mover_alien_derecha
 
@@ -491,11 +491,11 @@ verificar_alien_next:
     jmp verificar_alien_loop
 
 cambiar_direccion_izquierda:
-    mov direccion_fila, -1
+    mov level.direccion_fila, -1
     jmp bajar_alien_filas
 
 cambiar_direccion_derecha:
-    mov direccion_fila, 1
+    mov level.direccion_fila, 1
 
 bajar_alien_filas:
     mov bp, 0

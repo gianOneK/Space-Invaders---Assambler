@@ -17,7 +17,7 @@ DIGITOS_PUNTAJES MACRO puntaje_total
     xor dx, dx
     mov bx, 10
     div bx           ; AX = valor/10, DX = residuo
-    mov digito_5, dl
+    mov score.digito_5, dl
     mov cx, ax       ; CX = valor sin la última cifra
 
     ; ---- Dígito 4 (decenas) ----
@@ -25,7 +25,7 @@ DIGITOS_PUNTAJES MACRO puntaje_total
     mov ax, cx
     mov bx, 10
     div bx
-    mov digito_4, dl
+    mov score.digito_4, dl
     mov cx, ax
 
     ; ---- Dígito 3 (centenas) ----
@@ -33,7 +33,7 @@ DIGITOS_PUNTAJES MACRO puntaje_total
     mov ax, cx
     mov bx, 10
     div bx
-    mov digito_3, dl
+    mov score.digito_3, dl
     mov cx, ax
 
     ; ---- Dígito 2 (miles) ----
@@ -41,11 +41,11 @@ DIGITOS_PUNTAJES MACRO puntaje_total
     mov ax, cx
     mov bx, 10
     div bx
-    mov digito_2, dl
+    mov score.digito_2, dl
     mov cx, ax
 
     ; ---- Dígito 1 (decenas de mil) ----
-    mov digito_1, cl   ; Lo que queda es un solo dígito
+    mov score.digito_1, cl   ; Lo que queda es un solo dígito
 
     pop dx
     pop cx
@@ -63,7 +63,7 @@ LETRERO_punta MACRO  coor_x, coor_y
     DIBUJAR_A_PE (coor_x+120), coor_y, 4, 6
     DIBUJAR_J_PE (coor_x+150), coor_y, 4, 6
     DIBUJAR_E_PE (coor_x+180), coor_y, 4, 6
-   
+
  ENDM
 
 DIBUJAR_PUNTAJE MACRO digito_1, digito_2, digito_3, digito_4, digito_5, coor_x, coor_y
@@ -80,7 +80,7 @@ DIBUJAR_PUNTAJE MACRO digito_1, digito_2, digito_3, digito_4, digito_5, coor_x, 
     DIBUJAR_A_PE (coor_x+20), coor_y, 15, 1
     DIBUJAR_J_PE (coor_x+25), coor_y, 15, 1
     DIBUJAR_E_PE (coor_x+30), coor_y, 15, 1
-   
+
 
     ; Dos puntos ":" (punto superior)
    mov cx, (coor_y+1)
@@ -89,7 +89,7 @@ DIBUJAR_PUNTAJE MACRO digito_1, digito_2, digito_3, digito_4, digito_5, coor_x, 
    mov bx, (coor_x+36)
    mov al, 15
    call DibujarQuad
-   
+
    ; Dos puntos ":" (punto inferior)
     mov cx, (coor_y+4)
    mov si, (coor_y+5)
@@ -110,25 +110,25 @@ DIBUJAR_CORAZON MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 1
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 1
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 2
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
     mov al, color
     call DibujarQuad
 
@@ -138,25 +138,25 @@ DIBUJAR_CORAZON MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 1
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 3
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 4
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
     mov al, color
     call DibujarQuad
 
@@ -166,25 +166,25 @@ DIBUJAR_CORAZON MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 2
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 0
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 5
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
     mov al, color
     call DibujarQuad
 
@@ -194,25 +194,25 @@ DIBUJAR_CORAZON MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 3
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 0
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 5
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
     mov al, color
     call DibujarQuad
 
@@ -222,25 +222,25 @@ DIBUJAR_CORAZON MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 4
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 1
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 4
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
     mov al, color
     call DibujarQuad
 
@@ -250,25 +250,25 @@ DIBUJAR_CORAZON MACRO pos_x, pos_y, color, escala
     mov cx, escala
     mul cx
     mov cx, ax
-    add cx, pos_y          
+    add cx, pos_y
     ;y2
     mov ax, 5
     mov si, escala
     mul si
-    mov si, ax  
-    add si, pos_y        
+    mov si, ax
+    add si, pos_y
     ;x1
     mov ax, 2
-    mov di, escala      
-    mul di         
-    mov di, ax  
-    add di, pos_x  
+    mov di, escala
+    mul di
+    mov di, ax
+    add di, pos_x
     ;x2
     mov ax, 3
-    mov bx, escala      
-    mul bx         
-    mov bx, ax  
-    add bx, pos_x 
+    mov bx, escala
+    mul bx
+    mov bx, ax
+    add bx, pos_x
     mov al, color
     call DibujarQuad
 
@@ -280,7 +280,7 @@ DIBUJA_DIGITO MACRO digito, num_x, num_y
     LOCAL dibu_6, dibu_7, dibu_8, dibu_9, fin_dibuja
     push ax
     push bx
-    
+
    mov bx, num_x
     mov p_x, bx
     mov bx, num_y
@@ -310,38 +310,38 @@ DIBUJA_DIGITO MACRO digito, num_x, num_y
     cmp al, 9
     je dibu_9
     jmp fin_dibuja
-    
+
 dibu_0:
-    call DIBUJAR_0 
+    call DIBUJAR_0
     jmp fin_dibuja
 dibu_1:
-    call DIBUJAR_1 
+    call DIBUJAR_1
     jmp fin_dibuja
 dibu_2:
-    call DIBUJAR_2 
+    call DIBUJAR_2
     jmp fin_dibuja
 dibu_3:
-    call DIBUJAR_3 
+    call DIBUJAR_3
     jmp fin_dibuja
 dibu_4:
-    call DIBUJAR_4 
+    call DIBUJAR_4
     jmp fin_dibuja
 dibu_5:
-    call DIBUJAR_5 
+    call DIBUJAR_5
     jmp fin_dibuja
 dibu_6:
-    call DIBUJAR_6 
+    call DIBUJAR_6
     jmp fin_dibuja
 dibu_7:
-    call DIBUJAR_7 
+    call DIBUJAR_7
     jmp fin_dibuja
 dibu_8:
-    call DIBUJAR_8 
+    call DIBUJAR_8
     jmp fin_dibuja
 dibu_9:
-    call DIBUJAR_9 
+    call DIBUJAR_9
     jmp fin_dibuja
-    
+
 fin_dibuja:
     pop bx
     pop ax
@@ -352,11 +352,11 @@ DIBUJAR_0 PROC NEAR
     push ax
     push cx
     push dx
-    
+
     mov ah, 0Ch
     mov al, 0Fh         ; Color blanco
     mov bh, 0
-    
+
     ; Fila 1 (superior)
     mov dx, p_y
     mov cx, p_x
@@ -365,7 +365,7 @@ DIBUJAR_0 PROC NEAR
     mov cx, p_x
     add cx, 2
     int 10h
-    
+
     ; Fila 2
     mov dx, p_y
     add dx, 1
@@ -374,7 +374,7 @@ DIBUJAR_0 PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 3
     mov dx, p_y
     add dx, 2
@@ -383,7 +383,7 @@ DIBUJAR_0 PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 4
     mov dx, p_y
     add dx, 3
@@ -392,7 +392,7 @@ DIBUJAR_0 PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 5
     mov dx, p_y
     add dx, 4
@@ -401,7 +401,7 @@ DIBUJAR_0 PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 6
     mov dx, p_y
     add dx, 5
@@ -410,7 +410,7 @@ DIBUJAR_0 PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 7
     mov dx, p_y
     add dx, 6
@@ -420,7 +420,7 @@ DIBUJAR_0 PROC NEAR
     mov cx, p_x
     add cx, 2
     int 10h
-    
+
     pop dx
     pop cx
     pop ax
@@ -435,19 +435,19 @@ DIBUJAR_1 PROC NEAR
     push ax
     push cx
     push dx
-    
+
     mov ah, 0Ch
     mov al, 0Fh
     mov bh, 0
 
-    call LIMPIAR_PUNTAJE 
-    
+    call LIMPIAR_PUNTAJE
+
     ; Fila 1 (superior)
     mov dx, p_y
     mov cx, p_x
     add cx, 2
     int 10h
-    
+
     ; Fila 2
     mov dx, p_y
     add dx, 1
@@ -457,7 +457,7 @@ DIBUJAR_1 PROC NEAR
     mov cx, p_x
     add cx, 2
     int 10h
-    
+
     ; Fila 3
     mov dx, p_y
     add dx, 2
@@ -466,28 +466,28 @@ DIBUJAR_1 PROC NEAR
     mov cx, p_x
     add cx, 2
     int 10h
-    
+
     ; Fila 4
     mov dx, p_y
     add dx, 3
     mov cx, p_x
     add cx, 2
     int 10h
-    
+
     ; Fila 5
     mov dx, p_y
     add dx, 4
     mov cx, p_x
     add cx, 2
     int 10h
-    
+
     ; Fila 6
     mov dx, p_y
     add dx, 5
     mov cx, p_x
     add cx, 2
     int 10h
-    
+
     ; Fila 7
     mov dx, p_y
     add dx, 6
@@ -502,7 +502,7 @@ DIBUJAR_1 PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     pop dx
     pop cx
     pop ax
@@ -513,13 +513,13 @@ DIBUJAR_2 PROC NEAR
     push ax
     push cx
     push dx
-    
+
     mov ah, 0Ch
     mov al, 0Fh
     mov bh, 0
-    
-    call LIMPIAR_PUNTAJE 
-    
+
+    call LIMPIAR_PUNTAJE
+
     ; Fila 1 (superior)
     mov dx, p_y
     mov cx, p_x
@@ -528,7 +528,7 @@ DIBUJAR_2 PROC NEAR
     mov cx, p_x
     add cx, 2
     int 10h
-    
+
     ; Fila 2
     mov dx, p_y
     add dx, 1
@@ -537,34 +537,34 @@ DIBUJAR_2 PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 3
     mov dx, p_y
     add dx, 2
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 4
     mov dx, p_y
     add dx, 3
     mov cx, p_x
     add cx, 2
     int 10h
-    
+
     ; Fila 5
     mov dx, p_y
     add dx, 4
     mov cx, p_x
     add cx, 1
     int 10h
-    
+
     ; Fila 6
     mov dx, p_y
     add dx, 5
     mov cx, p_x
     int 10h
-    
+
     ; Fila 7 (base)
     mov dx, p_y
     add dx, 6
@@ -579,7 +579,7 @@ DIBUJAR_2 PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     pop dx
     pop cx
     pop ax
@@ -590,13 +590,13 @@ DIBUJAR_3 PROC NEAR
     push ax
     push cx
     push dx
-    
+
     mov ah, 0Ch
     mov al, 0Fh
     mov bh, 0
 
-    call LIMPIAR_PUNTAJE 
-    
+    call LIMPIAR_PUNTAJE
+
     ; Fila 1 (superior)
     mov dx, p_y
     mov cx, p_x
@@ -607,21 +607,21 @@ DIBUJAR_3 PROC NEAR
     mov cx, p_x
     add cx, 2
     int 10h
-    
+
     ; Fila 2
     mov dx, p_y
     add dx, 1
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 3
     mov dx, p_y
     add dx, 2
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 4
     mov dx, p_y
     add dx, 3
@@ -634,21 +634,21 @@ DIBUJAR_3 PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 5
     mov dx, p_y
     add dx, 4
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 6
     mov dx, p_y
     add dx, 5
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 7
     mov dx, p_y
     add dx, 6
@@ -660,7 +660,7 @@ DIBUJAR_3 PROC NEAR
     mov cx, p_x
     add cx, 2
     int 10h
-    
+
     pop dx
     pop cx
     pop ax
@@ -671,13 +671,13 @@ DIBUJAR_4 PROC NEAR
     push ax
     push cx
     push dx
-    
+
     mov ah, 0Ch
     mov al, 0Fh
     mov bh, 0
-    
-    call LIMPIAR_PUNTAJE 
-    
+
+    call LIMPIAR_PUNTAJE
+
     ; Fila 1
     mov dx, p_y
     mov cx, p_x
@@ -686,7 +686,7 @@ DIBUJAR_4 PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 2
     mov dx, p_y
     add dx, 1
@@ -696,7 +696,7 @@ DIBUJAR_4 PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 3
     mov dx, p_y
     add dx, 2
@@ -705,7 +705,7 @@ DIBUJAR_4 PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 4 (línea media horizontal)
     mov dx, p_y
     add dx, 3
@@ -720,28 +720,28 @@ DIBUJAR_4 PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 5
     mov dx, p_y
     add dx, 4
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 6
     mov dx, p_y
     add dx, 5
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 7
     mov dx, p_y
     add dx, 6
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     pop dx
     pop cx
     pop ax
@@ -752,13 +752,13 @@ DIBUJAR_5 PROC NEAR
     push ax
     push cx
     push dx
-    
+
     mov ah, 0Ch
     mov al, 0Fh
     mov bh, 0
 
-    call LIMPIAR_PUNTAJE 
-    
+    call LIMPIAR_PUNTAJE
+
     ; Fila 1 (superior)
     mov dx, p_y
     mov cx, p_x
@@ -772,13 +772,13 @@ DIBUJAR_5 PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 2
     mov dx, p_y
     add dx, 1
     mov cx, p_x
     int 10h
-    
+
     ; Fila 3
     mov dx, p_y
     add dx, 2
@@ -790,21 +790,21 @@ DIBUJAR_5 PROC NEAR
     mov cx, p_x
     add cx, 2
     int 10h
-    
+
     ; Fila 4
     mov dx, p_y
     add dx, 3
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 5
     mov dx, p_y
     add dx, 4
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 6
     mov dx, p_y
     add dx, 5
@@ -813,7 +813,7 @@ DIBUJAR_5 PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 7
     mov dx, p_y
     add dx, 6
@@ -825,7 +825,7 @@ DIBUJAR_5 PROC NEAR
     mov cx, p_x
     add cx, 2
     int 10h
-    
+
     pop dx
     pop cx
     pop ax
@@ -836,13 +836,13 @@ DIBUJAR_6 PROC NEAR
     push ax
     push cx
     push dx
-    
+
     mov ah, 0Ch
     mov al, 0Fh
     mov bh, 0
 
-    call LIMPIAR_PUNTAJE 
-    
+    call LIMPIAR_PUNTAJE
+
     ; Fila 1 (superior)
     mov dx, p_y
     mov cx, p_x
@@ -854,13 +854,13 @@ DIBUJAR_6 PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 2
     mov dx, p_y
     add dx, 1
     mov cx, p_x
     int 10h
-    
+
     ; Fila 3
     mov dx, p_y
     add dx, 2
@@ -872,7 +872,7 @@ DIBUJAR_6 PROC NEAR
     mov cx, p_x
     add cx, 2
     int 10h
-    
+
     ; Fila 4
     mov dx, p_y
     add dx, 3
@@ -881,7 +881,7 @@ DIBUJAR_6 PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 5
     mov dx, p_y
     add dx, 4
@@ -890,7 +890,7 @@ DIBUJAR_6 PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 6
     mov dx, p_y
     add dx, 5
@@ -899,7 +899,7 @@ DIBUJAR_6 PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 7
     mov dx, p_y
     add dx, 6
@@ -909,7 +909,7 @@ DIBUJAR_6 PROC NEAR
     mov cx, p_x
     add cx, 2
     int 10h
-    
+
     pop dx
     pop cx
     pop ax
@@ -920,13 +920,13 @@ DIBUJAR_7 PROC NEAR
     push ax
     push cx
     push dx
-    
+
     mov ah, 0Ch
     mov al, 0Fh
     mov bh, 0
-    
-    call LIMPIAR_PUNTAJE 
-    
+
+    call LIMPIAR_PUNTAJE
+
     ; Fila 1 (superior)
     mov dx, p_y
     mov cx, p_x
@@ -940,21 +940,21 @@ DIBUJAR_7 PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 2
     mov dx, p_y
     add dx, 1
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 3
     mov dx, p_y
     add dx, 2
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 4
     mov dx, p_y
     add dx, 3
@@ -967,28 +967,28 @@ DIBUJAR_7 PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 5
     mov dx, p_y
     add dx, 4
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 6
     mov dx, p_y
     add dx, 5
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 7
     mov dx, p_y
     add dx, 6
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     pop dx
     pop cx
     pop ax
@@ -999,13 +999,13 @@ DIBUJAR_8 PROC NEAR
     push ax
     push cx
     push dx
-    
+
     mov ah, 0Ch
     mov al, 0Fh
     mov bh, 0
 
-    call LIMPIAR_PUNTAJE 
-    
+    call LIMPIAR_PUNTAJE
+
     ; Fila 1 (superior)
     mov dx, p_y
     mov cx, p_x
@@ -1014,7 +1014,7 @@ DIBUJAR_8 PROC NEAR
     mov cx, p_x
     add cx, 2
     int 10h
-    
+
     ; Fila 2
     mov dx, p_y
     add dx, 1
@@ -1023,7 +1023,7 @@ DIBUJAR_8 PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 3
     mov dx, p_y
     add dx, 2
@@ -1032,7 +1032,7 @@ DIBUJAR_8 PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 4 (media)
     mov dx, p_y
     add dx, 3
@@ -1042,7 +1042,7 @@ DIBUJAR_8 PROC NEAR
     mov cx, p_x
     add cx, 2
     int 10h
-    
+
     ; Fila 5
     mov dx, p_y
     add dx, 4
@@ -1051,7 +1051,7 @@ DIBUJAR_8 PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 6
     mov dx, p_y
     add dx, 5
@@ -1060,7 +1060,7 @@ DIBUJAR_8 PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 7 (inferior)
     mov dx, p_y
     add dx, 6
@@ -1070,7 +1070,7 @@ DIBUJAR_8 PROC NEAR
     mov cx, p_x
     add cx, 2
     int 10h
-    
+
     pop dx
     pop cx
     pop ax
@@ -1081,13 +1081,13 @@ DIBUJAR_9 PROC NEAR
     push ax
     push cx
     push dx
-    
+
     mov ah, 0Ch
     mov al, 0Fh
     mov bh, 0
 
-    call LIMPIAR_PUNTAJE 
-    
+    call LIMPIAR_PUNTAJE
+
     ; Fila 1 (superior)
     mov dx, p_y
     mov cx, p_x
@@ -1096,7 +1096,7 @@ DIBUJAR_9 PROC NEAR
     mov cx, p_x
     add cx, 2
     int 10h
-    
+
     ; Fila 2
     mov dx, p_y
     add dx, 1
@@ -1105,7 +1105,7 @@ DIBUJAR_9 PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 3
     mov dx, p_y
     add dx, 2
@@ -1114,7 +1114,7 @@ DIBUJAR_9 PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 4
     mov dx, p_y
     add dx, 3
@@ -1123,7 +1123,7 @@ DIBUJAR_9 PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 5
     mov dx, p_y
     add dx, 4
@@ -1136,14 +1136,14 @@ DIBUJAR_9 PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 6
     mov dx, p_y
     add dx, 5
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 7
     mov dx, p_y
     add dx, 6
@@ -1156,7 +1156,7 @@ DIBUJAR_9 PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     pop dx
     pop cx
     pop ax
@@ -1167,11 +1167,11 @@ LIMPIAR_PUNTAJE PROC NEAR
     push ax
     push cx
     push dx
-    
+
     mov ah, 0Ch
     mov al, 00h
     mov bh, 0
-    
+
     ; Fila 1 (superior)
     mov dx, p_y
     mov cx, p_x
@@ -1185,7 +1185,7 @@ LIMPIAR_PUNTAJE PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 2
     mov dx, p_y
     add dx, 1
@@ -1200,7 +1200,7 @@ LIMPIAR_PUNTAJE PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 3
     mov dx, p_y
     add dx, 2
@@ -1215,7 +1215,7 @@ LIMPIAR_PUNTAJE PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 4
     mov dx, p_y
     add dx, 3
@@ -1230,7 +1230,7 @@ LIMPIAR_PUNTAJE PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 5
     mov dx, p_y
     add dx, 4
@@ -1245,7 +1245,7 @@ LIMPIAR_PUNTAJE PROC NEAR
     mov cx, p_x
     add cx, 3
     int 10h
-    
+
     ; Fila 6
     mov dx, p_y
     add dx, 5

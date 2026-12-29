@@ -1,4 +1,4 @@
-; ARCHIVO PARA LOGICA DE CREACION Y ACTUALIZACION 
+; ARCHIVO PARA LOGICA DE CREACION Y ACTUALIZACION
 ;              DE LAS 3 NAVES
 .data
 
@@ -8,7 +8,7 @@
   y2 dw ?
   col db ?
 
-MENU_DISENO MACRO 
+MENU_DISENO MACRO
     local leer_opcion, mover_derecha, mover_izquierda
     local nave1_sel, nave2_sel, nave3_sel
     local nave2_izq, nave3_izq, fin_menu, volver_menu
@@ -28,29 +28,29 @@ MENU_DISENO MACRO
     mov ax, 0013h
     int 10h
    ; call Dibujar_Titulo_Diseno
-    
+
     ; DIBUJAR_BORDE 10, 5, 310, 190, 15
-    mov [y1], 5        
-    mov [y2], 190      
+    mov [y1], 5
+    mov [y2], 190
     mov [x1], 10
-    mov [x2], 310        
-    mov [col], 15 
+    mov [x2], 310
+    mov [col], 15
     call Dibujar_borde_proc
-    
+
     ; DIBUJAR_BORDE 10, 5, 310, 30, 15
-    mov [y1], 5        
-    mov [y2], 30      
+    mov [y1], 5
+    mov [y2], 30
     mov [x1], 10
-    mov [x2], 310        
-    mov [col], 15 
+    mov [x2], 310
+    mov [col], 15
     call Dibujar_borde_proc
-    
+
     ; DIBUJAR_BORDE 10, 135, 310, 190, 15
-    mov [y1], 135        
-    mov [y2], 190      
+    mov [y1], 135
+    mov [y2], 190
     mov [x1], 10
-    mov [x2], 310        
-    mov [col], 15 
+    mov [x2], 310
+    mov [col], 15
     call Dibujar_borde_proc
 
     ; Letras DISEÑO
@@ -58,188 +58,188 @@ MENU_DISENO MACRO
     call DibujarNaves
     call Dibujar_colores
     call Dibujar_Titulo_Diseno
-    
+
     ; SELECTOR INICIAL EN NAVE 1
     mov dx, 1
-    mov [y1], 45        
-    mov [y2], 125      
+    mov [y1], 45
+    mov [y2], 125
     mov [x1], 35
-    mov [x2], 103        
-    mov [col], 15 
+    mov [x2], 103
+    mov [col], 15
     call Dibujar_borde_proc
 
 leer_opcion:
     mov ah, 00h
-    int 16h         
-    
+    int 16h
+
     ; ESC - Volver
     cmp al, 27
     je volver_menu
-    
+
     ; Flecha DERECHA
     cmp ah, 4Dh
     je mover_derecha
-    
+
     ; Flecha IZQUIERDA
     cmp ah, 4Bh
     je mover_izquierda
-    
+
     ; ENTER - Seleccionar nave
     cmp al, 13
     je nave_seleccionada
-    
+
     jmp leer_opcion
 
 mover_derecha:
     cmp dx, 3
     je leer_opcion
-    
+
     cmp dx, 1
     je nave1_sel
     cmp dx, 2
     je nave2_sel
 
 nave1_sel:
-    mov [y1], 45        
-    mov [y2], 125      
+    mov [y1], 45
+    mov [y2], 125
     mov [x1], 35
-    mov [x2], 103        
-    mov [col], 0 
+    mov [x2], 103
+    mov [col], 0
     call Dibujar_borde_proc
-    
+
     mov dx, 2
-    mov [y1], 45        
-    mov [y2], 125      
+    mov [y1], 45
+    mov [y2], 125
     mov [x1], 123
-    mov [x2], 191        
-    mov [col], 15 
+    mov [x2], 191
+    mov [col], 15
     call Dibujar_borde_proc
     jmp leer_opcion
 
 nave2_sel:
-    mov [y1], 45        
-    mov [y2], 125      
+    mov [y1], 45
+    mov [y2], 125
     mov [x1], 123
-    mov [x2], 191        
-    mov [col], 0 
+    mov [x2], 191
+    mov [col], 0
     call Dibujar_borde_proc
-    
+
     mov dx, 3
-    mov [y1], 45        
-    mov [y2], 125      
+    mov [y1], 45
+    mov [y2], 125
     mov [x1], 213
-    mov [x2], 281        
-    mov [col], 15 
+    mov [x2], 281
+    mov [col], 15
     call Dibujar_borde_proc
     jmp leer_opcion
 
 mover_izquierda:
     cmp dx, 1
     je leer_opcion
-    
+
     cmp dx, 2
     je nave2_izq
     cmp dx, 3
     je nave3_izq
 
 nave2_izq:
-    mov [y1], 45        
-    mov [y2], 125      
+    mov [y1], 45
+    mov [y2], 125
     mov [x1], 123
-    mov [x2], 191        
-    mov [col], 0 
+    mov [x2], 191
+    mov [col], 0
     call Dibujar_borde_proc
-    
+
     mov dx, 1
-    mov [y1], 45        
-    mov [y2], 125      
+    mov [y1], 45
+    mov [y2], 125
     mov [x1], 35
-    mov [x2], 103        
-    mov [col], 15 
+    mov [x2], 103
+    mov [col], 15
     call Dibujar_borde_proc
     jmp leer_opcion
 
 nave3_izq:
-    mov [y1], 45        
-    mov [y2], 125      
+    mov [y1], 45
+    mov [y2], 125
     mov [x1], 213
-    mov [x2], 281        
-    mov [col], 0 
+    mov [x2], 281
+    mov [col], 0
     call Dibujar_borde_proc
-    
+
     mov dx, 2
-    mov [y1], 45        
-    mov [y2], 125      
+    mov [y1], 45
+    mov [y2], 125
     mov [x1], 123
-    mov [x2], 191        
-    mov [col], 15 
+    mov [x2], 191
+    mov [col], 15
     call Dibujar_borde_proc
     jmp leer_opcion
 
 nave_seleccionada:
-    mov opcion_nave, dx
-    
+    mov design.opcion_nave, dx
+
     ; Borrar bordes de naves
-    mov [y1], 45        
-    mov [y2], 125      
+    mov [y1], 45
+    mov [y2], 125
     mov [x1], 35
-    mov [x2], 103        
-    mov [col], 0 
+    mov [x2], 103
+    mov [col], 0
     call Dibujar_borde_proc
-    
-    mov [y1], 45        
-    mov [y2], 125      
+
+    mov [y1], 45
+    mov [y2], 125
     mov [x1], 123
-    mov [x2], 191        
-    mov [col], 0 
+    mov [x2], 191
+    mov [col], 0
     call Dibujar_borde_proc
-    
-    mov [y1], 45        
-    mov [y2], 125      
+
+    mov [y1], 45
+    mov [y2], 125
     mov [x1], 213
-    mov [x2], 281        
-    mov [col], 0 
+    mov [x2], 281
+    mov [col], 0
     call Dibujar_borde_proc
-    
+
     ; INICIAR SELECTOR DE COLOR
     mov dx, 1
-    mov [y1], 151        
-    mov [y2], 166      
+    mov [y1], 151
+    mov [y2], 166
     mov [x1], 44
-    mov [x2], 59        
-    mov [col], 15 
+    mov [x2], 59
+    mov [col], 15
     call Dibujar_borde_proc
 
 leer_color:
     mov ah, 00h
     int 16h
 
-    
+
     ; ESC - Volver a seleccionar nave
     cmp al, 27
     je volver_naves
-    
+
     ; Flecha DERECHA
     cmp ah, 4Dh
     je mover_color_derecha
-    
+
     ; Flecha IZQUIERDA
     cmp ah, 4Bh
     je mover_color_izquierda
-    
 
-    
+
+
     ; ENTER
     cmp al, 13
     je color_seleccionado
-    
+
     jmp leer_color
 
 mover_color_derecha:
     cmp dl, 20
     je leer_color
-    
-    
+
+
     cmp dl, 1
     je col_der_1
     cmp dl, 2
@@ -438,7 +438,7 @@ col_der_10:
     mov [x2], 59
     mov [col], 15
     call Dibujar_borde_proc
-    jmp leer_color 
+    jmp leer_color
 
 col_der_11:
     mov [y1], 172
@@ -587,7 +587,7 @@ col_der_19:
 mover_color_izquierda:
     cmp dl, 1
     je leer_color
-   
+
     cmp dl, 2
     je col_izq_2
     cmp dl, 3
@@ -946,27 +946,27 @@ color_seleccionado:
     cmp dl, 20
     je color_20
 
-    mov color_nave, dl
+    mov design.color_nave, dl
     jmp fin_menu
 
 color_16:
-    mov color_nave, 160
+    mov design.color_nave, 160
     jmp fin_menu
 
 color_17:
-    mov color_nave, 32
+    mov design.color_nave, 32
     jmp fin_menu
 
 color_18:
-    mov color_nave, 64
+    mov design.color_nave, 64
     jmp fin_menu
 
 color_19:
-    mov color_nave, 128
+    mov design.color_nave, 128
     jmp fin_menu
 
 color_20:
-    mov color_nave, 200
+    mov design.color_nave, 200
     jmp fin_menu
 
 volver_naves:
@@ -978,8 +978,8 @@ volver_naves:
     mov [col], 0
     call Dibujar_borde_proc
 
-    mov dx, opcion_nave
-    
+    mov dx, design.opcion_nave
+
     cmp dx, 1
     je nav1_back
     cmp dx, 2
@@ -1031,34 +1031,34 @@ DIBUJAR_NAV_1 MACRO punt_x, punt_y, color, escala
     mul cx
     mov cx, ax
     add cx, punt_y
-    
+
     mov ax, 16
     mov si, escala
     mul si
     mov si, ax
     add si, punt_y
-    
+
     mov ax, 6
     mov di, escala
     mul di
     mov di, ax
     add di, punt_x
-    
+
     mov ax, 9
     mov bx, escala
     mul bx
     mov bx, ax
     add bx, punt_x
-    
-    mov [y1], cx        
-    mov [y2], SI        
-    mov [x1], di    
-    mov [x2], bx        
+
+    mov [y1], cx
+    mov [y2], SI
+    mov [x1], di
+    mov [x2], bx
     mov al, color
-mov [col], al  
+mov [col], al
     call DibujarCuadrito
-   
-   
+
+
    ;===== COLUMNA 1 =====
     ; (0, 11*escala) - (1*escala, 18*escala)
     mov ax, 11
@@ -1066,33 +1066,33 @@ mov [col], al
     mul cx
     mov cx, ax
     add cx, punt_y
-    
+
     mov ax, 18
     mov si, escala
     mul si
     mov si, ax
     add si, punt_y
-    
+
     mov ax, 0
     mov di, escala
     mul di
     mov di, ax
     add di, punt_x
-    
+
     mov ax, 1
     mov bx, escala
     mul bx
     mov bx, ax
     add bx, punt_x
-    
-    mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+
+    mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
   mov al, color
-mov [col], al  
+mov [col], al
   call DibujarCuadrito
-    
+
     ;===== COLUMNA 2 =====
     ; (2*escala, 11*escala) - (3*escala, 16*escala)
     mov ax, 11
@@ -1100,33 +1100,33 @@ mov [col], al
     mul cx
     mov cx, ax
     add cx, punt_y
-    
+
     mov ax, 16
     mov si, escala
     mul si
     mov si, ax
     add si, punt_y
-    
+
     mov ax, 2
     mov di, escala
     mul di
     mov di, ax
     add di, punt_x
-    
+
     mov ax, 3
     mov bx, escala
     mul bx
     mov bx, ax
     add bx, punt_x
-    
-    mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+
+    mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
   mov al, color
-mov [col], al  
+mov [col], al
   call DibujarCuadrito
-    
+
     ;===== CAÑONES =====
     ; (1*escala, 10*escala) - (2*escala, 12*escala)
     mov ax, 10
@@ -1134,66 +1134,66 @@ mov [col], al
     mul cx
     mov cx, ax
     add cx, punt_y
-    
+
     mov ax, 12
     mov si, escala
     mul si
     mov si, ax
     add si, punt_y
-    
+
     mov ax, 1
     mov di, escala
     mul di
     mov di, ax
     add di, punt_x
-    
+
     mov ax, 2
     mov bx, escala
     mul bx
     mov bx, ax
     add bx, punt_x
-    
-    mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+
+    mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
   mov al, color
-mov [col], al  
+mov [col], al
   call DibujarCuadrito
-    
+
     ; Cañón derecho: (13*escala, 10*escala) - (14*escala, 12*escala)
     mov ax, 10
     mov cx, escala
     mul cx
     mov cx, ax
     add cx, punt_y
-    
+
     mov ax, 12
     mov si, escala
     mul si
     mov si, ax
     add si, punt_y
-    
+
     mov ax, 13
     mov di, escala
     mul di
     mov di, ax
     add di, punt_x
-    
+
     mov ax, 14
     mov bx, escala
     mul bx
     mov bx, ax
     add bx, punt_x
-    
-    mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+
+    mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
   mov al, color
-mov [col], al  
+mov [col], al
   call DibujarCuadrito
-    
+
     ;===== FILA 15 =====
     ; (3*escala, 15*escala) - (5*escala, 16*escala)
     mov ax, 15
@@ -1201,66 +1201,66 @@ mov [col], al
     mul cx
     mov cx, ax
     add cx, punt_y
-    
+
     mov ax, 16
     mov si, escala
     mul si
     mov si, ax
     add si, punt_y
-    
+
     mov ax, 3
     mov di, escala
     mul di
     mov di, ax
     add di, punt_x
-    
+
     mov ax, 5
     mov bx, escala
     mul bx
     mov bx, ax
     add bx, punt_x
-    
-    mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+
+    mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
   mov al, color
-mov [col], al  
+mov [col], al
   call DibujarCuadrito
-    
+
     ; Derecho: (10*escala, 15*escala) - (12*escala, 16*escala)
     mov ax, 15
     mov cx, escala
     mul cx
     mov cx, ax
     add cx, punt_y
-    
+
     mov ax, 16
     mov si, escala
     mul si
     mov si, ax
     add si, punt_y
-    
+
     mov ax, 10
     mov di, escala
     mul di
     mov di, ax
     add di, punt_x
-    
+
     mov ax, 12
     mov bx, escala
     mul bx
     mov bx, ax
     add bx, punt_x
-    
-    mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+
+    mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
   mov al, color
-mov [col], al  
+mov [col], al
   call DibujarCuadrito
-    
+
     ;===== BLOQUES LATERALES =====
     ; (4*escala, 12*escala) - (5*escala, 15*escala)
     mov ax, 12
@@ -1268,66 +1268,66 @@ mov [col], al
     mul cx
     mov cx, ax
     add cx, punt_y
-    
+
     mov ax, 15
     mov si, escala
     mul si
     mov si, ax
     add si, punt_y
-    
+
     mov ax, 4
     mov di, escala
     mul di
     mov di, ax
     add di, punt_x
-    
+
     mov ax, 5
     mov bx, escala
     mul bx
     mov bx, ax
     add bx, punt_x
-    
-    mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+
+    mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
   mov al, color
-mov [col], al  
+mov [col], al
   call DibujarCuadrito
-    
+
     ; (10*escala, 12*escala) - (11*escala, 15*escala)
     mov ax, 12
     mov cx, escala
     mul cx
     mov cx, ax
     add cx, punt_y
-    
+
     mov ax, 15
     mov si, escala
     mul si
     mov si, ax
     add si, punt_y
-    
+
     mov ax, 10
     mov di, escala
     mul di
     mov di, ax
     add di, punt_x
-    
+
     mov ax, 11
     mov bx, escala
     mul bx
     mov bx, ax
     add bx, punt_x
-    
-    mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+
+    mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
   mov al, color
-mov [col], al  
+mov [col], al
   call DibujarCuadrito
-    
+
     ;===== CENTRO SUPERIOR =====
     ; (5*escala, 5*escala) - (6*escala, 13*escala)
     mov ax, 5
@@ -1335,66 +1335,66 @@ mov [col], al
     mul cx
     mov cx, ax
     add cx, punt_y
-    
+
     mov ax, 13
     mov si, escala
     mul si
     mov si, ax
     add si, punt_y
-    
+
     mov ax, 5
     mov di, escala
     mul di
     mov di, ax
     add di, punt_x
-    
+
     mov ax, 6
     mov bx, escala
     mul bx
     mov bx, ax
     add bx, punt_x
-    
-    mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+
+    mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
   mov al, color
-mov [col], al  
+mov [col], al
   call DibujarCuadrito
-    
+
     ; (9*escala, 5*escala) - (10*escala, 13*escala)
     mov ax, 5
     mov cx, escala
     mul cx
     mov cx, ax
     add cx, punt_y
-    
+
     mov ax, 13
     mov si, escala
     mul si
     mov si, ax
     add si, punt_y
-    
+
     mov ax, 9
     mov di, escala
     mul di
     mov di, ax
     add di, punt_x
-    
+
     mov ax, 10
     mov bx, escala
     mul bx
     mov bx, ax
     add bx, punt_x
-    
-    mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+
+    mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
   mov al, color
-mov [col], al  
+mov [col], al
   call DibujarCuadrito
-    
+
     ;===== PICO SUPERIOR =====
     ; (6*escala, 1*escala) - (7*escala, 6*escala)
     mov ax, 1
@@ -1402,66 +1402,66 @@ mov [col], al
     mul cx
     mov cx, ax
     add cx, punt_y
-    
+
     mov ax, 6
     mov si, escala
     mul si
     mov si, ax
     add si, punt_y
-    
+
     mov ax, 6
     mov di, escala
     mul di
     mov di, ax
     add di, punt_x
-    
+
     mov ax, 7
     mov bx, escala
     mul bx
     mov bx, ax
     add bx, punt_x
-    
-    mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+
+    mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
   mov al, color
-mov [col], al  
+mov [col], al
   call DibujarCuadrito
-    
+
     ; (8*escala, 1*escala) - (9*escala, 6*escala)
     mov ax, 1
     mov cx, escala
     mul cx
     mov cx, ax
     add cx, punt_y
-    
+
     mov ax, 6
     mov si, escala
     mul si
     mov si, ax
     add si, punt_y
-    
+
     mov ax, 8
     mov di, escala
     mul di
     mov di, ax
     add di, punt_x
-    
+
     mov ax, 9
     mov bx, escala
     mul bx
     mov bx, ax
     add bx, punt_x
-    
-    mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+
+    mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
   mov al, color
-mov [col], al  
+mov [col], al
   call DibujarCuadrito
-    
+
     ;===== PUNTA =====
     ; (7*escala, 0) - (8*escala, 2*escala)
     mov ax, 0
@@ -1469,31 +1469,31 @@ mov [col], al
     mul cx
     mov cx, ax
     add cx, punt_y
-    
+
     mov ax, 2
     mov si, escala
     mul si
     mov si, ax
     add si, punt_y
-    
+
     mov ax, 7
     mov di, escala
     mul di
     mov di, ax
     add di, punt_x
-    
+
     mov ax, 8
     mov bx, escala
     mul bx
     mov bx, ax
     add bx, punt_x
-    
-    mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+
+    mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
   mov al, color
-mov [col], al  
+mov [col], al
   call DibujarCuadrito
 
   ;Columna 60
@@ -1504,31 +1504,31 @@ mov [col], al
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 18
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 14
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 15
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x 
-  mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
+  mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
   mov al, color
-mov [col], al  
+mov [col], al
   call DibujarCuadrito ; x1, y1, x2, y2
 
 
@@ -1540,31 +1540,31 @@ mov [col], al
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 16
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 12
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 13
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x 
-  mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
+  mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
   mov al, color
-mov [col], al  
+mov [col], al
   call DibujarCuadrito ; x1, y1, x2, y2
 
 
@@ -1574,31 +1574,31 @@ mov [col], al
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 18
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 1
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 14
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x 
-    mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
+    mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
   mov al, color
-mov [col], al  
+mov [col], al
   call DibujarCuadrito ; x1, y1, x2, y2
 
 ENDM
@@ -1619,67 +1619,67 @@ DIBUJAR_NAV_2 MACRO punt_x, punt_y, color, escala
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 14
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 0
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 1
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x       
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
-  mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+  mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
   mov al, color
-mov [col], al  
+mov [col], al
   call DibujarCuadrito ; x1, y1, x2, y2
 
- 
+
 ;y1
   mov ax, 14
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 17
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 1
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 3
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x    
-     
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
-  mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+
+  mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
 mov al, color
-mov [col], al   
+mov [col], al
   call DibujarCuadrito ; x1, y1, x2, y2
 
 
@@ -1688,32 +1688,32 @@ mov [col], al
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 5
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 1
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 3
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x   
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
-  mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+  mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
 mov al, color
-mov [col], al   
+mov [col], al
   call DibujarCuadrito ; x1, y1, x2, y2
 
 
@@ -1722,32 +1722,32 @@ mov [col], al
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 8
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 3
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 4
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x        
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
-  mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+  mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
 mov al, color
-mov [col], al   
+mov [col], al
   call DibujarCuadrito ; x1, y1, x2, y2
 
  ;y1
@@ -1755,98 +1755,98 @@ mov [col], al
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 14
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 3
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 4
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x       
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
-  mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+  mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
 mov al, color
-mov [col], al   
-  call DibujarCuadrito ; x1, y1, x2, y2   
+mov [col], al
+  call DibujarCuadrito ; x1, y1, x2, y2
 
   ;y1
   mov ax, 7
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 12
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 4
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 5
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x       
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
-  mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+  mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
 mov al, color
-mov [col], al   
-  call DibujarCuadrito ; x1, y1, x2, y2  
+mov [col], al
+  call DibujarCuadrito ; x1, y1, x2, y2
 
      ;y1
   mov ax, 4
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 8
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 5
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 6
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x       
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
-  mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+  mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
 mov al, color
-mov [col], al   
+mov [col], al
   call DibujarCuadrito ; x1, y1, x2, y2
 
   ;y1
@@ -1854,32 +1854,32 @@ mov [col], al
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 15
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 5
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 6
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x       
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
-  mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+  mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
 mov al, color
-mov [col], al   
+mov [col], al
   call DibujarCuadrito ; x1, y1, x2, y2
 
 
@@ -1888,32 +1888,32 @@ mov [col], al
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 5
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 6
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 7
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x       
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
-  mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+  mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
 mov al, color
-mov [col], al   
+mov [col], al
   call DibujarCuadrito ; x1, y1, x2, y2
 
   ;  COLUMNA DERECHA
@@ -1922,64 +1922,64 @@ mov [col], al
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 14
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 14
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 15
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x       
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
-  mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+  mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
 mov al, color
-mov [col], al   
+mov [col], al
   call DibujarCuadrito ; x1, y1, x2, y2
 ;y1
   mov ax, 14
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 17
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 12
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 14
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x       
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
-  mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+  mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
   mov al, color
-  mov [col], al   
+  mov [col], al
   call DibujarCuadrito ; x1, y1, x2, y2
 
     ;y1
@@ -1987,32 +1987,32 @@ mov [col], al
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 5
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 12
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 14
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x       
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
-  mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+  mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
   mov al, color
-  mov [col], al   
+  mov [col], al
   call DibujarCuadrito ; x1, y1, x2, y2
 
 ;y1
@@ -2020,33 +2020,33 @@ mov [col], al
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 8
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 11
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 12
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x    
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
 
-  mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+  mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
   mov al, color
-  mov [col], al   
+  mov [col], al
   call DibujarCuadrito ; x1, y1, x2, y2
 
  ;y1
@@ -2054,98 +2054,98 @@ mov [col], al
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 14
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 11
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 12
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x       
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
-  mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+  mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
    mov al, color
-  mov [col], al   
-  call DibujarCuadrito ; x1, y1, x2, y2   
+  mov [col], al
+  call DibujarCuadrito ; x1, y1, x2, y2
 
  ;y1
   mov ax, 7
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 12
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 10
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 11
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x       
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
-  mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+  mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
 mov al, color
-mov [col], al   
-  call DibujarCuadrito ; x1, y1, x2, y2 
+mov [col], al
+  call DibujarCuadrito ; x1, y1, x2, y2
 
    ;y1
   mov ax, 4
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 8
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 9
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 10
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x       
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
-  mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+  mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
 mov al, color
-mov [col], al   
+mov [col], al
   call DibujarCuadrito ; x1, y1, x2, y2
 
   ;y1
@@ -2153,64 +2153,64 @@ mov [col], al
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 15
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 9
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 10
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x       
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
-  mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+  mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
 mov al, color
-mov [col], al   
+mov [col], al
   call DibujarCuadrito ; x1, y1, x2, y2
  ;y1
   mov ax, 2
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 5
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 8
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 9
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x       
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
-  mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+  mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
 mov al, color
-mov [col], al   
+mov [col], al
   call DibujarCuadrito ; x1, y1, x2, y2
 
 
@@ -2219,32 +2219,32 @@ mov [col], al
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 3
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 7
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 8
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x       
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
-  mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+  mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
 mov al, color
-mov [col], al   
+mov [col], al
   call DibujarCuadrito ; x1, y1, x2, y2
 
 
@@ -2253,32 +2253,32 @@ mov [col], al
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 12
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 7
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 8
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x       
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
-  mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+  mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
 mov al, color
-mov [col], al   
+mov [col], al
   call DibujarCuadrito ; x1, y1, x2, y2
 
 
@@ -2287,65 +2287,65 @@ mov [col], al
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 16
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 6
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 9
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x       
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
-  mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+  mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
 mov al, color
-mov [col], al   
+mov [col], al
   call DibujarCuadrito ; x1, y1, x2, y2
-  
+
    ;y1
   mov ax, 16
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 18
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 7
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 8
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x       
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
-  mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+  mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
 mov al, color
-mov [col], al   
+mov [col], al
   call DibujarCuadrito ; x1, y1, x2, y2
 
 
@@ -2373,7 +2373,7 @@ DIBUJAR_NAV_3 MACRO punt_x, punt_y, color, escala
  mul cx
  mov cx, ax
  add cx, punt_y
- mov [y1], cx       
+ mov [y1], cx
 
  ;y2
  mov ax, 16
@@ -2381,7 +2381,7 @@ DIBUJAR_NAV_3 MACRO punt_x, punt_y, color, escala
  mul bx
  mov si, ax
  add si, punt_y
- mov [y2], si       
+ mov [y2], si
 
  ;x1
  mov ax, 0
@@ -2389,7 +2389,7 @@ DIBUJAR_NAV_3 MACRO punt_x, punt_y, color, escala
  mul bx
  mov di, ax
  add di, punt_x
- mov [x1], di       
+ mov [x1], di
 
  ;x2
  mov ax, 2
@@ -2397,44 +2397,44 @@ DIBUJAR_NAV_3 MACRO punt_x, punt_y, color, escala
  mul bx
  mov bx, ax
  add bx, punt_x
- mov [x2], bx       
+ mov [x2], bx
 
 mov al, color
-mov [col], al     
+mov [col], al
   call DibujarCuadrito
 
- 
+
 ;y1
   mov ax, 13
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 14
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 1
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 3
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x       
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
-  mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+  mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
 mov al, color
-mov [col], al   
+mov [col], al
   call DibujarCuadrito
 
 
@@ -2443,32 +2443,32 @@ mov [col], al
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 13
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 2
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 4
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x       
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
- mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+ mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
 mov al, color
-mov [col], al   
+mov [col], al
   call DibujarCuadrito
 
 
@@ -2477,32 +2477,32 @@ mov [col], al
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 12
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 3
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 4
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x       
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
- mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+ mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
 mov al, color
-mov [col], al   
+mov [col], al
   call DibujarCuadrito
 
 
@@ -2511,64 +2511,64 @@ mov [col], al
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 11
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 4
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 5
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x       
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
- mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+ mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
 mov al, color
-mov [col], al   
+mov [col], al
   call DibujarCuadrito
  ;y1
   mov ax, 4
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 9
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 5
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 6
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x       
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
- mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+ mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
 mov al, color
-mov [col], al   
+mov [col], al
   call DibujarCuadrito
 
   ;y1
@@ -2576,63 +2576,63 @@ mov [col], al
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 5
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 6
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 7
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x       
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
- mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+ mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
 mov al, color
-mov [col], al   
+mov [col], al
   call DibujarCuadrito
      ;y1::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::.
   mov ax, 1
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 3
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 7
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 8
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x       
- mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
+ mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
 mov al, color
-mov [col], al   
+mov [col], al
   call DibujarCuadrito
 
   ;y1
@@ -2640,31 +2640,31 @@ mov [col], al
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 5
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 8
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 9
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x       
- mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
+ mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
 mov al, color
-mov [col], al   
+mov [col], al
   call DibujarCuadrito
 
 
@@ -2673,32 +2673,32 @@ mov [col], al
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 9
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 9
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 10
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x       
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
- mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+ mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
 mov al, color
-mov [col], al   
+mov [col], al
   call DibujarCuadrito
 
   ;  COLUMNA DERECHA
@@ -2707,64 +2707,64 @@ mov [col], al
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 11
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 10
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 11
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x       
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
- mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+ mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
  mov al, color
-mov [col], al   
+mov [col], al
   call DibujarCuadrito
   ;y1
   mov ax, 10
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 12
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 11
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 12
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x       
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
- mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+ mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
 mov al, color
-mov [col], al   
+mov [col], al
   call DibujarCuadrito
 
     ;y1
@@ -2772,32 +2772,32 @@ mov [col], al
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 13
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 11
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 13
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x       
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
- mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+ mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
 mov al, color
-mov [col], al   
+mov [col], al
   call DibujarCuadrito
 
 ;y1
@@ -2805,33 +2805,33 @@ mov [col], al
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 14
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 12
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 14
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x    
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
 
-  mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+  mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
  mov al, color
-  mov [col], al     
+  mov [col], al
   call DibujarCuadrito
 
  ;y1
@@ -2839,36 +2839,36 @@ mov [col], al
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y  
-  mov [y1], cx        
+  add cx, punt_y
+  mov [y1], cx
   ;y2
   mov ax, 16
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y   
-  mov [y2], SI        
+  mov SI, ax
+  add SI, punt_y
+  mov [y2], SI
   ;x1
   mov ax, 13
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x 
-  mov [x1], di    
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
+  mov [x1], di
   ;x2
   mov ax, 15
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x  
-  mov [x2], bx        
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
+  mov [x2], bx
 
- mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+ mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
 mov al, color
-mov [col], al   
+mov [col], al
   call DibujarCuadrito
 
  ;y1
@@ -2876,32 +2876,32 @@ mov [col], al
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 16
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 2
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 6
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x       
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
- mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+ mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
 mov al, color
-mov [col], al   
+mov [col], al
   call DibujarCuadrito
 
    ;y1
@@ -2909,99 +2909,99 @@ mov [col], al
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 16
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 9
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 13
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x       
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
- mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+ mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
 mov al, color
-mov [col], al   
-  call DibujarCuadrito 
+mov [col], al
+  call DibujarCuadrito
 
   ;y1
   mov ax, 16
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 17
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 5
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 10
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x       
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
- mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+ mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
  mov al, color
- mov [col], al   
+ mov [col], al
   call DibujarCuadrito
  ;y1
   mov ax, 17
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y          
+  add cx, punt_y
   ;y2
   mov ax, 18
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y        
+  mov SI, ax
+  add SI, punt_y
   ;x1
   mov ax, 7
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   ;x2
   mov ax, 8
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x       
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
 
-   mov x2, bx      
+   mov x2, bx
 
-  mov [y1], cx        
-  mov [y2], SI        
-  mov [x1], di    
-  mov [x2], bx        
+  mov [y1], cx
+  mov [y2], SI
+  mov [x1], di
+  mov [x2], bx
   mov al, color
-  mov [col], al   
+  mov [col], al
   call DibujarCuadrito
 
 
@@ -3010,32 +3010,32 @@ mov [col], al
   mov cx, escala
   mul cx
   mov cx, ax
-  add cx, punt_y 
-  mov [y1], cx         
+  add cx, punt_y
+  mov [y1], cx
   ;y2
   mov ax, 14
   mov bx, escala
   mul bx
-  mov SI, ax  
-  add SI, punt_y    
-  mov [y2], SI    
+  mov SI, ax
+  add SI, punt_y
+  mov [y2], SI
   ;x1
   mov ax, 6
-  mov bx, escala      
-  mul bx         
-  mov di, ax  
-  add di, punt_x  
+  mov bx, escala
+  mul bx
+  mov di, ax
+  add di, punt_x
   mov [x1], di
   ;x2
   mov ax, 9
-  mov bx, escala      
-  mul bx         
-  mov bx, ax  
-  add bx, punt_x 
-  mov [x2], bx   
+  mov bx, escala
+  mul bx
+  mov bx, ax
+  add bx, punt_x
+  mov [x2], bx
 
  mov al, color
- mov [col], al 
+ mov [col], al
  call DibujarCuadrito
 
 
@@ -3054,26 +3054,26 @@ ENDM
 ; PROCEDIMIENTOS DEL JUGADOR
 ; ________________________________________
 
-dibujar_jugador PROC   
-cmp opcion_nave, 1
+dibujar_jugador PROC
+cmp design.opcion_nave, 1
 je dibujar_nave1
-cmp opcion_nave, 2
+cmp design.opcion_nave, 2
 je dibujar_nave2
-cmp opcion_nave, 3
+cmp design.opcion_nave, 3
 je dibujar_nave3
 jmp dibuja_jug_done
 
 dibujar_nave1:
-  
-    DIBUJAR_NAV_1 jugador_x, jugador_y, color_nave, 1
+
+    DIBUJAR_NAV_1 player.jugador_x, player.jugador_y, design.color_nave, 1
     jmp dibuja_jug_done
 
 dibujar_nave2:
-    DIBUJAR_NAV_2 jugador_x, jugador_y, color_nave, 1
+    DIBUJAR_NAV_2 player.jugador_x, player.jugador_y, design.color_nave, 1
     jmp dibuja_jug_done
 
 dibujar_nave3:
-    DIBUJAR_NAV_3 jugador_x, jugador_y, color_nave, 1
+    DIBUJAR_NAV_3 player.jugador_x, player.jugador_y, design.color_nave, 1
     jmp dibuja_jug_done
 dibuja_jug_done:
 
@@ -3086,36 +3086,36 @@ limpiar_jugador PROC
     push dx
     push si
     push di
-    
+
     mov ah, 0Ch
     mov al, 00h
     mov bh, 0
-    
-    mov cx, jugador_x
-    mov dx, jugador_y
+
+    mov cx, player.jugador_x
+    mov dx, player.jugador_y
     mov si, 0
-    
+
 limpia_jug_y:
-    cmp si, jugador_size
+    cmp si, player.jugador_size
     jge limpia_jug_done
-    
+
     mov di, 0
-    
+
 limpia_jug_x:
-    cmp di, jugador_size
+    cmp di, player.jugador_size
     jge limpia_jug_siguiente_y
-    
+
     int 10h
     inc cx
     inc di
     jmp limpia_jug_x
-    
+
 limpia_jug_siguiente_y:
-    mov cx, jugador_x
+    mov cx, player.jugador_x
     inc dx
     inc si
     jmp limpia_jug_y
-    
+
 limpia_jug_done:
     pop di
     pop si
@@ -3140,167 +3140,167 @@ DibujarNaves PROC NEAR
 DibujarNaves ENDP
 
 Dibujar_colores PROC NEAR
-    
+
     ;Fil 1, Col 1 - X: 45-58
-    mov [y1], 152        
-    mov [y2], 165        
-    mov [x1], 45   
-    mov [x2], 58        
-    mov [col], 1  
+    mov [y1], 152
+    mov [y2], 165
+    mov [x1], 45
+    mov [x2], 58
+    mov [col], 1
     call DibujarCuadrito
 
     ;Fil 1, Col 2 - X: 66-79
-    mov [y1], 152        
-    mov [y2], 165        
-    mov [x1], 66  
-    mov [x2], 79        
-    mov [col], 2  
+    mov [y1], 152
+    mov [y2], 165
+    mov [x1], 66
+    mov [x2], 79
+    mov [col], 2
     call DibujarCuadrito
 
     ;Fil 1, Col 3 - X: 87-100
-    mov [y1], 152        
-    mov [y2], 165        
-    mov [x1], 87  
-    mov [x2], 100        
-    mov [col], 3 
+    mov [y1], 152
+    mov [y2], 165
+    mov [x1], 87
+    mov [x2], 100
+    mov [col], 3
     call DibujarCuadrito
 
     ;Fil 1, Col 4 - X: 108-121
-    mov [y1], 152        
-    mov [y2], 165       
-    mov [x1], 108  
-    mov [x2], 121        
-    mov [col], 4 
+    mov [y1], 152
+    mov [y2], 165
+    mov [x1], 108
+    mov [x2], 121
+    mov [col], 4
     call DibujarCuadrito
 
     ;Fil 1, Col 5 - X: 129-142
-    mov [y1], 152        
-    mov [y2], 165       
+    mov [y1], 152
+    mov [y2], 165
     mov [x1], 129
-    mov [x2], 142        
-    mov [col], 5 
+    mov [x2], 142
+    mov [col], 5
     call DibujarCuadrito
 
     ;Fil 1, Col 6 - X: 150-163
-    mov [y1], 152        
-    mov [y2], 165       
+    mov [y1], 152
+    mov [y2], 165
     mov [x1], 150
-    mov [x2], 163        
-    mov [col], 6 
+    mov [x2], 163
+    mov [col], 6
     call DibujarCuadrito
 
     ;Fil 1, Col 7 - X: 171-184
-    mov [y1], 152        
-    mov [y2], 165       
+    mov [y1], 152
+    mov [y2], 165
     mov [x1], 171
-    mov [x2], 184        
-    mov [col], 7 
+    mov [x2], 184
+    mov [col], 7
     call DibujarCuadrito
 
     ;Fil 1, Col 8 - X: 192-205
-    mov [y1], 152        
-    mov [y2], 165       
+    mov [y1], 152
+    mov [y2], 165
     mov [x1], 192
-    mov [x2], 205        
-    mov [col], 8 
+    mov [x2], 205
+    mov [col], 8
     call DibujarCuadrito
 
     ;Fil 1, Col 9 - X: 213-226
-    mov [y1], 152        
-    mov [y2], 165       
+    mov [y1], 152
+    mov [y2], 165
     mov [x1], 213
-    mov [x2], 226        
-    mov [col], 9 
+    mov [x2], 226
+    mov [col], 9
     call DibujarCuadrito
 
     ;Fil 1, Col 10 - X: 234-247
-    mov [y1], 152        
-    mov [y2], 165       
+    mov [y1], 152
+    mov [y2], 165
     mov [x1], 234
-    mov [x2], 247        
-    mov [col], 10 
+    mov [x2], 247
+    mov [col], 10
     call DibujarCuadrito
 
         ;Fil 2, Col 1 - X: 45-58, Y: 160-173
-    mov [y1], 173        
-    mov [y2], 186        
-    mov [x1], 45   
-    mov [x2], 58        
-    mov [col], 11  
+    mov [y1], 173
+    mov [y2], 186
+    mov [x1], 45
+    mov [x2], 58
+    mov [col], 11
     call DibujarCuadrito
 
     ;Fil 2, Col 2 - X: 66-79
-     mov [y1], 173        
-    mov [y2], 186       
-    mov [x1], 66  
-    mov [x2], 79        
-    mov [col], 12  
+     mov [y1], 173
+    mov [y2], 186
+    mov [x1], 66
+    mov [x2], 79
+    mov [col], 12
     call DibujarCuadrito
 
     ;Fil 2, Col 3 - X: 87-100
-     mov [y1], 173        
-    mov [y2], 186       
-    mov [x1], 87  
-    mov [x2], 100        
-    mov [col], 13 
+     mov [y1], 173
+    mov [y2], 186
+    mov [x1], 87
+    mov [x2], 100
+    mov [col], 13
     call DibujarCuadrito
 
     ;Fil 2, Col 4 - X: 108-121
-     mov [y1], 173        
-    mov [y2], 186      
-    mov [x1], 108  
-    mov [x2], 121        
-    mov [col], 14 
+     mov [y1], 173
+    mov [y2], 186
+    mov [x1], 108
+    mov [x2], 121
+    mov [col], 14
     call DibujarCuadrito
 
     ;Fil 2, Col 5 - X: 129-142
-     mov [y1], 173        
-    mov [y2], 186      
+     mov [y1], 173
+    mov [y2], 186
     mov [x1], 129
-    mov [x2], 142        
-    mov [col], 15 
+    mov [x2], 142
+    mov [col], 15
     call DibujarCuadrito
 
     ;Fil 2, Col 6 - X: 150-163
-     mov [y1], 173        
-    mov [y2], 186      
+     mov [y1], 173
+    mov [y2], 186
     mov [x1], 150
-    mov [x2], 163        
-    mov [col], 160 
+    mov [x2], 163
+    mov [col], 160
     call DibujarCuadrito
 
     ;Fil 2, Col 7 - X: 171-184
-     mov [y1], 173        
-    mov [y2], 186      
+     mov [y1], 173
+    mov [y2], 186
     mov [x1], 171
-    mov [x2], 184        
-    mov [col], 32 
+    mov [x2], 184
+    mov [col], 32
     call DibujarCuadrito
 
     ;Fil 2, Col 8 - X: 192-205
-     mov [y1], 173        
-    mov [y2], 186      
+     mov [y1], 173
+    mov [y2], 186
     mov [x1], 192
-    mov [x2], 205        
+    mov [x2], 205
     mov [col], 64
     call DibujarCuadrito
 
     ;Fil 2, Col 9 - X: 213-226
-     mov [y1], 173        
-    mov [y2], 186      
+     mov [y1], 173
+    mov [y2], 186
     mov [x1], 213
-    mov [x2], 226        
+    mov [x2], 226
     mov [col], 128
     call DibujarCuadrito
 
     ;Fil 2, Col 10 - X: 234-247
-    mov [y1], 173        
-    mov [y2], 186      
+    mov [y1], 173
+    mov [y2], 186
     mov [x1], 234
-    mov [x2], 247        
-    mov [col], 200 
+    mov [x2], 247
+    mov [col], 200
     call DibujarCuadrito
-    
+
     ret
 Dibujar_colores ENDP
 
@@ -3314,7 +3314,7 @@ Dibujar_colores ENDP
 Dibujar_frase_colores PROC NEAR
    ; DIBUJAR_S_PE 20, 140, 15, 1
     ;DIBUJAR_E_PE 25, 140, 15, 1
- 
+
     ret
 Dibujar_frase_colores ENDP
 
