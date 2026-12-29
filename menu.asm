@@ -4076,6 +4076,12 @@ MENU_GAMEOVER PROC NEAR
     DIBUJAR_N_PE 162, 160, 15, 2
     DIBUJAR_U_loco 172, 160, 15, 2
 
+    DIBUJAR_S_PE 140, 180, 15, 2
+    DIBUJAR_A_PE 150, 180, 15, 2
+    DIBUJAR_L 160, 180, 15, 2
+    DIBUJAR_I_PE 170, 180, 15, 2
+    DIBUJAR_R_PE 180, 180, 15, 2
+
     ; ===== CONFIGURAR PUNTERO INICIAL =====
     mov dx, 0  ; 0=Reintentar (posición inicial)
     
@@ -4112,6 +4118,9 @@ mover_arriba_go:
 
     cmp dx, 1
     je arriba_2_go        ; Si es 1, ir a arriba_2
+
+    cmp dx, 2
+    je arriba_3_go        ; Si es 2, ir a arriba_3
      
     jmp bucle_menu_go
 
@@ -4130,9 +4139,12 @@ arriba_2_go:
     jmp bucle_menu_go
 
 arriba_3_go:
+    ; Borrar puntero en posición 2
+    mov ax, 125
+    mov cx, 185
+    call BORRAR_PUNTERO_PROC
 
-
-    ; Dibujar puntero en posición 1 
+    ; Dibujar puntero en posición 1
     mov ax, 125
     mov cx, 165
     call DIBUJAR_PUNTERO_PROC
@@ -4146,7 +4158,10 @@ mover_abajo_go:
     cmp dx, 0
     je abajo_1_go         ; Si es 0, ir a abajo_1
 
-    cmp dx, 1              ; Si es 1, no hacer nada (ya está abajo)
+    cmp dx, 1
+    je abajo_2_go         ; Si es 1, ir a abajo_2
+
+    cmp dx, 2              ; Si es 2, no hacer nada (ya está abajo)
     jmp bucle_menu_go
 
 abajo_1_go:
@@ -4161,6 +4176,20 @@ abajo_1_go:
     call DIBUJAR_PUNTERO_PROC
 
     mov dx, 1
+    jmp bucle_menu_go
+
+abajo_2_go:
+    ; Borrar puntero en posición 1
+    mov ax, 125
+    mov cx, 165
+    call BORRAR_PUNTERO_PROC
+
+    ; Dibujar puntero en posición 2
+    mov ax, 125
+    mov cx, 185
+    call DIBUJAR_PUNTERO_PROC
+
+    mov dx, 2
     jmp bucle_menu_go
 
 
