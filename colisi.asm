@@ -165,6 +165,12 @@ ENDM
 
 .code
 
+CALL_VERIFICAR_COLISION MACRO proc_colision
+    call proc_colision
+    cmp bala_activa, 0
+    je salida_colisiones
+ENDM
+
 CALL_COLISION_ALIEN MACRO proc_colision
     call proc_colision
     cmp jugador_vivo, 0
@@ -544,153 +550,153 @@ verificar_colisiones PROC
     ; FILA 1
     cmp alien1_1_vivo, 1
     jne ver_a1_2
-    call verificar_colision_alien1_1
+    CALL_VERIFICAR_COLISION verificar_colision_alien1_1
 ver_a1_2:
     cmp alien1_2_vivo, 1
     jne ver_a1_3
-    call verificar_colision_alien1_2
+    CALL_VERIFICAR_COLISION verificar_colision_alien1_2
 ver_a1_3:
     cmp alien1_3_vivo, 1
     jne ver_a1_4
-    call verificar_colision_alien1_3
+    CALL_VERIFICAR_COLISION verificar_colision_alien1_3
 ver_a1_4:
     cmp alien1_4_vivo, 1
     jne ver_a1_5
-    call verificar_colision_alien1_4
+    CALL_VERIFICAR_COLISION verificar_colision_alien1_4
 ver_a1_5:
     cmp alien1_5_vivo, 1
     jne ver_a1_6
-    call verificar_colision_alien1_5
+    CALL_VERIFICAR_COLISION verificar_colision_alien1_5
 ver_a1_6:
     cmp alien1_6_vivo, 1
     jne ver_a1_7
-    call verificar_colision_alien1_6
+    CALL_VERIFICAR_COLISION verificar_colision_alien1_6
 ver_a1_7:
     cmp alien1_7_vivo, 1
     jne ver_a1_8
-    call verificar_colision_alien1_7
+    CALL_VERIFICAR_COLISION verificar_colision_alien1_7
 ver_a1_8:
     cmp alien1_8_vivo, 1
     jne ver_a1_9
-    call verificar_colision_alien1_8
+    CALL_VERIFICAR_COLISION verificar_colision_alien1_8
 ver_a1_9:
     cmp alien1_9_vivo, 1
     jne ver_a2_1
-    call verificar_colision_alien1_9
+    CALL_VERIFICAR_COLISION verificar_colision_alien1_9
     
     ; FILA 2
 ver_a2_1:
     cmp alien2_1_vivo, 1
     jne ver_a2_2
-    call verificar_colision_alien2_1
+    CALL_VERIFICAR_COLISION verificar_colision_alien2_1
 ver_a2_2:
     cmp alien2_2_vivo, 1
     jne ver_a2_3
-    call verificar_colision_alien2_2
+    CALL_VERIFICAR_COLISION verificar_colision_alien2_2
 ver_a2_3:
     cmp alien2_3_vivo, 1
     jne ver_a2_4
-    call verificar_colision_alien2_3
+    CALL_VERIFICAR_COLISION verificar_colision_alien2_3
 ver_a2_4:
     cmp alien2_4_vivo, 1
     jne ver_a2_5
-    call verificar_colision_alien2_4
+    CALL_VERIFICAR_COLISION verificar_colision_alien2_4
 ver_a2_5:
     cmp alien2_5_vivo, 1
     jne ver_a2_6
-    call verificar_colision_alien2_5
+    CALL_VERIFICAR_COLISION verificar_colision_alien2_5
 ver_a2_6:
     cmp alien2_6_vivo, 1
     jne ver_a2_7
-    call verificar_colision_alien2_6
+    CALL_VERIFICAR_COLISION verificar_colision_alien2_6
 ver_a2_7:
     cmp alien2_7_vivo, 1
     jne ver_a2_8
-    call verificar_colision_alien2_7
+    CALL_VERIFICAR_COLISION verificar_colision_alien2_7
 ver_a2_8:
     cmp alien2_8_vivo, 1
     jne ver_a2_9
-    call verificar_colision_alien2_8
+    CALL_VERIFICAR_COLISION verificar_colision_alien2_8
 ver_a2_9:
     cmp alien2_9_vivo, 1
     jne ver_a3_1
-    call verificar_colision_alien2_9
+    CALL_VERIFICAR_COLISION verificar_colision_alien2_9
     
     ; FILA 3
 ver_a3_1:
     cmp alien3_1_vivo, 1
     jne ver_a3_2
-    call verificar_colision_alien3_1
+    CALL_VERIFICAR_COLISION verificar_colision_alien3_1
 ver_a3_2:
     cmp alien3_2_vivo, 1
     jne ver_a3_3
-    call verificar_colision_alien3_2
+    CALL_VERIFICAR_COLISION verificar_colision_alien3_2
 ver_a3_3:
     cmp alien3_3_vivo, 1
     jne ver_a3_4
-    call verificar_colision_alien3_3
+    CALL_VERIFICAR_COLISION verificar_colision_alien3_3
 ver_a3_4:
     cmp alien3_4_vivo, 1
     jne ver_a3_5
-    call verificar_colision_alien3_4
+    CALL_VERIFICAR_COLISION verificar_colision_alien3_4
 ver_a3_5:
     cmp alien3_5_vivo, 1
     jne ver_a3_6
-    call verificar_colision_alien3_5
+    CALL_VERIFICAR_COLISION verificar_colision_alien3_5
 ver_a3_6:
     cmp alien3_6_vivo, 1
     jne ver_a3_7
-    call verificar_colision_alien3_6
+    CALL_VERIFICAR_COLISION verificar_colision_alien3_6
 ver_a3_7:
     cmp alien3_7_vivo, 1
     jne ver_a3_8
-    call verificar_colision_alien3_7
+    CALL_VERIFICAR_COLISION verificar_colision_alien3_7
 ver_a3_8:
     cmp alien3_8_vivo, 1
     jne ver_a3_9
-    call verificar_colision_alien3_8
+    CALL_VERIFICAR_COLISION verificar_colision_alien3_8
 ver_a3_9:
     cmp alien3_9_vivo, 1
     jne ver_a4_1
-    call verificar_colision_alien3_9
+    CALL_VERIFICAR_COLISION verificar_colision_alien3_9
     
     ; FILA 4
 ver_a4_1:
     cmp alien4_1_vivo, 1
     jne ver_a4_2
-    call verificar_colision_alien4_1
+    CALL_VERIFICAR_COLISION verificar_colision_alien4_1
 ver_a4_2:
     cmp alien4_2_vivo, 1
     jne ver_a4_3
-    call verificar_colision_alien4_2
+    CALL_VERIFICAR_COLISION verificar_colision_alien4_2
 ver_a4_3:
     cmp alien4_3_vivo, 1
     jne ver_a4_4
-    call verificar_colision_alien4_3
+    CALL_VERIFICAR_COLISION verificar_colision_alien4_3
 ver_a4_4:
     cmp alien4_4_vivo, 1
     jne ver_a4_5
-    call verificar_colision_alien4_4
+    CALL_VERIFICAR_COLISION verificar_colision_alien4_4
 ver_a4_5:
     cmp alien4_5_vivo, 1
     jne ver_a4_6
-    call verificar_colision_alien4_5
+    CALL_VERIFICAR_COLISION verificar_colision_alien4_5
 ver_a4_6:
     cmp alien4_6_vivo, 1
     jne ver_a4_7
-    call verificar_colision_alien4_6
+    CALL_VERIFICAR_COLISION verificar_colision_alien4_6
 ver_a4_7:
     cmp alien4_7_vivo, 1
     jne ver_a4_8
-    call verificar_colision_alien4_7
+    CALL_VERIFICAR_COLISION verificar_colision_alien4_7
 ver_a4_8:
     cmp alien4_8_vivo, 1
     jne ver_a4_9
-    call verificar_colision_alien4_8
+    CALL_VERIFICAR_COLISION verificar_colision_alien4_8
 ver_a4_9:
     cmp alien4_9_vivo, 1
     jne salida_colisiones
-    call verificar_colision_alien4_9
+    CALL_VERIFICAR_COLISION verificar_colision_alien4_9
     
 salida_colisiones:
     ret
