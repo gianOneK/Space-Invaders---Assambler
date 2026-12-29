@@ -24,6 +24,7 @@ MENU_DISENO MACRO
     local col_izq_7, col_izq_8, col_izq_9, col_izq_10, col_izq_12
     local col_izq_13, col_izq_14, col_izq_15, col_izq_16, col_izq_17
     local col_izq_18, col_izq_19, col_izq_20
+    local color_16, color_17, color_18, color_19, color_20
     local nav1_back, nav2_back, nav3_back, volver_naves
 
     mov ax, 0013h
@@ -936,7 +937,38 @@ col_izq_20:
 
 color_seleccionado:
     ; dl contiene el color seleccionado (1-20)
+    cmp dl, 16
+    je color_16
+    cmp dl, 17
+    je color_17
+    cmp dl, 18
+    je color_18
+    cmp dl, 19
+    je color_19
+    cmp dl, 20
+    je color_20
+
     mov color_nave, dl
+    jmp fin_menu
+
+color_16:
+    mov color_nave, 160
+    jmp fin_menu
+
+color_17:
+    mov color_nave, 32
+    jmp fin_menu
+
+color_18:
+    mov color_nave, 64
+    jmp fin_menu
+
+color_19:
+    mov color_nave, 128
+    jmp fin_menu
+
+color_20:
+    mov color_nave, 200
     jmp fin_menu
 
 volver_naves:
