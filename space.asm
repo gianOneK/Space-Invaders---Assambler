@@ -22,11 +22,13 @@ INCLUDE persis.asm
 
     ; Archivo con historial de puntajes
     archivo_puntajes db "puntajes.dat", 0
+    error_persistencia_msg db "Error al acceder a puntajes.dat. Presione una tecla...", "$"
     
     ; Guardar los 3 mejores puntajes en memoria
     top_puntaje_1 dw 0
     top_puntaje_2 dw 0
     top_puntaje_3 dw 0
+    error_persistencia db 0
     
     ;AUXILIARES PARA LLAMAR MACROS
     aux_alien_x dw ?
