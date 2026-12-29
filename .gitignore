@@ -1,0 +1,8 @@
+*.obj
+*.exe
+*.map
+*.lst
+*.tmp
+stderr.txt
+stdout.txt
+puntajes.dat
