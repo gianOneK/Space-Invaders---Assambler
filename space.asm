@@ -791,8 +791,6 @@ verificar_colision_jugador PROC
     cmp ax, bx
     jg no_colision_jugador
     
-    ; COLISIÓOOOOOON
-    ; Limpiar la pila antes de salir
     mov jugador_vivo, 0
     dec jugador_vidas
     mov bala_alien_activa, 0

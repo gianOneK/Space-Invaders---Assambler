@@ -1,7 +1,5 @@
-;====================================================
 ; ARCHIVO PARA LOGICA DE CREACION Y ACTUALIZACION 
 ;              DE LAS 3 NAVES
-;====================================================
 .data
 
   x1 dw ?
@@ -1615,9 +1613,7 @@ DIBUJAR_NAV_2 MACRO punt_x, punt_y, color, escala
   push dx
   push si
 
-  ;-----------------------------------------
   ;  COLUMNA IZQUIERDA
-  ;-----------------------------------------
   ;y1
   mov ax, 5
   mov cx, escala
@@ -1920,9 +1916,7 @@ mov al, color
 mov [col], al   
   call DibujarCuadrito ; x1, y1, x2, y2
 
- ;-----------------------------------------
   ;  COLUMNA DERECHA
-  ;-----------------------------------------
   ;y1
   mov ax, 5
   mov cx, escala
@@ -2372,9 +2366,7 @@ DIBUJAR_NAV_3 MACRO punt_x, punt_y, color, escala
   push dx
   push si
 
-  ;-----------------------------------------
   ;  COLUMNA IZQUIERDA
-  ;-----------------------------------------
  ;y1
  mov ax, 14
  mov cx, escala
@@ -2709,9 +2701,7 @@ mov al, color
 mov [col], al   
   call DibujarCuadrito
 
- ;-----------------------------------------
   ;  COLUMNA DERECHA
-  ;-----------------------------------------
   ;y1
   mov ax, 8
   mov cx, escala

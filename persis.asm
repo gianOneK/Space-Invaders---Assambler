@@ -1,6 +1,4 @@
-;====================================================
 ;  ARCHIVO PARA LOGICA DE PERSISTENCIA
-;====================================================
 
 .code
 actualizar_top_3 PROC
@@ -61,9 +59,7 @@ no_entra_top3:
 actualizar_top_3 ENDP
 
 
-;====================================================
 ; PROCEDIMIENTO: GUARDAR TOP 3 EN ARCHIVO
-;====================================================
 
 guardar_top_3_archivo PROC
     push ax
@@ -113,9 +109,7 @@ fin_guardar_top3:
 guardar_top_3_archivo ENDP
 
 
-;====================================================
 ; PROCEDIMIENTO: CARGAR TOP 3 DEL ARCHIVO
-;====================================================
 
 cargar_top_3_archivo PROC
     push ax
@@ -220,9 +214,7 @@ mostrar_error_persistencia ENDP
 
 
 
-;====================================================
 ; PROCEDIMIENTO: MOSTRAR TOP 3 EN PANTALLA
-;====================================================
 
 mostrar_top_3 PROC
     push ax

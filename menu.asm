@@ -1893,11 +1893,7 @@ ENDM
 
 
 
-;====================================================
-;===================================================
 ;LETRAS MAS PEQUEÑAS PARA OPCIONES
-;====================================================
-;==================================================
 
 ; ---------------------------
 ; LETRA J
@@ -2693,9 +2689,7 @@ DIBUJAR_R_PE MACRO pos_x, pos_y, color, escala
     call DibujarQuad
 
 ENDM
-;----------
 ; LETRA P
-;---------------
 DIBUJAR_P_PE MACRO pos_x, pos_y, color, escala
     ; Fila 1 (top horizontal)
     ;y1

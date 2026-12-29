@@ -392,9 +392,7 @@ dibujar_alien_done:
     ret
 dibujar_todos_aliens ENDP
 
-;__________________________________________________
 ; METODOS QUE LLAMAN LAS MACROS DE DIBUJO DE ALIENS
-;__________________________________________________
 dibujar_alien_pro PROC NEAR
     mov aux_alien_x, ax
     mov aux_alien_y, cx
@@ -538,7 +536,6 @@ actualizar_todos_aliens ENDP
 ; PROCEDIMIENTOS DE LIMPIEZA DE ALIENS
 ; ________________________________________
 
-; FILA 1
 
 
 limpiar_alien_generico PROC

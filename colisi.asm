@@ -176,7 +176,6 @@ verificar_colision_aliens_jugador ENDP
 ; PROCEDIMIENTOS INDIVIDUALES DE COLISIÓN
 ; ________________________________________
 
-; FILA 1
 
 
 
@@ -302,6 +301,3 @@ verificar_colisiones_done:
     ret
 verificar_colisiones ENDP
 
-
-
-; FILA 1 - Procedimientos de colisión

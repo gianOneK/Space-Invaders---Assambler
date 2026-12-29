@@ -1,6 +1,4 @@
-;=============================================
 ;ARCHIVO PARA EL MANEJO DE NUMEROS EN PANTALLA
-;=============================================
 .data
     p_x dw ?
     p_y dw ?
