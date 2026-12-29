@@ -2,6 +2,11 @@ DIBUJAR_BARRICADA MACRO barricada_x1, barricada_x2, barricada_y1, barricada_y2
     ; Usamos LOCAL para que las etiquetas Dibujar_filas y Dibujar_pixel
     ; sean únicas si la macro se llama varias veces.
     LOCAL Dibujar_filas, Fin_Fila, Barricada_Fin, Dibujar_pixel
+
+    push ax
+    push bx
+    push cx
+    push dx
     
     ; --- Configuración inicial del pixel ---
     mov al, 04h          ; Color del pixel: 
@@ -34,6 +39,10 @@ Fin_Fila:
     jmp Dibujar_filas
     
 Barricada_Fin:
+    pop dx
+    pop cx
+    pop bx
+    pop ax
 ENDM
 
 DETECTAR_COLISION_BALA_BARRICADA MACRO barricada_x1, barricada_x2, barricada_y1, barricada_y2
