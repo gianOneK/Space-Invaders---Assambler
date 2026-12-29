@@ -725,7 +725,7 @@ generar_disparo_alien PROC
     ; Generar número aleatorio (0-35 para 36 aliens)
     call obtener_random
     mov bx, ax
-    and bx, 31               ; Limitar a 0-31 (aproximadamente)
+    and bx, 63               ; Limitar a 0-63 antes de rechazar 36-63
     cmp bx, 35
     jg fin_generar_disparo
     
