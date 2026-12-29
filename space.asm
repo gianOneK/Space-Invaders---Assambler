@@ -37,154 +37,118 @@ INCLUDE persis.asm
     aux_puntajebase_alien dw ?
 
 
-    ;___FILA 1 DE ALIENS (Y =20) ___
-    alien1_1_x      dw 15   
-    alien1_1_y      dw 20
-    alien1_1_vivo   dw 1
-    
-    alien1_2_x      dw 35
-    alien1_2_y      dw 20
-    alien1_2_vivo   dw 1
-    
-    alien1_3_x      dw 55
-    alien1_3_y      dw 20
-    alien1_3_vivo   dw 1
-    
-    alien1_4_x      dw 75
-    alien1_4_y      dw 20
-    alien1_4_vivo   dw 1
-    
-    alien1_5_x      dw 95
-    alien1_5_y      dw 20
-    alien1_5_vivo   dw 1
-    
-    alien1_6_x      dw 115
-    alien1_6_y      dw 20
-    alien1_6_vivo   dw 1
-    
-    alien1_7_x      dw 135
-    alien1_7_y      dw 20
-    alien1_7_vivo   dw 1
-    
-    alien1_8_x      dw 155
-    alien1_8_y      dw 20
-    alien1_8_vivo   dw 1
-    
-    alien1_9_x      dw 175
-    alien1_9_y      dw 20
-    alien1_9_vivo   dw 1
-    
-    ; ___FILA 2 DE ALIENS (Y = 35)____ 
-    alien2_1_x      dw 15
-    alien2_1_y      dw 35
-    alien2_1_vivo   dw 1
-    
-    alien2_2_x      dw 35
-    alien2_2_y      dw 35
-    alien2_2_vivo   dw 1
-    
-    alien2_3_x      dw 55
-    alien2_3_y      dw 35
-    alien2_3_vivo   dw 1
-    
-    alien2_4_x      dw 75
-    alien2_4_y      dw 35
-    alien2_4_vivo   dw 1
-    
-    alien2_5_x      dw 95
-    alien2_5_y      dw 35
-    alien2_5_vivo   dw 1
-    
-    alien2_6_x      dw 115
-    alien2_6_y      dw 35
-    alien2_6_vivo   dw 1
-    
-    alien2_7_x      dw 135
-    alien2_7_y      dw 35
-    alien2_7_vivo   dw 1
-    
-    alien2_8_x      dw 155
-    alien2_8_y      dw 35
-    alien2_8_vivo   dw 1
-    
-    alien2_9_x      dw 175
-    alien2_9_y      dw 35
-    alien2_9_vivo   dw 1
-    
-    ;___FILA 3 DE ALIENS (Y = 50)___
-    alien3_1_x      dw 15
-    alien3_1_y      dw 50
-    alien3_1_vivo   dw 1
-    
-    alien3_2_x      dw 35
-    alien3_2_y      dw 50
-    alien3_2_vivo   dw 1
-    
-    alien3_3_x      dw 55
-    alien3_3_y      dw 50
-    alien3_3_vivo   dw 1
-    
-    alien3_4_x      dw 75
-    alien3_4_y      dw 50
-    alien3_4_vivo   dw 1
-    
-    alien3_5_x      dw 95
-    alien3_5_y      dw 50
-    alien3_5_vivo   dw 1
-    
-    alien3_6_x      dw 115
-    alien3_6_y      dw 50
-    alien3_6_vivo   dw 1
-    
-    alien3_7_x      dw 135
-    alien3_7_y      dw 50
-    alien3_7_vivo   dw 1
-    
-    alien3_8_x      dw 155
-    alien3_8_y      dw 50
-    alien3_8_vivo   dw 1
-    
-    alien3_9_x      dw 175
-    alien3_9_y      dw 50
-    alien3_9_vivo   dw 1
-    
-    ;____FILA 4 DE ALIENS (Y = 65)_____
-    alien4_1_x      dw 15
-    alien4_1_y      dw 65
-    alien4_1_vivo   dw 1
-    
-    alien4_2_x      dw 35
-    alien4_2_y      dw 65
-    alien4_2_vivo   dw 1
-    
-    alien4_3_x      dw 55
-    alien4_3_y      dw 65
-    alien4_3_vivo   dw 1
-    
-    alien4_4_x      dw 75
-    alien4_4_y      dw 65
-    alien4_4_vivo   dw 1
-    
-    alien4_5_x      dw 95
-    alien4_5_y      dw 65
-    alien4_5_vivo   dw 1
-    
-    alien4_6_x      dw 115
-    alien4_6_y      dw 65
-    alien4_6_vivo   dw 1
-    
-    alien4_7_x      dw 135
-    alien4_7_y      dw 65
-    alien4_7_vivo   dw 1
-    
-    alien4_8_x      dw 155
-    alien4_8_y      dw 65
-    alien4_8_vivo   dw 1
-    
-    alien4_9_x      dw 175
-    alien4_9_y      dw 65
-    alien4_9_vivo   dw 1
+    alien_x dw 36 dup(?)
+    alien_y dw 36 dup(?)
+    alien_vivo dw 36 dup(?)
 
+    alien1_1_x EQU alien_x[0]
+    alien1_1_y EQU alien_y[0]
+    alien1_1_vivo EQU alien_vivo[0]
+    alien1_2_x EQU alien_x[1]
+    alien1_2_y EQU alien_y[1]
+    alien1_2_vivo EQU alien_vivo[1]
+    alien1_3_x EQU alien_x[2]
+    alien1_3_y EQU alien_y[2]
+    alien1_3_vivo EQU alien_vivo[2]
+    alien1_4_x EQU alien_x[3]
+    alien1_4_y EQU alien_y[3]
+    alien1_4_vivo EQU alien_vivo[3]
+    alien1_5_x EQU alien_x[4]
+    alien1_5_y EQU alien_y[4]
+    alien1_5_vivo EQU alien_vivo[4]
+    alien1_6_x EQU alien_x[5]
+    alien1_6_y EQU alien_y[5]
+    alien1_6_vivo EQU alien_vivo[5]
+    alien1_7_x EQU alien_x[6]
+    alien1_7_y EQU alien_y[6]
+    alien1_7_vivo EQU alien_vivo[6]
+    alien1_8_x EQU alien_x[7]
+    alien1_8_y EQU alien_y[7]
+    alien1_8_vivo EQU alien_vivo[7]
+    alien1_9_x EQU alien_x[8]
+    alien1_9_y EQU alien_y[8]
+    alien1_9_vivo EQU alien_vivo[8]
+    alien2_1_x EQU alien_x[9]
+    alien2_1_y EQU alien_y[9]
+    alien2_1_vivo EQU alien_vivo[9]
+    alien2_2_x EQU alien_x[10]
+    alien2_2_y EQU alien_y[10]
+    alien2_2_vivo EQU alien_vivo[10]
+    alien2_3_x EQU alien_x[11]
+    alien2_3_y EQU alien_y[11]
+    alien2_3_vivo EQU alien_vivo[11]
+    alien2_4_x EQU alien_x[12]
+    alien2_4_y EQU alien_y[12]
+    alien2_4_vivo EQU alien_vivo[12]
+    alien2_5_x EQU alien_x[13]
+    alien2_5_y EQU alien_y[13]
+    alien2_5_vivo EQU alien_vivo[13]
+    alien2_6_x EQU alien_x[14]
+    alien2_6_y EQU alien_y[14]
+    alien2_6_vivo EQU alien_vivo[14]
+    alien2_7_x EQU alien_x[15]
+    alien2_7_y EQU alien_y[15]
+    alien2_7_vivo EQU alien_vivo[15]
+    alien2_8_x EQU alien_x[16]
+    alien2_8_y EQU alien_y[16]
+    alien2_8_vivo EQU alien_vivo[16]
+    alien2_9_x EQU alien_x[17]
+    alien2_9_y EQU alien_y[17]
+    alien2_9_vivo EQU alien_vivo[17]
+    alien3_1_x EQU alien_x[18]
+    alien3_1_y EQU alien_y[18]
+    alien3_1_vivo EQU alien_vivo[18]
+    alien3_2_x EQU alien_x[19]
+    alien3_2_y EQU alien_y[19]
+    alien3_2_vivo EQU alien_vivo[19]
+    alien3_3_x EQU alien_x[20]
+    alien3_3_y EQU alien_y[20]
+    alien3_3_vivo EQU alien_vivo[20]
+    alien3_4_x EQU alien_x[21]
+    alien3_4_y EQU alien_y[21]
+    alien3_4_vivo EQU alien_vivo[21]
+    alien3_5_x EQU alien_x[22]
+    alien3_5_y EQU alien_y[22]
+    alien3_5_vivo EQU alien_vivo[22]
+    alien3_6_x EQU alien_x[23]
+    alien3_6_y EQU alien_y[23]
+    alien3_6_vivo EQU alien_vivo[23]
+    alien3_7_x EQU alien_x[24]
+    alien3_7_y EQU alien_y[24]
+    alien3_7_vivo EQU alien_vivo[24]
+    alien3_8_x EQU alien_x[25]
+    alien3_8_y EQU alien_y[25]
+    alien3_8_vivo EQU alien_vivo[25]
+    alien3_9_x EQU alien_x[26]
+    alien3_9_y EQU alien_y[26]
+    alien3_9_vivo EQU alien_vivo[26]
+    alien4_1_x EQU alien_x[27]
+    alien4_1_y EQU alien_y[27]
+    alien4_1_vivo EQU alien_vivo[27]
+    alien4_2_x EQU alien_x[28]
+    alien4_2_y EQU alien_y[28]
+    alien4_2_vivo EQU alien_vivo[28]
+    alien4_3_x EQU alien_x[29]
+    alien4_3_y EQU alien_y[29]
+    alien4_3_vivo EQU alien_vivo[29]
+    alien4_4_x EQU alien_x[30]
+    alien4_4_y EQU alien_y[30]
+    alien4_4_vivo EQU alien_vivo[30]
+    alien4_5_x EQU alien_x[31]
+    alien4_5_y EQU alien_y[31]
+    alien4_5_vivo EQU alien_vivo[31]
+    alien4_6_x EQU alien_x[32]
+    alien4_6_y EQU alien_y[32]
+    alien4_6_vivo EQU alien_vivo[32]
+    alien4_7_x EQU alien_x[33]
+    alien4_7_y EQU alien_y[33]
+    alien4_7_vivo EQU alien_vivo[33]
+    alien4_8_x EQU alien_x[34]
+    alien4_8_y EQU alien_y[34]
+    alien4_8_vivo EQU alien_vivo[34]
+    alien4_9_x EQU alien_x[35]
+    alien4_9_y EQU alien_y[35]
+    alien4_9_vivo EQU alien_vivo[35]
 
     ;____Puntaje_________
      
@@ -772,558 +736,33 @@ obtener_random ENDP
 ; ________________________________________
 
 seleccionar_alien_disparador PROC
-    ; BX contiene el índice del alien (0-35)
-    cmp bx, 0
-    je intenta_alien1_1
-    cmp bx, 1
-    je intenta_alien1_2
-    cmp bx, 2
-    je intenta_alien1_3
-    cmp bx, 3
-    je intenta_alien1_4
-    cmp bx, 4
-    je intenta_alien1_5
-    cmp bx, 5
-    je intenta_alien1_6
-    cmp bx, 6
-    je intenta_alien1_7
-    cmp bx, 7
-    je intenta_alien1_8
-    cmp bx, 8
-    je intenta_alien1_9
-    
-    cmp bx, 9
-    je intenta_alien2_1
-    cmp bx, 10
-    je intenta_alien2_2
-    cmp bx, 11
-    je intenta_alien2_3
-    cmp bx, 12
-    je intenta_alien2_4
-    cmp bx, 13
-    je intenta_alien2_5
-    cmp bx, 14
-    je intenta_alien2_6
-    cmp bx, 15
-    je intenta_alien2_7
-    cmp bx, 16
-    je intenta_alien2_8
-    cmp bx, 17
-    je intenta_alien2_9
-    
-    cmp bx, 18
-    je intenta_alien3_1
-    cmp bx, 19
-    je intenta_alien3_2
-    cmp bx, 20
-    je intenta_alien3_3
-    cmp bx, 21
-    je intenta_alien3_4
-    cmp bx, 22
-    je intenta_alien3_5
-    cmp bx, 23
-    je intenta_alien3_6
-    cmp bx, 24
-    je intenta_alien3_7
-    cmp bx, 25
-    je intenta_alien3_8
-    cmp bx, 26
-    je intenta_alien3_9
-    
-    cmp bx, 27
-    je intenta_alien4_1
-    cmp bx, 28
-    je intenta_alien4_2
-    cmp bx, 29
-    je intenta_alien4_3
-    cmp bx, 30
-    je intenta_alien4_4
-    cmp bx, 31
-    je intenta_alien4_5
-    cmp bx, 32
-    je intenta_alien4_6
-    cmp bx, 33
-    je intenta_alien4_7
-    cmp bx, 34
-    je intenta_alien4_8
+    push ax
+    push bx
+    push cx
+    push si
+
     cmp bx, 35
-    je intenta_alien4_9
-    
-    jmp fin_seleccionar_alien
+    jg fin_seleccionar_alien
 
-; FILA 1
-intenta_alien1_1:
-    cmp alien1_1_vivo, 1
+    mov si, bx
+    shl si, 1
+    cmp alien_vivo[si], 1
     jne fin_seleccionar_alien
-    mov ax, alien1_1_x
+
+    mov ax, alien_x[si]
     add ax, 5
     mov bala_alien_x, ax
-    mov ax, alien1_1_y
+    mov ax, alien_y[si]
     add ax, 8
     mov bala_alien_y, ax
     mov bala_alien_y_anterior, ax
     mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
 
-intenta_alien1_2:
-    cmp alien1_2_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien1_2_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien1_2_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-intenta_alien1_3:
-    cmp alien1_3_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien1_3_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien1_3_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-intenta_alien1_4:
-    cmp alien1_4_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien1_4_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien1_4_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-intenta_alien1_5:
-    cmp alien1_5_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien1_5_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien1_5_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-intenta_alien1_6:
-    cmp alien1_6_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien1_6_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien1_6_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-intenta_alien1_7:
-    cmp alien1_7_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien1_7_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien1_7_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-intenta_alien1_8:
-    cmp alien1_8_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien1_8_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien1_8_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-intenta_alien1_9:
-    cmp alien1_9_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien1_9_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien1_9_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-; FILA 2
-intenta_alien2_1:
-    cmp alien2_1_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien2_1_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien2_1_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-intenta_alien2_2:
-    cmp alien2_2_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien2_2_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien2_2_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-intenta_alien2_3:
-    cmp alien2_3_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien2_3_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien2_3_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-intenta_alien2_4:
-    cmp alien2_4_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien2_4_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien2_4_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-intenta_alien2_5:
-    cmp alien2_5_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien2_5_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien2_5_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-intenta_alien2_6:
-    cmp alien2_6_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien2_6_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien2_6_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-intenta_alien2_7:
-    cmp alien2_7_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien2_7_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien2_7_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-intenta_alien2_8:
-    cmp alien2_8_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien2_8_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien2_8_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-intenta_alien2_9:
-    cmp alien2_9_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien2_9_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien2_9_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-; FILA 3
-intenta_alien3_1:
-    cmp alien3_1_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien3_1_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien3_1_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-intenta_alien3_2:
-    cmp alien3_2_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien3_2_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien3_2_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-intenta_alien3_3:
-    cmp alien3_3_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien3_3_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien3_3_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-intenta_alien3_4:
-    cmp alien3_4_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien3_4_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien3_4_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-intenta_alien3_5:
-    cmp alien3_5_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien3_5_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien3_5_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-intenta_alien3_6:
-    cmp alien3_6_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien3_6_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien3_6_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-intenta_alien3_7:
-    cmp alien3_7_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien3_7_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien3_7_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-intenta_alien3_8:
-    cmp alien3_8_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien3_8_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien3_8_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-intenta_alien3_9:
-    cmp alien3_9_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien3_9_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien3_9_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-; FILA 4
-intenta_alien4_1:
-    cmp alien4_1_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien4_1_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien4_1_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-intenta_alien4_2:
-    cmp alien4_2_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien4_2_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien4_2_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-intenta_alien4_3:
-    cmp alien4_3_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien4_3_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien4_3_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-intenta_alien4_4:
-    cmp alien4_4_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien4_4_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien4_4_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-intenta_alien4_5:
-    cmp alien4_5_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien4_5_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien4_5_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-intenta_alien4_6:
-    cmp alien4_6_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien4_6_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien4_6_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-intenta_alien4_7:
-    cmp alien4_7_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien4_7_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien4_7_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-intenta_alien4_8:
-    cmp alien4_8_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien4_8_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien4_8_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-intenta_alien4_9:
-    cmp alien4_9_vivo, 1
-    jne fin_seleccionar_alien
-    mov ax, alien4_9_x
-    add ax, 5
-    mov bala_alien_x, ax
-    mov ax, alien4_9_y
-    add ax, 8
-    mov bala_alien_y, ax
-    mov bala_alien_y_anterior, ax
-    mov bala_alien_activa, 1
-    jmp fin_seleccionar_alien
-
-    fin_seleccionar_alien:
+fin_seleccionar_alien:
+    pop si
+    pop cx
+    pop bx
+    pop ax
     ret
 seleccionar_alien_disparador ENDP
 
@@ -1382,181 +821,72 @@ verificar_colision_jugador ENDP
 ; ___ REINICIALIZAR VARIABLES ___
 
 reinicializar_juego PROC
-    ; Reiniciar posición del jugador
+    push ax
+    push bx
+    push cx
+    push dx
+    push bp
+    push di
+
     mov jugador_x, 150
     mov jugador_y, 170
     mov jugador_vivo, 1
-    
-    ; Reiniciar balas
+
     mov bala_activa, 0
     mov bala_alien_activa, 0
 
-; REINICIAR POSICIONES DE ALIENS
-; ___FILA 1 DE ALIENS (Y = 20)___
-    mov alien1_1_x, 15
-    mov alien1_1_y, 20
-    mov alien1_1_vivo, 1
+    mov bp, 0
+reiniciar_alien_loop:
+    cmp bp, 36
+    jge reiniciar_alien_done
 
-    mov alien1_2_x, 35
-    mov alien1_2_y, 20
-    mov alien1_2_vivo, 1
+    mov di, bp
+    shl di, 1
 
-    mov alien1_3_x, 55
-    mov alien1_3_y, 20
-    mov alien1_3_vivo, 1
+    mov ax, bp
+    mov dx, 0
+    mov bx, 9
+    div bx
+    mov cx, dx
+    mov ax, dx
+    mov bx, 20
+    mul bx
+    add ax, 15
+    mov alien_x[di], ax
 
-    mov alien1_4_x, 75
-    mov alien1_4_y, 20
-    mov alien1_4_vivo, 1
+    mov ax, bp
+    mov dx, 0
+    mov bx, 9
+    div bx
+    mov bx, 15
+    mul bx
+    add ax, 20
+    mov alien_y[di], ax
+    mov alien_vivo[di], 1
 
-    mov alien1_5_x, 95
-    mov alien1_5_y, 20
-    mov alien1_5_vivo, 1
+    inc bp
+    jmp reiniciar_alien_loop
 
-    mov alien1_6_x, 115
-    mov alien1_6_y, 20
-    mov alien1_6_vivo, 1
-
-    mov alien1_7_x, 135
-    mov alien1_7_y, 20
-    mov alien1_7_vivo, 1
-
-    mov alien1_8_x, 155
-    mov alien1_8_y, 20
-    mov alien1_8_vivo, 1
-
-    mov alien1_9_x, 175
-    mov alien1_9_y, 20
-    mov alien1_9_vivo, 1
-
-
-; ___FILA 2 DE ALIENS (Y = 35)___
-    mov alien2_1_x, 15
-    mov alien2_1_y, 35
-    mov alien2_1_vivo, 1
-
-    mov alien2_2_x, 35
-    mov alien2_2_y, 35
-    mov alien2_2_vivo, 1
-
-    mov alien2_3_x, 55
-    mov alien2_3_y, 35
-    mov alien2_3_vivo, 1
-
-    mov alien2_4_x, 75
-    mov alien2_4_y, 35
-    mov alien2_4_vivo, 1
-
-    mov alien2_5_x, 95
-    mov alien2_5_y, 35
-    mov alien2_5_vivo, 1
-
-    mov alien2_6_x, 115
-    mov alien2_6_y, 35
-    mov alien2_6_vivo, 1
-
-    mov alien2_7_x, 135
-    mov alien2_7_y, 35
-    mov alien2_7_vivo, 1
-
-    mov alien2_8_x, 155
-    mov alien2_8_y, 35
-    mov alien2_8_vivo, 1
-
-    mov alien2_9_x, 175
-    mov alien2_9_y, 35
-    mov alien2_9_vivo, 1
-
-
-; ___FILA 3 DE ALIENS (Y = 50)___
-    mov alien3_1_x, 15
-    mov alien3_1_y, 50
-    mov alien3_1_vivo, 1
-
-    mov alien3_2_x, 35
-    mov alien3_2_y, 50
-    mov alien3_2_vivo, 1
-
-    mov alien3_3_x, 55
-    mov alien3_3_y, 50
-    mov alien3_3_vivo, 1
-
-    mov alien3_4_x, 75
-    mov alien3_4_y, 50
-    mov alien3_4_vivo, 1
-
-    mov alien3_5_x, 95
-    mov alien3_5_y, 50
-    mov alien3_5_vivo, 1
-
-    mov alien3_6_x, 115
-    mov alien3_6_y, 50
-    mov alien3_6_vivo, 1
-
-    mov alien3_7_x, 135
-    mov alien3_7_y, 50
-    mov alien3_7_vivo, 1
-
-    mov alien3_8_x, 155
-    mov alien3_8_y, 50
-    mov alien3_8_vivo, 1
-
-    mov alien3_9_x, 175
-    mov alien3_9_y, 50
-    mov alien3_9_vivo, 1
-
-
-; ___FILA 4 DE ALIENS (Y = 65)___
-    mov alien4_1_x, 15
-    mov alien4_1_y, 65
-    mov alien4_1_vivo, 1
-
-    mov alien4_2_x, 35
-    mov alien4_2_y, 65
-    mov alien4_2_vivo, 1
-
-    mov alien4_3_x, 55
-    mov alien4_3_y, 65
-    mov alien4_3_vivo, 1
-
-    mov alien4_4_x, 75
-    mov alien4_4_y, 65
-    mov alien4_4_vivo, 1
-
-    mov alien4_5_x, 95
-    mov alien4_5_y, 65
-    mov alien4_5_vivo, 1
-
-    mov alien4_6_x, 115
-    mov alien4_6_y, 65
-    mov alien4_6_vivo, 1
-
-    mov alien4_7_x, 135
-    mov alien4_7_y, 65
-    mov alien4_7_vivo, 1
-
-    mov alien4_8_x, 155
-    mov alien4_8_y, 65
-    mov alien4_8_vivo, 1
-
-    mov alien4_9_x, 175
-    mov alien4_9_y, 65
-    mov alien4_9_vivo, 1
-    
-    ; Reiniciar contadores
+reiniciar_alien_done:
     mov cont_vivos_aliens, 36
     mov contador_delay_global, 0
     mov contador_disparo, 0
     mov direccion_fila, 1
     mov barricadas_dibu, 0
-    
+
     mov ax, delay_max_nivel
-    mov delay_max, ax 
+    mov delay_max, ax
     mov ax, delay_disparo
-    mov nivel_disparo_delay, ax 
+    mov nivel_disparo_delay, ax
     xor ax, ax
     call control_vidas_pantalla
-    
+
+    pop di
+    pop bp
+    pop dx
+    pop cx
+    pop bx
+    pop ax
     ret
 reinicializar_juego ENDP
 

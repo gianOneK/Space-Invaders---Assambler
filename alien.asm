@@ -442,230 +442,47 @@ ENDM
 ; _______________________________________________
 
 dibujar_todos_aliens PROC
-    ; FILA 1
-    cmp alien1_1_vivo, 1
-    jne d_alien1_2
-    mov ax, alien1_1_x
-    mov cx, alien1_1_y
+    push ax
+    push bx
+    push cx
+    push si
+
+    mov si, 0
+dibujar_alien_loop:
+    cmp si, 36
+    jge dibujar_alien_done
+
+    mov bx, si
+    shl bx, 1
+    cmp alien_vivo[bx], 1
+    jne dibujar_alien_next
+
+    mov ax, alien_x[bx]
+    mov cx, alien_y[bx]
+
+    cmp si, 9
+    jb dibujar_tipo_1
+    cmp si, 18
+    jb dibujar_tipo_2
+    call dibujar_alien3_pro
+    jmp dibujar_alien_next
+
+dibujar_tipo_1:
     call dibujar_alien_pro
-d_alien1_2:
-    cmp alien1_2_vivo, 1
-    jne d_alien1_3
-    mov ax, alien1_2_x
-    mov cx, alien1_2_y
-    call dibujar_alien_pro
-d_alien1_3:
-    cmp alien1_3_vivo, 1
-    jne d_alien1_4
-    mov ax, alien1_3_x
-    mov cx, alien1_3_y
-    call dibujar_alien_pro
-d_alien1_4:
-    cmp alien1_4_vivo, 1
-    jne d_alien1_5
-    mov ax, alien1_4_x
-    mov cx, alien1_4_y
-    call dibujar_alien_pro
-d_alien1_5:
-    cmp alien1_5_vivo, 1
-    jne d_alien1_6
-    mov ax, alien1_5_x
-    mov cx, alien1_5_y
-    call dibujar_alien_pro
-d_alien1_6:
-    cmp alien1_6_vivo, 1
-    jne d_alien1_7
-    mov ax, alien1_6_x
-    mov cx, alien1_6_y
-    call dibujar_alien_pro
-d_alien1_7:
-    cmp alien1_7_vivo, 1
-    jne d_alien1_8
-    mov ax, alien1_7_x
-    mov cx, alien1_7_y
-    call dibujar_alien_pro
-d_alien1_8:
-    cmp alien1_8_vivo, 1
-    jne d_alien1_9
-    mov ax, alien1_8_x
-    mov cx, alien1_8_y
-    call dibujar_alien_pro
-d_alien1_9:
-    cmp alien1_9_vivo, 1
-    jne d_alien2_1
-    mov ax, alien1_9_x
-    mov cx, alien1_9_y
-    call dibujar_alien_pro
-    
-    ; FILA 2
-d_alien2_1:
-    cmp alien2_1_vivo, 1
-    jne d_alien2_2
-    mov ax, alien2_1_x
-    mov cx, alien2_1_y
+    jmp dibujar_alien_next
+
+dibujar_tipo_2:
     call dibujar_alien2_pro
-d_alien2_2:
-    cmp alien2_2_vivo, 1
-    jne d_alien2_3
-    mov ax, alien2_2_x
-    mov cx, alien2_2_y
-    call dibujar_alien2_pro
-d_alien2_3:
-    cmp alien2_3_vivo, 1
-    jne d_alien2_4
-    mov ax, alien2_3_x
-    mov cx, alien2_3_y
-    call dibujar_alien2_pro
-d_alien2_4:
-    cmp alien2_4_vivo, 1
-    jne d_alien2_5
-    mov ax, alien2_4_x
-    mov cx, alien2_4_y
-    call dibujar_alien2_pro
-d_alien2_5:
-    cmp alien2_5_vivo, 1
-    jne d_alien2_6
-    mov ax, alien2_5_x
-    mov cx, alien2_5_y
-    call dibujar_alien2_pro
-d_alien2_6:
-    cmp alien2_6_vivo, 1
-    jne d_alien2_7
-    mov ax, alien2_6_x
-    mov cx, alien2_6_y
-    call dibujar_alien2_pro
-d_alien2_7:
-    cmp alien2_7_vivo, 1
-    jne d_alien2_8
-    mov ax, alien2_7_x
-    mov cx, alien2_7_y
-    call dibujar_alien2_pro
-d_alien2_8:
-    cmp alien2_8_vivo, 1
-    jne d_alien2_9
-    mov ax, alien2_8_x
-    mov cx, alien2_8_y
-    call dibujar_alien2_pro
-d_alien2_9:
-    cmp alien2_9_vivo, 1
-    jne d_alien3_1
-    mov ax, alien2_9_x
-    mov cx, alien2_9_y
-    call dibujar_alien2_pro
-    
-    ; FILA 3
-d_alien3_1:
-    cmp alien3_1_vivo, 1
-    jne d_alien3_2
-    mov ax, alien3_1_x
-    mov cx, alien3_1_y
-    call dibujar_alien3_pro
-d_alien3_2:
-    cmp alien3_2_vivo, 1
-    jne d_alien3_3
-    mov ax, alien3_2_x
-    mov cx, alien3_2_y
-    call dibujar_alien3_pro
-d_alien3_3:
-    cmp alien3_3_vivo, 1
-    jne d_alien3_4
-    mov ax, alien3_3_x
-    mov cx, alien3_3_y
-    call dibujar_alien3_pro
-d_alien3_4:
-    cmp alien3_4_vivo, 1
-    jne d_alien3_5
-    mov ax, alien3_4_x
-    mov cx, alien3_4_y
-    call dibujar_alien3_pro
-d_alien3_5:
-    cmp alien3_5_vivo, 1
-    jne d_alien3_6
-    mov ax, alien3_5_x
-    mov cx, alien3_5_y
-    call dibujar_alien3_pro
-d_alien3_6:
-    cmp alien3_6_vivo, 1
-    jne d_alien3_7
-    mov ax, alien3_6_x
-    mov cx, alien3_6_y
-    call dibujar_alien3_pro
-d_alien3_7:
-    cmp alien3_7_vivo, 1
-    jne d_alien3_8
-    mov ax, alien3_7_x
-    mov cx, alien3_7_y
-    call dibujar_alien3_pro
-d_alien3_8:
-    cmp alien3_8_vivo, 1
-    jne d_alien3_9
-    mov ax, alien3_8_x
-    mov cx, alien3_8_y
-    call dibujar_alien3_pro
-d_alien3_9:
-    cmp alien3_9_vivo, 1
-    jne d_alien4_1
-    mov ax, alien3_9_x
-    mov cx, alien3_9_y
-    call dibujar_alien3_pro
-    
-    ; FILA 4
-d_alien4_1:
-    cmp alien4_1_vivo, 1
-    jne d_alien4_2
-    mov ax, alien4_1_x
-    mov cx, alien4_1_y
-    call dibujar_alien3_pro
-d_alien4_2:
-    cmp alien4_2_vivo, 1
-    jne d_alien4_3
-    mov ax, alien4_2_x
-    mov cx, alien4_2_y
-    call dibujar_alien3_pro
-d_alien4_3:
-    cmp alien4_3_vivo, 1
-    jne d_alien4_4
-    mov ax, alien4_3_x
-    mov cx, alien4_3_y
-    call dibujar_alien3_pro
-d_alien4_4:
-    cmp alien4_4_vivo, 1
-    jne d_alien4_5
-    mov ax, alien4_4_x
-    mov cx, alien4_4_y
-    call dibujar_alien3_pro
-d_alien4_5:
-    cmp alien4_5_vivo, 1
-    jne d_alien4_6
-    mov ax, alien4_5_x
-    mov cx, alien4_5_y
-    call dibujar_alien3_pro
-d_alien4_6:
-    cmp alien4_6_vivo, 1
-    jne d_alien4_7
-    mov ax, alien4_6_x
-    mov cx, alien4_6_y
-    call dibujar_alien3_pro
-d_alien4_7:
-    cmp alien4_7_vivo, 1
-    jne d_alien4_8
-    mov ax, alien4_7_x
-    mov cx, alien4_7_y
-    call dibujar_alien3_pro
-d_alien4_8:
-    cmp alien4_8_vivo, 1
-    jne d_alien4_9
-    mov ax, alien4_8_x
-    mov cx, alien4_8_y
-    call dibujar_alien3_pro
-d_alien4_9:
-    cmp alien4_9_vivo, 1
-    jne salida_dibujar_aliens
-    mov ax, alien4_9_x
-    mov cx, alien4_9_y
-    call dibujar_alien3_pro
-    
-salida_dibujar_aliens:
+
+dibujar_alien_next:
+    inc si
+    jmp dibujar_alien_loop
+
+dibujar_alien_done:
+    pop si
+    pop cx
+    pop bx
+    pop ax
     ret
 dibujar_todos_aliens ENDP
 
@@ -698,458 +515,114 @@ dibujar_alien3_pro ENDP
 ; _______________________________
 
 actualizar_todos_aliens PROC
-   
+    push ax
+    push bx
+    push cx
+    push dx
+    push bp
+    push di
+    push si
+
     inc contador_delay_global
     mov ax, contador_delay_global
     cmp ax, delay_max
-    jl no_mover_aliens  ; Si no es tiempo de mover, saltar todo
-    
-    ; Es tiempo de mover: resetear contador
+    jl actualizar_alien_done
+
     mov contador_delay_global, 0
-    
-    ; Limpiar todos los aliens antes de moverlos
-    call limpiar_alien1_1
-    call limpiar_alien1_2
-    call limpiar_alien1_3
-    call limpiar_alien1_4
-    call limpiar_alien1_5
-    call limpiar_alien1_6
-    call limpiar_alien1_7
-    call limpiar_alien1_8
-    call limpiar_alien1_9
-    
-    call limpiar_alien2_1
-    call limpiar_alien2_2
-    call limpiar_alien2_3
-    call limpiar_alien2_4
-    call limpiar_alien2_5
-    call limpiar_alien2_6
-    call limpiar_alien2_7
-    call limpiar_alien2_8
-    call limpiar_alien2_9
-    
-    call limpiar_alien3_1
-    call limpiar_alien3_2
-    call limpiar_alien3_3
-    call limpiar_alien3_4
-    call limpiar_alien3_5
-    call limpiar_alien3_6
-    call limpiar_alien3_7
-    call limpiar_alien3_8
-    call limpiar_alien3_9
-    
-    call limpiar_alien4_1
-    call limpiar_alien4_2
-    call limpiar_alien4_3
-    call limpiar_alien4_4
-    call limpiar_alien4_5
-    call limpiar_alien4_6
-    call limpiar_alien4_7
-    call limpiar_alien4_8
-    call limpiar_alien4_9
-    
-    ; Mover los aliens según la dirección
-    push ax
+
+    mov bp, 0
+limpiar_alien_loop:
+    cmp bp, 36
+    jge limpiar_alien_done
+    mov bx, bp
+    shl bx, 1
+    mov di, alien_x[bx]
+    mov si, alien_y[bx]
+    call limpiar_alien_generico
+    inc bp
+    jmp limpiar_alien_loop
+
+limpiar_alien_done:
+    mov bp, 0
     mov ax, direccion_fila
     cmp ax, 1
-    je mover_derecha_todos
-    
-    ; Mover a la IZQUIERDA
-    mov ax, 5
-    sub alien1_1_x, ax
-    sub alien1_2_x, ax
-    sub alien1_3_x, ax
-    sub alien1_4_x, ax
-    sub alien1_5_x, ax
-    sub alien1_6_x, ax
-    sub alien1_7_x, ax
-    sub alien1_8_x, ax
-    sub alien1_9_x, ax
-    
-    sub alien2_1_x, ax
-    sub alien2_2_x, ax
-    sub alien2_3_x, ax
-    sub alien2_4_x, ax
-    sub alien2_5_x, ax
-    sub alien2_6_x, ax
-    sub alien2_7_x, ax
-    sub alien2_8_x, ax
-    sub alien2_9_x, ax
-    
-    sub alien3_1_x, ax
-    sub alien3_2_x, ax
-    sub alien3_3_x, ax
-    sub alien3_4_x, ax
-    sub alien3_5_x, ax
-    sub alien3_6_x, ax
-    sub alien3_7_x, ax
-    sub alien3_8_x, ax
-    sub alien3_9_x, ax
-    
-    sub alien4_1_x, ax
-    sub alien4_2_x, ax
-    sub alien4_3_x, ax
-    sub alien4_4_x, ax
-    sub alien4_5_x, ax
-    sub alien4_6_x, ax
-    sub alien4_7_x, ax
-    sub alien4_8_x, ax
-    sub alien4_9_x, ax
-    jmp verificar_paredes
-    
-mover_derecha_todos:
+    je mover_alien_derecha
 
-    ; Mover a la DERECHA
-    mov ax, 5
-    add alien1_1_x, ax
-    add alien1_2_x, ax
-    add alien1_3_x, ax
-    add alien1_4_x, ax
-    add alien1_5_x, ax
-    add alien1_6_x, ax
-    add alien1_7_x, ax
-    add alien1_8_x, ax
-    add alien1_9_x, ax
-    
-    add alien2_1_x, ax
-    add alien2_2_x, ax
-    add alien2_3_x, ax
-    add alien2_4_x, ax
-    add alien2_5_x, ax
-    add alien2_6_x, ax
-    add alien2_7_x, ax
-    add alien2_8_x, ax
-    add alien2_9_x, ax
-    
-    add alien3_1_x, ax
-    add alien3_2_x, ax
-    add alien3_3_x, ax
-    add alien3_4_x, ax
-    add alien3_5_x, ax
-    add alien3_6_x, ax
-    add alien3_7_x, ax
-    add alien3_8_x, ax
-    add alien3_9_x, ax
-    
-    add alien4_1_x, ax
-    add alien4_2_x, ax
-    add alien4_3_x, ax
-    add alien4_4_x, ax
-    add alien4_5_x, ax
-    add alien4_6_x, ax
-    add alien4_7_x, ax
-    add alien4_8_x, ax
-    add alien4_9_x, ax
-    
-verificar_paredes:
-    pop ax
-    
-    ; FILA 1
-    cmp alien1_1_vivo, 0
-    je  saltar_a_alien1_2
-    cmp alien1_1_x, 290
-    jg cambiar_direc_izq
-    cmp alien1_1_x, 15
-    jl cambiar_direc_dere
-    
-saltar_a_alien1_2:
-    cmp alien1_2_vivo, 0
-    je  saltar_a_alien1_3
-    cmp alien1_2_x, 290
-    jg cambiar_direc_izq
-    cmp alien1_2_x, 15
-    jl cambiar_direc_dere
-    
-saltar_a_alien1_3:
-    cmp alien1_3_vivo, 0
-    je  saltar_a_alien1_4
-    cmp alien1_3_x, 290
-    jg cambiar_direc_izq
-    cmp alien1_3_x, 15
-    jl cambiar_direc_dere
-    
-saltar_a_alien1_4:
-    cmp alien1_4_vivo, 0
-    je  saltar_a_alien1_5
-    cmp alien1_4_x, 290
-    jg cambiar_direc_izq
-    cmp alien1_4_x, 15
-    jl cambiar_direc_dere
-    
-saltar_a_alien1_5:
-    cmp alien1_5_vivo, 0
-    je  saltar_a_alien1_6
-    cmp alien1_5_x, 290
-    jg cambiar_direc_izq
-    cmp alien1_5_x, 15
-    jl cambiar_direc_dere
-    
-saltar_a_alien1_6:
-    cmp alien1_6_vivo, 0
-    je  saltar_a_alien1_7
-    cmp alien1_6_x, 290
-    jg cambiar_direc_izq
-    cmp alien1_6_x, 15
-    jl cambiar_direc_dere
-    
-saltar_a_alien1_7:
-    cmp alien1_7_vivo, 0
-    je  saltar_a_alien1_8
-    cmp alien1_7_x, 290
-    jg cambiar_direc_izq
-    cmp alien1_7_x, 15
-    jl cambiar_direc_dere
-    
-saltar_a_alien1_8:
-    cmp alien1_8_vivo, 0
-    je  saltar_a_alien1_9
-    cmp alien1_8_x, 290
-    jg cambiar_direc_izq
-    cmp alien1_8_x, 15
-    jl cambiar_direc_dere
-    
-saltar_a_alien1_9:
-    cmp alien1_9_vivo, 0
-    je  saltar_a_alien2_1
-    cmp alien1_9_x, 290
-    jg cambiar_direc_izq
-    cmp alien1_9_x, 15
-    jl cambiar_direc_dere
-    
-    ; FILA 2
-saltar_a_alien2_1:
-    cmp alien2_1_vivo, 0
-    je  saltar_a_alien2_2
-    cmp alien2_1_x, 290
-    jg cambiar_direc_izq
-    cmp alien2_1_x, 15
-    jl cambiar_direc_dere
-    
-saltar_a_alien2_2:
-    cmp alien2_2_vivo, 0
-    je  saltar_a_alien2_3
-    cmp alien2_2_x, 290
-    jg cambiar_direc_izq
-    cmp alien2_2_x, 15
-    jl cambiar_direc_dere
-    
-saltar_a_alien2_3:
-    cmp alien2_3_vivo, 0
-    je  saltar_a_alien2_4
-    cmp alien2_3_x, 290
-    jg cambiar_direc_izq
-    cmp alien2_3_x, 15
-    jl cambiar_direc_dere
-    
-saltar_a_alien2_4:
-    cmp alien2_4_vivo, 0
-    je  saltar_a_alien2_5
-    cmp alien2_4_x, 290
-    jg cambiar_direc_izq
-    cmp alien2_4_x, 15
-    jl cambiar_direc_dere
-    
-saltar_a_alien2_5:
-    cmp alien2_5_vivo, 0
-    je  saltar_a_alien2_6
-    cmp alien2_5_x, 290
-    jg cambiar_direc_izq
-    cmp alien2_5_x, 15
-    jl cambiar_direc_dere
-    
-saltar_a_alien2_6:
-    cmp alien2_6_vivo, 0
-    je  saltar_a_alien2_7
-    cmp alien2_6_x, 290
-    jg cambiar_direc_izq
-    cmp alien2_6_x, 15
-    jl cambiar_direc_dere
-    
-saltar_a_alien2_7:
-    cmp alien2_7_vivo, 0
-    je  saltar_a_alien2_8
-    cmp alien2_7_x, 290
-    jg cambiar_direc_izq
-    cmp alien2_7_x, 15
-    jl cambiar_direc_dere
-    
-saltar_a_alien2_8:
-    cmp alien2_8_vivo, 0
-    je  saltar_a_alien2_9
-    cmp alien2_8_x, 290
-    jg cambiar_direc_izq
-    cmp alien2_8_x, 15
-    jl cambiar_direc_dere
-    
-saltar_a_alien2_9:
-    cmp alien2_9_vivo, 0
-    je  saltar_a_alien3_1
-    cmp alien2_9_x, 290
-    jg cambiar_direc_izq
-    cmp alien2_9_x, 15
-    jl cambiar_direc_dere
-    
-    ; FILA 3
-saltar_a_alien3_1:
-    cmp alien3_1_vivo, 0
-    je  saltar_a_alien3_2
-    cmp alien3_1_x, 290
-    jg cambiar_direc_izq
-    cmp alien3_1_x, 15
-    jl cambiar_direc_dere
-    
-saltar_a_alien3_2:
-    cmp alien3_2_vivo, 0
-    je  saltar_a_alien3_3
-    cmp alien3_2_x, 290
-    jg cambiar_direc_izq
-    cmp alien3_2_x, 15
-    jl cambiar_direc_dere
-    
-saltar_a_alien3_3:
-    cmp alien3_3_vivo, 0
-    je  saltar_a_alien3_4
-    cmp alien3_3_x, 290
-    jg cambiar_direc_izq
-    cmp alien3_3_x, 15
-    jl cambiar_direc_dere
-    
-saltar_a_alien3_4:
-    cmp alien3_4_vivo, 0
-    je  saltar_a_alien3_5
-    cmp alien3_4_x, 290
-    jg cambiar_direc_izq
-    cmp alien3_4_x, 15
-    jl cambiar_direc_dere
-    
-saltar_a_alien3_5:
-    cmp alien3_5_vivo, 0
-    je  saltar_a_alien3_6
-    cmp alien3_5_x, 290
-    jg cambiar_direc_izq
-    cmp alien3_5_x, 15
-    jl cambiar_direc_dere
-    
-saltar_a_alien3_6:
-    cmp alien3_6_vivo, 0
-    je  saltar_a_alien3_7
-    cmp alien3_6_x, 290
-    jg cambiar_direc_izq
-    cmp alien3_6_x, 15
-    jl cambiar_direc_dere
-    
-saltar_a_alien3_7:
-    cmp alien3_7_vivo, 0
-    je  saltar_a_alien3_8
-    cmp alien3_7_x, 290
-    jg cambiar_direc_izq
-    cmp alien3_7_x, 15
-    jl cambiar_direc_dere
-    
-saltar_a_alien3_8:
-    cmp alien3_8_vivo, 0
-    je  saltar_a_alien3_9
-    cmp alien3_8_x, 290
-    jg cambiar_direc_izq
-    cmp alien3_8_x, 15
-    jl cambiar_direc_dere
-    
-saltar_a_alien3_9:
-    cmp alien3_9_vivo, 0
-    je  saltar_a_alien4_1
-    cmp alien3_9_x, 290
-    jg cambiar_direc_izq
-    cmp alien3_9_x, 15
-    jl cambiar_direc_dere
-    
-    ; FILA 4
-saltar_a_alien4_1:
-    cmp alien4_1_vivo, 0
-    je  saltar_a_alien4_2
-    cmp alien4_1_x, 290
-    jg cambiar_direc_izq
-    cmp alien4_1_x, 15
-    jl cambiar_direc_dere
-    
-saltar_a_alien4_2:
-    cmp alien4_2_vivo, 0
-    je  saltar_a_alien4_3
-    cmp alien4_2_x, 290
-    jg cambiar_direc_izq
-    cmp alien4_2_x, 15
-    jl cambiar_direc_dere
-    
-saltar_a_alien4_3:
-    cmp alien4_3_vivo, 0
-    je  saltar_a_alien4_4
-    cmp alien4_3_x, 290
-    jg cambiar_direc_izq
-    cmp alien4_3_x, 15
-    jl cambiar_direc_dere
-    
-saltar_a_alien4_4:
-    cmp alien4_4_vivo, 0
-    je  saltar_a_alien4_5
-    cmp alien4_4_x, 290
-    jg cambiar_direc_izq
-    cmp alien4_4_x, 15
-    jl cambiar_direc_dere
-    
-saltar_a_alien4_5:
-    cmp alien4_5_vivo, 0
-    je  saltar_a_alien4_6
-    cmp alien4_5_x, 290
-    jg cambiar_direc_izq
-    cmp alien4_5_x, 15
-    jl cambiar_direc_dere
-    
-saltar_a_alien4_6:
-    cmp alien4_6_vivo, 0
-    je  saltar_a_alien4_7
-    cmp alien4_6_x, 290
-    jg cambiar_direc_izq
-    cmp alien4_6_x, 15
-    jl cambiar_direc_dere
-    
-saltar_a_alien4_7:
-    cmp alien4_7_vivo, 0
-    je  saltar_a_alien4_8
-    cmp alien4_7_x, 290
-    jg cambiar_direc_izq
-    cmp alien4_7_x, 15
-    jl cambiar_direc_dere
-    
-saltar_a_alien4_8:
-    cmp alien4_8_vivo, 0
-    je  saltar_a_alien4_9
-    cmp alien4_8_x, 290
-    jg cambiar_direc_izq
-    cmp alien4_8_x, 15
-    jl cambiar_direc_dere
-    
-saltar_a_alien4_9:
-    cmp alien4_9_vivo, 0
-    je  fin_actualizar
-    cmp alien4_9_x, 290
-    jg cambiar_direc_izq
-    cmp alien4_9_x, 15
-    jl cambiar_direc_dere
-    jmp fin_actualizar
-     
-cambiar_direc_izq:
+mover_alien_izquierda:
+    cmp bp, 36
+    jge verificar_alien_paredes
+    mov bx, bp
+    shl bx, 1
+    sub alien_x[bx], 5
+    inc bp
+    jmp mover_alien_izquierda
+
+mover_alien_derecha:
+    cmp bp, 36
+    jge verificar_alien_paredes
+    mov bx, bp
+    shl bx, 1
+    add alien_x[bx], 5
+    inc bp
+    jmp mover_alien_derecha
+
+verificar_alien_paredes:
+    mov bp, 0
+verificar_alien_loop:
+    cmp bp, 36
+    jge actualizar_alien_done
+    mov bx, bp
+    shl bx, 1
+    cmp alien_vivo[bx], 0
+    je verificar_alien_next
+    cmp alien_x[bx], 290
+    jg cambiar_direccion_izquierda
+    cmp alien_x[bx], 15
+    jl cambiar_direccion_derecha
+
+verificar_alien_next:
+    inc bp
+    jmp verificar_alien_loop
+
+cambiar_direccion_izquierda:
     mov direccion_fila, -1
-    BAJAR_FILAS_MAC
-    jmp fin_actualizar
+    jmp bajar_alien_filas
 
-cambiar_direc_dere:
+cambiar_direccion_derecha:
     mov direccion_fila, 1
-    BAJAR_FILAS_MAC
-    jmp fin_actualizar
 
-no_mover_aliens:
-    ; Si no es tiempo de mover, solo salir
-    
-fin_actualizar:    
+bajar_alien_filas:
+    mov bp, 0
+bajar_limpiar_loop:
+    cmp bp, 36
+    jge bajar_limpiar_done
+    mov bx, bp
+    shl bx, 1
+    mov di, alien_x[bx]
+    mov si, alien_y[bx]
+    call limpiar_alien_generico
+    inc bp
+    jmp bajar_limpiar_loop
+
+bajar_limpiar_done:
+    mov bp, 0
+bajar_y_loop:
+    cmp bp, 36
+    jge actualizar_alien_done
+    mov bx, bp
+    shl bx, 1
+    add alien_y[bx], 10
+    inc bp
+    jmp bajar_y_loop
+
+actualizar_alien_done:
+    pop si
+    pop di
+    pop bp
+    pop dx
+    pop cx
+    pop bx
+    pop ax
     ret
 actualizar_todos_aliens ENDP
 
