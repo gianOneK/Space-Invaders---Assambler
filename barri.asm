@@ -65,7 +65,7 @@ DETECTAR_COLISION_BALA_BARRICADA MACRO barricada_x1, barricada_x2, barricada_y1,
     ; Verificar si bala_y dentro del rango Y
     mov ax, bala_y
     cmp ax, barricada_y1
-    jle verificar_bala_alien
+    jl verificar_bala_alien
     cmp ax, barricada_y2
     jg verificar_bala_alien
     
