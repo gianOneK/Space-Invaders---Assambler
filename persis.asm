@@ -1,6 +1,7 @@
 ;  ARCHIVO PARA LOGICA DE PERSISTENCIA
 
 .code
+; Entrada AX = puntaje; salida none; preserva AX/BX/CX/DX
 actualizar_top_3 PROC
     push ax
     push bx
@@ -61,6 +62,7 @@ actualizar_top_3 ENDP
 
 ; PROCEDIMIENTO: GUARDAR TOP 3 EN ARCHIVO
 
+; Entrada none; salida error_persistencia; preserva AX/BX/CX/DX
 guardar_top_3_archivo PROC
     push ax
     push bx
@@ -111,6 +113,7 @@ guardar_top_3_archivo ENDP
 
 ; PROCEDIMIENTO: CARGAR TOP 3 DEL ARCHIVO
 
+; Entrada none; salida top3/error_persistencia; preserva AX/BX/CX/DX
 cargar_top_3_archivo PROC
     push ax
     push bx
@@ -184,6 +187,7 @@ fin_cargar_top3:
 cargar_top_3_archivo ENDP
 
 
+; Entrada none; salida none; preserva AX/BX/CX/DX
 mostrar_error_persistencia PROC
     push ax
     push bx

@@ -121,6 +121,7 @@ ENDM
 ; Este procedimiento revisa si algún alien vivo colisiona con el jugador
 ; Si hay colisión: jugador pierde una vida y se reinicia la posición
 
+; Entrada AX=x,CX=y; salida none; preserva AX/BX/CX
 verificar_colision_alien_jugador_generico PROC
     push ax
     push bx
@@ -137,6 +138,7 @@ verificar_colision_alien_jugador_generico PROC
 verificar_colision_alien_jugador_generico ENDP
 
 
+; Entrada none; salida jugador_vivo/vidas; preserva AX/BX/CX/BP
 verificar_colision_aliens_jugador PROC
     push ax
     push bx
@@ -184,6 +186,7 @@ verificar_colision_aliens_jugador ENDP
 ; PROCEDIMIENTOS DE COLISIONES DE ALIEENS
 ; ________________________________________
 
+; Entrada AX=x,CX=y,SI=offset,BX=puntaje; salida none; preserva all
 verificar_colision_alien_generico PROC
     push ax
     push bx
@@ -245,6 +248,7 @@ colision_alien_generico_done:
 verificar_colision_alien_generico ENDP
 
 
+; Entrada none; salida bala_activa/puntaje; preserva AX/BX/CX/BP/SI
 verificar_colisiones PROC
     push ax
     push bx

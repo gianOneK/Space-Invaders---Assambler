@@ -347,6 +347,7 @@ ENDM
 ; PROCEDIMIENTO PARA DIBUJAR TODOS LOS ALIENS
 ; _______________________________________________
 
+; Entrada none; salida none; preserva AX/BX/CX/SI; clobbers DX/DI
 dibujar_todos_aliens PROC
     push ax
     push bx
@@ -418,6 +419,7 @@ dibujar_alien3_pro ENDP
 ; PROCEDIMIENTO PARA ACTUALIZAR TODOS LOS ALIENS
 ; _______________________________
 
+; Entrada none; salida aliens movidos; preserva AX/BX/CX/DX/BP/DI/SI
 actualizar_todos_aliens PROC
     push ax
     push bx

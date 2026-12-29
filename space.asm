@@ -697,6 +697,7 @@ generar_disparo_alien ENDP
 ; OBTENER NÚMERO ALEATORIO
 ; _______________________________
 
+; Entrada none; salida AX=random; preserva BX/CX/DX
 obtener_random PROC
     push bx
     push cx
@@ -725,6 +726,7 @@ obtener_random ENDP
 ; SELECCIONAR ALIEN PARA DISPARAR
 ; ________________________________________
 
+; Entrada BX=index0-35; salida bala_alien; preserva AX/BX/CX/SI
 seleccionar_alien_disparador PROC
     push ax
     push bx
@@ -808,6 +810,7 @@ verificar_colision_jugador ENDP
 
 ; ___ REINICIALIZAR VARIABLES ___
 
+; Entrada none; salida estado inicial; preserva AX/BX/CX/DX/BP/DI
 reinicializar_juego PROC
     push ax
     push bx
