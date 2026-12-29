@@ -165,6 +165,12 @@ ENDM
 
 .code
 
+CALL_COLISION_ALIEN MACRO proc_colision
+    call proc_colision
+    cmp jugador_vivo, 0
+    je fin_check_aliens
+ENDM
+
 ; ______________________________________________________________
 ; VERIFICAR COLISIÓN ALIENS CON JUGADOR
 ; ____________________________________________________________________
@@ -180,153 +186,153 @@ verificar_colision_aliens_jugador PROC
     ; FILA 1
     cmp alien1_1_vivo, 1
     jne check_a1_2
-    call colision_alien1_1
+    CALL_COLISION_ALIEN colision_alien1_1
 check_a1_2:
     cmp alien1_2_vivo, 1
     jne check_a1_3
-    call colision_alien1_2
+    CALL_COLISION_ALIEN colision_alien1_2
 check_a1_3:
     cmp alien1_3_vivo, 1
     jne check_a1_4
-    call colision_alien1_3
+    CALL_COLISION_ALIEN colision_alien1_3
 check_a1_4:
     cmp alien1_4_vivo, 1
     jne check_a1_5
-    call colision_alien1_4
+    CALL_COLISION_ALIEN colision_alien1_4
 check_a1_5:
     cmp alien1_5_vivo, 1
     jne check_a1_6
-    call colision_alien1_5
+    CALL_COLISION_ALIEN colision_alien1_5
 check_a1_6:
     cmp alien1_6_vivo, 1
     jne check_a1_7
-    call colision_alien1_6
+    CALL_COLISION_ALIEN colision_alien1_6
 check_a1_7:
     cmp alien1_7_vivo, 1
     jne check_a1_8
-    call colision_alien1_7
+    CALL_COLISION_ALIEN colision_alien1_7
 check_a1_8:
     cmp alien1_8_vivo, 1
     jne check_a1_9
-    call colision_alien1_8
+    CALL_COLISION_ALIEN colision_alien1_8
 check_a1_9:
     cmp alien1_9_vivo, 1
     jne check_a2_1
-    call colision_alien1_9
+    CALL_COLISION_ALIEN colision_alien1_9
     
     ; FILA 2
 check_a2_1:
     cmp alien2_1_vivo, 1
     jne check_a2_2
-    call colision_alien2_1
+    CALL_COLISION_ALIEN colision_alien2_1
 check_a2_2:
     cmp alien2_2_vivo, 1
     jne check_a2_3
-    call colision_alien2_2
+    CALL_COLISION_ALIEN colision_alien2_2
 check_a2_3:
     cmp alien2_3_vivo, 1
     jne check_a2_4
-    call colision_alien2_3
+    CALL_COLISION_ALIEN colision_alien2_3
 check_a2_4:
     cmp alien2_4_vivo, 1
     jne check_a2_5
-    call colision_alien2_4
+    CALL_COLISION_ALIEN colision_alien2_4
 check_a2_5:
     cmp alien2_5_vivo, 1
     jne check_a2_6
-    call colision_alien2_5
+    CALL_COLISION_ALIEN colision_alien2_5
 check_a2_6:
     cmp alien2_6_vivo, 1
     jne check_a2_7
-    call colision_alien2_6
+    CALL_COLISION_ALIEN colision_alien2_6
 check_a2_7:
     cmp alien2_7_vivo, 1
     jne check_a2_8
-    call colision_alien2_7
+    CALL_COLISION_ALIEN colision_alien2_7
 check_a2_8:
     cmp alien2_8_vivo, 1
     jne check_a2_9
-    call colision_alien2_8
+    CALL_COLISION_ALIEN colision_alien2_8
 check_a2_9:
     cmp alien2_9_vivo, 1
     jne check_a3_1
-    call colision_alien2_9
+    CALL_COLISION_ALIEN colision_alien2_9
     
     ; FILA 3
 check_a3_1:
     cmp alien3_1_vivo, 1
     jne check_a3_2
-    call colision_alien3_1
+    CALL_COLISION_ALIEN colision_alien3_1
 check_a3_2:
     cmp alien3_2_vivo, 1
     jne check_a3_3
-    call colision_alien3_2
+    CALL_COLISION_ALIEN colision_alien3_2
 check_a3_3:
     cmp alien3_3_vivo, 1
     jne check_a3_4
-    call colision_alien3_3
+    CALL_COLISION_ALIEN colision_alien3_3
 check_a3_4:
     cmp alien3_4_vivo, 1
     jne check_a3_5
-    call colision_alien3_4
+    CALL_COLISION_ALIEN colision_alien3_4
 check_a3_5:
     cmp alien3_5_vivo, 1
     jne check_a3_6
-    call colision_alien3_5
+    CALL_COLISION_ALIEN colision_alien3_5
 check_a3_6:
     cmp alien3_6_vivo, 1
     jne check_a3_7
-    call colision_alien3_6
+    CALL_COLISION_ALIEN colision_alien3_6
 check_a3_7:
     cmp alien3_7_vivo, 1
     jne check_a3_8
-    call colision_alien3_7
+    CALL_COLISION_ALIEN colision_alien3_7
 check_a3_8:
     cmp alien3_8_vivo, 1
     jne check_a3_9
-    call colision_alien3_8
+    CALL_COLISION_ALIEN colision_alien3_8
 check_a3_9:
     cmp alien3_9_vivo, 1
     jne check_a4_1
-    call colision_alien3_9
+    CALL_COLISION_ALIEN colision_alien3_9
     
     ; FILA 4
 check_a4_1:
     cmp alien4_1_vivo, 1
     jne check_a4_2
-    call colision_alien4_1
+    CALL_COLISION_ALIEN colision_alien4_1
 check_a4_2:
     cmp alien4_2_vivo, 1
     jne check_a4_3
-    call colision_alien4_2
+    CALL_COLISION_ALIEN colision_alien4_2
 check_a4_3:
     cmp alien4_3_vivo, 1
     jne check_a4_4
-    call colision_alien4_3
+    CALL_COLISION_ALIEN colision_alien4_3
 check_a4_4:
     cmp alien4_4_vivo, 1
     jne check_a4_5
-    call colision_alien4_4
+    CALL_COLISION_ALIEN colision_alien4_4
 check_a4_5:
     cmp alien4_5_vivo, 1
     jne check_a4_6
-    call colision_alien4_5
+    CALL_COLISION_ALIEN colision_alien4_5
 check_a4_6:
     cmp alien4_6_vivo, 1
     jne check_a4_7
-    call colision_alien4_6
+    CALL_COLISION_ALIEN colision_alien4_6
 check_a4_7:
     cmp alien4_7_vivo, 1
     jne check_a4_8
-    call colision_alien4_7
+    CALL_COLISION_ALIEN colision_alien4_7
 check_a4_8:
     cmp alien4_8_vivo, 1
     jne check_a4_9
-    call colision_alien4_8
+    CALL_COLISION_ALIEN colision_alien4_8
 check_a4_9:
     cmp alien4_9_vivo, 1
     jne fin_check_aliens
-    call colision_alien4_9
+    CALL_COLISION_ALIEN colision_alien4_9
     
 fin_check_aliens:
     pop dx
