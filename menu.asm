@@ -4039,7 +4039,6 @@ MENU_GAMEOVER PROC NEAR
     push cx
     push dx
     
-    mov game_over_activo, 1
     mov opcion_seleccionada, 0
     
     mov ax, 0003h

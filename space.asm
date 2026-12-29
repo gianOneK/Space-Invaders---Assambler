@@ -33,8 +33,6 @@ INCLUDE persis.asm
     ;AUXILIARES PARA LLAMAR MACROS
     aux_alien_x dw ?
     aux_alien_y dw ?
-    aux_alien_vivo dw ?
-    aux_puntajebase_alien dw ?
 
 
     alien_x dw 36 dup(?)
@@ -212,8 +210,6 @@ INCLUDE persis.asm
     delay_max            dw 110 ; Velocidad máxima
 
     cont_vivos_aliens dw 36
-    bajar_todas_filas  dw 0
-
     ;______DISPARO DE ALIENS________
     bala_alien_x          dw 0
     bala_alien_y          dw 0
@@ -225,21 +221,15 @@ INCLUDE persis.asm
     delay_disparo         dw 250   ; Frecuencia de disparos
     semilla_random        dw 1234  ; Semilla para números aleatorios
 
-    aux dw 0
-
     ;_______MENU PRINCIPAL_______
     opcion_menu  dw  0  ; 1: JUGAR, 2:DISEÑO, 3:RANKING
 
     ;_______MENU GAMEOVER___________
     opcion_seleccionada db 0
-    game_over_activo db 0
-
     ;______Variables de nivel__________
     nivel_actual        dw 1    
     
     delay_max_nivel     dw 110
-    nivel_disparo_delay dw 250
-    nivel_velocidad_bala dw 2 
     
 
 .CODE
@@ -876,8 +866,6 @@ reiniciar_alien_done:
 
     mov ax, delay_max_nivel
     mov delay_max, ax
-    mov ax, delay_disparo
-    mov nivel_disparo_delay, ax
     xor ax, ax
     call control_vidas_pantalla
 
