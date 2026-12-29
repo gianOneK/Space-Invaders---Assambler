@@ -59,7 +59,7 @@ ENDM
 LETRERO_punta MACRO  coor_x, coor_y
 
     DIBUJAR_P_PE coor_x, coor_y, 4, 6
-    DIBUJAR_U_loco (coor_x+30), coor_y, 4, 6
+    DIBUJAR_U_PE (coor_x+30), coor_y, 4, 6
     DIBUJAR_N_PE (coor_x+60), coor_y, 4, 6
     DIBUJAR_T_PE (coor_x+95), coor_y, 4, 6
     DIBUJAR_A_PE (coor_x+120), coor_y, 4, 6
@@ -76,7 +76,7 @@ DIBUJAR_PUNTAJE MACRO digito_1, digito_2, digito_3, digito_4, digito_5, coor_x, 
    DIBUJA_DIGITO digito_4, (coor_x+55), (coor_y-1)
    DIBUJA_DIGITO digito_5, (coor_x+60), (coor_y-1)
    DIBUJAR_P_PE coor_x, coor_y, 15, 1
-   DIBUJAR_U_loco (coor_x+5), coor_y, 15, 1
+   DIBUJAR_U_PE (coor_x+5), coor_y, 15, 1
     DIBUJAR_N_PE (coor_x+10), coor_y, 15, 1
     DIBUJAR_T_PE (coor_x+15), coor_y, 15, 1
     DIBUJAR_A_PE (coor_x+20), coor_y, 15, 1

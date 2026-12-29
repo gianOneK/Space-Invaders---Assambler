@@ -1027,7 +1027,7 @@ ENDM
 
 
 
-DIBUJAR_NAV_PROC MACRO punt_x, punt_y, color, escala
+DIBUJAR_NAV_1 MACRO punt_x, punt_y, color, escala
     mov ax, 13
     mov cx, escala
     mul cx
@@ -3075,7 +3075,7 @@ jmp dibuja_jug_done
 
 dibujar_nave1:
   
-    DIBUJAR_NAV_PROC jugador_x, jugador_y, color_nave, 1
+    DIBUJAR_NAV_1 jugador_x, jugador_y, color_nave, 1
     jmp dibuja_jug_done
 
 dibujar_nave2:
@@ -3143,7 +3143,7 @@ DibujarCuadrito ENDP
 
 DibujarNaves PROC NEAR
     ;DIBUJAR NAVES: X, Y, COLOR, ESCAL
-    DIBUJAR_NAV_PROC 40, 50, 15, 4
+    DIBUJAR_NAV_1 40, 50, 15, 4
     DIBUJAR_NAV_2 128, 50, 15, 4
     DIBUJAR_NAV_3 218, 50, 15, 4
     ret
@@ -3334,7 +3334,7 @@ Dibujar_Titulo_Diseno PROC NEAR
     DIBUJAR_I_PE (140), 12, 15,2
     DIBUJAR_S_PE (150), 12, 15, 2
     DIBUJAR_E_PE (160), 12, 15, 2
-    DIBUJAR_Ne_PE (170), 12, 15,2
+    DIBUJAR_N_TILDE_PE (170), 12, 15,2
     DIBUJAR_O_PE (180), 12, 15,2
     ret
 Dibujar_Titulo_Diseno ENDP

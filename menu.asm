@@ -2141,7 +2141,7 @@ ENDM
 ; LETRA U 
 ; ---------------------------
 
-DIBUJAR_U_loco MACRO pos_x, pos_y, color, escala
+DIBUJAR_U_PE MACRO pos_x, pos_y, color, escala
     ; Columna izquierda (0-6)
     ;y1
     mov ax, 0
@@ -3516,7 +3516,7 @@ ENDM
 ; LETRA Ñ
 ; (convertida a 2x2)
 ; ---------------------------
-DIBUJAR_Ne_PE MACRO pos_x, pos_y, color, escala
+DIBUJAR_N_TILDE_PE MACRO pos_x, pos_y, color, escala
     ;Rayita
     ;y1
     mov ax, -2
@@ -3776,7 +3776,7 @@ DIBUJAR_OPCIONES MACRO pos_x, pos_y, color
 
     
     DIBUJAR_J_PE (pos_x), (pos_y), color,2
-    DIBUJAR_U_loco (pos_x+10), (pos_y), color,2
+    DIBUJAR_U_PE (pos_x+10), (pos_y), color,2
     DIBUJAR_G_PE (pos_x+20), (pos_y), color,2
     DIBUJAR_A_PE (pos_x+30), (pos_y), color,2
     DIBUJAR_R_PE (pos_x+40), (pos_y), color,2
@@ -3785,11 +3785,11 @@ DIBUJAR_OPCIONES MACRO pos_x, pos_y, color
     DIBUJAR_I_PE (pos_x+10), (pos_y+20), color,2
     DIBUJAR_S_PE (pos_x+20), (pos_y+20), color, 2
     DIBUJAR_E_PE (pos_x+30), (pos_y+20), color, 2
-    DIBUJAR_Ne_PE (pos_x+40), (pos_y+20), color,2
+    DIBUJAR_N_TILDE_PE (pos_x+40), (pos_y+20), color,2
     DIBUJAR_O_PE (pos_x+50), (pos_y+20), color,2
 
     DIBUJAR_P_PE (pos_x), (pos_y+40), color, 2
-    DIBUJAR_U_loco (pos_x+10), (pos_y+40), color,2
+    DIBUJAR_U_PE (pos_x+10), (pos_y+40), color,2
     DIBUJAR_N_PE (pos_x+20), (pos_y+40), color,2
     DIBUJAR_T_PE (pos_x+30), (pos_y+40), color,2
     DIBUJAR_A_PE (pos_x+40), (pos_y+40), color,2
@@ -4073,7 +4073,7 @@ MENU_GAMEOVER PROC NEAR
     DIBUJAR_M 140, 160, 15, 2
     DIBUJAR_E_PE 152, 160, 15, 2
     DIBUJAR_N_PE 162, 160, 15, 2
-    DIBUJAR_U_loco 172, 160, 15, 2
+    DIBUJAR_U_PE 172, 160, 15, 2
 
     DIBUJAR_S_PE 140, 180, 15, 2
     DIBUJAR_A_PE 150, 180, 15, 2
