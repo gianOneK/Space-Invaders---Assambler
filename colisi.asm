@@ -12,7 +12,7 @@ MACRO_COLISION_ALIEN_JUGADOR MACRO alien_x, alien_y, alien_ancho
 
     ; Verificar si X del alien se superpone con X del jugador
     mov ax, alien_x
-    mov bx, player.jugador_x
+    mov bx, jugador_x
     add bx, 10
 
     cmp ax, bx
@@ -20,14 +20,14 @@ MACRO_COLISION_ALIEN_JUGADOR MACRO alien_x, alien_y, alien_ancho
 
     mov ax, alien_x
     add ax, alien_ancho
-    mov bx, player.jugador_x
+    mov bx, jugador_x
 
     cmp ax, bx
     jle no_colision_x
 
     ; Verificar si Y del alien se superpone con Y del jugador
     mov ax, alien_y
-    mov bx, player.jugador_y
+    mov bx, jugador_y
     add bx, 10
 
     cmp ax, bx
@@ -35,14 +35,14 @@ MACRO_COLISION_ALIEN_JUGADOR MACRO alien_x, alien_y, alien_ancho
 
     mov ax, alien_y
     add ax, 8
-    mov bx, player.jugador_y
+    mov bx, jugador_y
 
     cmp ax, bx
     jle no_colision_y
 
     ; COLISIÓN DETECTADA
-    mov player.jugador_vivo, 0         ; Marcar jugador como muerto
-    dec player.jugador_vidas           ; Restar una vida
+    mov jugador_vivo, 0         ; Marcar jugador como muerto
+    dec jugador_vidas           ; Restar una vida
     call control_vidas_pantalla ; Actualizar pantalla de vidas
 
     jmp fin_macro_colision
@@ -138,7 +138,7 @@ verificar_colision_alien_jugador_generico PROC
 verificar_colision_alien_jugador_generico ENDP
 
 
-; Entrada none; salida player.jugador_vivo/vidas; preserva AX/BX/CX/BP
+; Entrada none; salida jugador_vivo/vidas; preserva AX/BX/CX/BP
 verificar_colision_aliens_jugador PROC
     push ax
     push bx
@@ -151,14 +151,14 @@ verificar_alien_jugador_loop:
     jge verificar_alien_jugador_done
 
     mov bx, bp
-    shl bx, 1
+    add bx, bx
     cmp alien_vivo[bx], 0
     je verificar_alien_jugador_next
 
     mov ax, alien_x[bx]
     mov cx, alien_y[bx]
     call verificar_colision_alien_jugador_generico
-    cmp player.jugador_vivo, 0
+    cmp jugador_vivo, 0
     je verificar_alien_jugador_done
 
 verificar_alien_jugador_next:
@@ -195,14 +195,14 @@ verificar_colision_alien_generico PROC
     push si
     push di
 
-    cmp bala.bala_activa, 0
+    cmp bala_activa, 0
     je colision_alien_generico_done
 
     mov aux_alien_x, ax
     mov aux_alien_y, cx
     mov di, bx
 
-    mov bx, bala.bala_x
+    mov bx, bala_x
     mov ax, aux_alien_x
     add ax, 1
     cmp bx, ax
@@ -213,7 +213,7 @@ verificar_colision_alien_generico PROC
     cmp bx, ax
     jg colision_alien_generico_done
 
-    mov bx, bala.bala_y
+    mov bx, bala_y
     mov ax, aux_alien_y
     cmp bx, ax
     jl colision_alien_generico_done
@@ -223,19 +223,19 @@ verificar_colision_alien_generico PROC
 
     LIMPIAR_ALIEN aux_alien_x, aux_alien_y
     mov alien_vivo[si], 0
-    dec level.cont_vivos_aliens
+    dec cont_vivos_aliens
     call limpiar_bala
-    mov bala.bala_activa, 0
-    add score.puntaje_total, di
+    mov bala_activa, 0
+    add puntaje_total, di
     call control_puntaje
 
-    cmp level.delay_max, 5
+    cmp delay_max, 5
     jg aumentar_velocidad_alien
     jmp colision_alien_generico_done
 
 aumentar_velocidad_alien:
-    sub level.delay_max, 3
-    sub level.delay_disparo, 3
+    sub delay_max, 3
+    sub delay_disparo, 3
 
 colision_alien_generico_done:
     pop di
@@ -248,7 +248,7 @@ colision_alien_generico_done:
 verificar_colision_alien_generico ENDP
 
 
-; Entrada none; salida bala.bala_activa/puntaje; preserva AX/BX/CX/BP/SI
+; Entrada none; salida bala_activa/puntaje; preserva AX/BX/CX/BP/SI
 verificar_colisiones PROC
     push ax
     push bx
@@ -256,7 +256,7 @@ verificar_colisiones PROC
     push bp
     push si
 
-    cmp bala.bala_activa, 0
+    cmp bala_activa, 0
     je verificar_colisiones_done
 
     mov bp, 0
@@ -265,7 +265,7 @@ verificar_colision_loop:
     jge verificar_colisiones_done
 
     mov bx, bp
-    shl bx, 1
+    add bx, bx
     cmp alien_vivo[bx], 0
     je verificar_colision_next
 
@@ -277,19 +277,19 @@ verificar_colision_loop:
     jb puntaje_calamares
     cmp bp, 18
     jb puntaje_pulpos
-    mov bx, score.cangrejos_puntaje_base
+    mov bx, cangrejos_puntaje_base
     jmp verificar_colision_call
 
 puntaje_calamares:
-    mov bx, score.calamares_puntaje_base
+    mov bx, calamares_puntaje_base
     jmp verificar_colision_call
 
 puntaje_pulpos:
-    mov bx, score.pulpos_puntaje_base
+    mov bx, pulpos_puntaje_base
 
 verificar_colision_call:
     call verificar_colision_alien_generico
-    cmp bala.bala_activa, 0
+    cmp bala_activa, 0
     je verificar_colisiones_done
 
 verificar_colision_next:

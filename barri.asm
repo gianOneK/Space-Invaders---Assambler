@@ -57,66 +57,66 @@ DETECTAR_COLISION_BALA_BARRICADA MACRO barricada_x1, barricada_x2, barricada_y1,
     push dx
     push si
 
-    mov barricades.quien_colisono_barricada, 0
+    mov quien_colisono_barricada, 0
     ; ==========================================
     ; VERIFICAR COLISIÓN CON BALA DEL JUGADOR
     ; ==========================================
-    cmp bala.bala_activa, 0
+    cmp bala_activa, 0
     je verificar_bala_alien
 
-    ; Verificar si bala.bala_x dentro del rango X
-    mov ax, bala.bala_x
+    ; Verificar si bala_x dentro del rango X
+    mov ax, bala_x
     cmp ax, barricada_x1
     jl verificar_bala_alien
     cmp ax, barricada_x2
     jg verificar_bala_alien
 
-    ; Verificar si bala.bala_y dentro del rango Y
-    mov ax, bala.bala_y
+    ; Verificar si bala_y dentro del rango Y
+    mov ax, bala_y
     cmp ax, barricada_y1
     jl verificar_bala_alien
     cmp ax, barricada_y2
     jg verificar_bala_alien
 
     ; ¡COLISIÓN CON BALA DEL JUGADOR!
-    mov cx, bala.bala_x
-    mov dx, bala.bala_y
-    mov barricades.quien_colisono_barricada, 2
+    mov cx, bala_x
+    mov dx, bala_y
+    mov quien_colisono_barricada, 2
     jmp desgastar_barricada
 
 verificar_bala_alien:
     ; ==========================================
     ; VERIFICAR COLISIÓN CON BALA ALIEN
     ; ==========================================
-    cmp bala_alien.bala_activa, 0
+    cmp bala_alien_activa, 0
     je fin_barricada
 
-    ; Verificar si bala_alien.bala_x dentro del rango X
-    mov ax, bala_alien.bala_x
+    ; Verificar si bala_alien_x dentro del rango X
+    mov ax, bala_alien_x
     cmp ax, barricada_x1
     jl fin_barricada
     cmp ax, barricada_x2
     jg fin_barricada
 
-    ; Verificar si bala_alien.bala_y dentro del rango Y
-    mov ax, bala_alien.bala_y
+    ; Verificar si bala_alien_y dentro del rango Y
+    mov ax, bala_alien_y
     cmp ax, barricada_y1
     jl fin_barricada
     cmp ax, barricada_y2
     jg fin_barricada
 
     ; ¡COLISIÓN CON BALA ALIEN!
-    mov cx, bala_alien.bala_x
-    mov dx, bala_alien.bala_y
-    mov barricades.quien_colisono_barricada, 1
+    mov cx, bala_alien_x
+    mov dx, bala_alien_y
+    mov quien_colisono_barricada, 1
     jmp desgastar_barricada_alien
 
 desgastar_barricada_alien:
     ; ==========================================
     ; BUSCAR PIXEL ROJO HACIA ABAJO (desde Y actual)
     ; ==========================================
-    ; CX = bala_alien.bala_x, DX = bala_alien.bala_y
-    ; Buscar desde bala.bala_y hacia abajo hasta barricada_y2
+    ; CX = bala_alien_x, DX = bala_alien_y
+    ; Buscar desde bala_y hacia abajo hasta barricada_y2
 
     mov bx, dx              ; BX = y actual (empezar desde donde está la bala)
 
@@ -273,9 +273,9 @@ encontro_rojo_alien:
 
     ; Desactivar bala alien
     call limpiar_bala_alien
-    mov bala_alien.bala_activa, 0
+    mov bala_alien_activa, 0
 
-    mov barricades.quien_colisono_barricada, 0
+    mov quien_colisono_barricada, 0
     jmp fin_barricada
 
 no_encontro_rojo_alien:
@@ -288,8 +288,8 @@ desgastar_barricada:
     ; ==========================================
     ; BUSCAR PIXEL ROJO HACIA ARRIBA
     ; ==========================================
-    ; CX = bala.bala_x, DX = bala.bala_y
-    ; Buscar desde bala.bala_y hacia arriba hasta barricada_y1
+    ; CX = bala_x, DX = bala_y
+    ; Buscar desde bala_y hacia arriba hasta barricada_y1
 
     mov bx, dx              ; BX = y actual (empezar desde donde está la bala)
 
@@ -378,24 +378,24 @@ no_encontro_rojo:
 
 desactivar_bala_correspondiente:
     ; ¿Qué bala colisionó?
-    cmp barricades.quien_colisono_barricada, 2
+    cmp quien_colisono_barricada, 2
     je desactivar_bala_jugador
-    cmp barricades.quien_colisono_barricada, 1
+    cmp quien_colisono_barricada, 1
     je desactivar_bala_alien
     jmp fin_barricada
 
 desactivar_bala_jugador:
     ; Desactivar bala del jugador
-    mov bala.bala_activa, 0
-    mov barricades.quien_colisono_barricada, 0
+    mov bala_activa, 0
+    mov quien_colisono_barricada, 0
     call limpiar_bala
     jmp fin_barricada
 
 desactivar_bala_alien:
     ; Desactivar bala alien
     call limpiar_bala_alien
-    mov bala_alien.bala_activa, 0
-    mov barricades.quien_colisono_barricada, 0
+    mov bala_alien_activa, 0
+    mov quien_colisono_barricada, 0
     jmp fin_barricada
 
 fin_barricada:
@@ -411,20 +411,20 @@ barricadas PROC
     push ax
 
     ; Dibujar barricadas solo la primera vez
-    cmp barricades.barricadas_dibu, 1
+    cmp barricadas_dibu, 1
     je solo_verificar_colisiones
 
     ; Primera vez: dibujar las 3 barricadas
-    DIBUJAR_BARRICADA barricades.barricada1_x1, barricades.barricada1_x2, barricades.barricada1_y1, barricades.barricada1_y2
-    DIBUJAR_BARRICADA barricades.barricada2_x1, barricades.barricada2_x2, barricades.barricada2_y1, barricades.barricada2_y2
-    DIBUJAR_BARRICADA barricades.barricada3_x1, barricades.barricada3_x2, barricades.barricada3_y1, barricades.barricada3_y2
-    mov barricades.barricadas_dibu, 1 ;Le anexo 1 a la variable para decir que ya fueron dibujadas
+    DIBUJAR_BARRICADA barricada1_x1, barricada1_x2, barricada1_y1, barricada1_y2
+    DIBUJAR_BARRICADA barricada2_x1, barricada2_x2, barricada2_y1, barricada2_y2
+    DIBUJAR_BARRICADA barricada3_x1, barricada3_x2, barricada3_y1, barricada3_y2
+    mov barricadas_dibu, 1 ;Le anexo 1 a la variable para decir que ya fueron dibujadas
 
 solo_verificar_colisiones:
     ; Verificar colisiones SIEMPRE (cada frame)
-    DETECTAR_COLISION_BALA_BARRICADA barricades.barricada1_x1, barricades.barricada1_x2, barricades.barricada1_y1, barricades.barricada1_y2
-    DETECTAR_COLISION_BALA_BARRICADA barricades.barricada2_x1, barricades.barricada2_x2, barricades.barricada2_y1, barricades.barricada2_y2
-    DETECTAR_COLISION_BALA_BARRICADA barricades.barricada3_x1, barricades.barricada3_x2, barricades.barricada3_y1, barricades.barricada3_y2
+    DETECTAR_COLISION_BALA_BARRICADA barricada1_x1, barricada1_x2, barricada1_y1, barricada1_y2
+    DETECTAR_COLISION_BALA_BARRICADA barricada2_x1, barricada2_x2, barricada2_y1, barricada2_y2
+    DETECTAR_COLISION_BALA_BARRICADA barricada3_x1, barricada3_x2, barricada3_y1, barricada3_y2
 
 
     pop ax

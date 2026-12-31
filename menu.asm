@@ -3745,20 +3745,20 @@ DibujarQuad ENDP
 ; ==========================================
 DIBUJAR_TITULO MACRO pos_x, pos_y, color
 
-    DIBUJAR_S (pos_x- 4), pos_y, color,1
-    DIBUJAR_P (pos_x+26), pos_y, color,1
-    DIBUJAR_A (pos_x+56), pos_y, color,1
-    DIBUJAR_C (pos_x+86), pos_y, color,1
-    DIBUJAR_E_PE (pos_x+116), pos_y, color, 6
+    DIBUJAR_S pos_x-4, pos_y, color,1
+    DIBUJAR_P pos_x+26, pos_y, color,1
+    DIBUJAR_A pos_x+56, pos_y, color,1
+    DIBUJAR_C pos_x+86, pos_y, color,1
+    DIBUJAR_E_PE pos_x+116, pos_y, color, 6
 
-    DIBUJAR_I_PE (pos_x-42), (pos_y+40), color, 6
-    DIBUJAR_N_PE (pos_x-16), (pos_y+40), color,6
-    DIBUJAR_V (pos_x+14), (pos_y+40), color, 4
-    DIBUJAR_A (pos_x+44), (pos_y+40), color,1
-    DIBUJAR_D (pos_x+74), (pos_y+40), color,1
-    DIBUJAR_E_PE (pos_x+104), (pos_y+40), color, 6
-    DIBUJAR_R (pos_x+134), (pos_y+40), color,1
-    DIBUJAR_S (pos_x+164), (pos_y+40), color,1
+    DIBUJAR_I_PE pos_x-42, pos_y+40, color, 6
+    DIBUJAR_N_PE pos_x-16, pos_y+40, color,6
+    DIBUJAR_V pos_x+14, pos_y+40, color, 4
+    DIBUJAR_A pos_x+44, pos_y+40, color,1
+    DIBUJAR_D pos_x+74, pos_y+40, color,1
+    DIBUJAR_E_PE pos_x+104, pos_y+40, color, 6
+    DIBUJAR_R pos_x+134, pos_y+40, color,1
+    DIBUJAR_S pos_x+164, pos_y+40, color,1
 ENDM
 
 
@@ -3769,27 +3769,27 @@ ENDM
 DIBUJAR_OPCIONES MACRO pos_x, pos_y, color
 
 
-    DIBUJAR_J_PE (pos_x), (pos_y), color,2
-    DIBUJAR_U_PE (pos_x+10), (pos_y), color,2
-    DIBUJAR_G_PE (pos_x+20), (pos_y), color,2
-    DIBUJAR_A_PE (pos_x+30), (pos_y), color,2
-    DIBUJAR_R_PE (pos_x+40), (pos_y), color,2
+    DIBUJAR_J_PE pos_x, pos_y, color,2
+    DIBUJAR_U_PE pos_x+10, pos_y, color,2
+    DIBUJAR_G_PE pos_x+20, pos_y, color,2
+    DIBUJAR_A_PE pos_x+30, pos_y, color,2
+    DIBUJAR_R_PE pos_x+40, pos_y, color,2
 
-    DIBUJAR_D_PE (pos_x), (pos_y+20), color, 2
-    DIBUJAR_I_PE (pos_x+10), (pos_y+20), color,2
-    DIBUJAR_S_PE (pos_x+20), (pos_y+20), color, 2
-    DIBUJAR_E_PE (pos_x+30), (pos_y+20), color, 2
-    DIBUJAR_N_TILDE_PE (pos_x+40), (pos_y+20), color,2
-    DIBUJAR_O_PE (pos_x+50), (pos_y+20), color,2
+    DIBUJAR_D_PE pos_x, pos_y+20, color, 2
+    DIBUJAR_I_PE pos_x+10, pos_y+20, color,2
+    DIBUJAR_S_PE pos_x+20, pos_y+20, color, 2
+    DIBUJAR_E_PE pos_x+30, pos_y+20, color, 2
+    DIBUJAR_N_TILDE_PE pos_x+40, pos_y+20, color,2
+    DIBUJAR_O_PE pos_x+50, pos_y+20, color,2
 
-    DIBUJAR_P_PE (pos_x), (pos_y+40), color, 2
-    DIBUJAR_U_PE (pos_x+10), (pos_y+40), color,2
-    DIBUJAR_N_PE (pos_x+20), (pos_y+40), color,2
-    DIBUJAR_T_PE (pos_x+30), (pos_y+40), color,2
-    DIBUJAR_A_PE (pos_x+40), (pos_y+40), color,2
-    DIBUJAR_J_PE (pos_x+50), (pos_y+40), color,2
-    DIBUJAR_E_PE (pos_x+60), (pos_y+40), color,2
-    DIBUJAR_S_PE (pos_x+70), (pos_y+40), color, 2
+    DIBUJAR_P_PE pos_x, pos_y+40, color, 2
+    DIBUJAR_U_PE pos_x+10, pos_y+40, color,2
+    DIBUJAR_N_PE pos_x+20, pos_y+40, color,2
+    DIBUJAR_T_PE pos_x+30, pos_y+40, color,2
+    DIBUJAR_A_PE pos_x+40, pos_y+40, color,2
+    DIBUJAR_J_PE pos_x+50, pos_y+40, color,2
+    DIBUJAR_E_PE pos_x+60, pos_y+40, color,2
+    DIBUJAR_S_PE pos_x+70, pos_y+40, color, 2
 
 ENDM
 
@@ -4033,7 +4033,7 @@ MENU_GAMEOVER PROC NEAR
     push cx
     push dx
 
-    mov menu.opcion_seleccionada, 0
+    mov opcion_seleccionada, 0
 
     mov ax, 0003h
     int 10h
@@ -4052,9 +4052,9 @@ MENU_GAMEOVER PROC NEAR
     DIBUJAR_E_PE 162, 65, 15, 6
     DIBUJAR_R 192, 65, 15, 1
 
-    mov ax, score.puntaje_global
+    mov ax, puntaje_global
     DIGITOS_PUNTAJES ax
-    DIBUJAR_PUNTAJE score.digito_1, score.digito_2, score.digito_3, score.digito_4, score.digito_5, 130, 115
+    DIBUJAR_PUNTAJE digito_1, digito_2, digito_3, digito_4, digito_5, 130, 115
 
     ; Dibujar opciones
 
@@ -4190,10 +4190,10 @@ abajo_2_go:
 seleccionar_opcion_go:
     ; Guardar la opción seleccionada en DL para devolverla
     mov al, dl
-    mov menu.opcion_seleccionada, al
+    mov opcion_seleccionada, al
 
-    mov score.puntaje_total, 0
-    mov player.jugador_vidas, 3
+    mov puntaje_total, 0
+    mov jugador_vidas, 3
     jmp fin_menu_go
 
 

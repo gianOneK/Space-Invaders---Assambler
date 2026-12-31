@@ -8,6 +8,7 @@
 ; __________________________________
 ;
 .MODEL SMALL
+.STACK 100h
 INCLUDE colisi.asm
 INCLUDE nums.asm
 INCLUDE menu.asm
@@ -21,22 +22,22 @@ INCLUDE persis.asm
 .DATA
 
     ; Archivo con historial de puntajes
-PLAYER_STATE STRUC
     jugador_x dw 150
     jugador_y dw 140
     jugador_size dw 20
     jugador_vivo dw 1
     jugador_vidas dw 3
-PLAYER_STATE ENDS
 
-BALA_STATE STRUC
     bala_x dw 0
     bala_y dw 0
     bala_activa dw 0
     bala_y_anterior dw 0
-BALA_STATE ENDS
 
-LEVEL_STATE STRUC
+    bala_alien_x dw 0
+    bala_alien_y dw 0
+    bala_alien_activa dw 0
+    bala_alien_y_anterior dw 0
+
     nivel_actual dw 1
     delay_max_nivel dw 110
     delay_max dw 110
@@ -46,9 +47,7 @@ LEVEL_STATE STRUC
     semilla_random dw 1234
     direccion_fila dw 1
     cont_vivos_aliens dw 36
-LEVEL_STATE ENDS
 
-SCORE_STATE STRUC
     top_puntaje_1 dw 0
     top_puntaje_2 dw 0
     top_puntaje_3 dw 0
@@ -63,19 +62,12 @@ SCORE_STATE STRUC
     digito_4 db 0
     digito_5 db 0
     error_persistencia db 0
-SCORE_STATE ENDS
 
-MENU_STATE STRUC
     opcion_menu dw 0
     opcion_seleccionada db 0
-MENU_STATE ENDS
-
-DESIGN_STATE STRUC
     opcion_nave dw 1
     color_nave db 15
-DESIGN_STATE ENDS
 
-BARRICADE_STATE STRUC
     barricadas_dibu dw 0
     barricada1_x1 dw 60
     barricada1_x2 dw 90
@@ -90,16 +82,8 @@ BARRICADE_STATE STRUC
     barricada3_y1 dw 145
     barricada3_y2 dw 160
     quien_colisono_barricada db 0
-BARRICADE_STATE ENDS
-
     archivo_puntajes db "puntajes.dat", 0
     error_persistencia_msg db "Error al acceder a puntajes.dat. Presione una tecla...", "$"
-
-    score SCORE_STATE <>
-
-
-
-
 
     aux_alien_x dw ?
     aux_alien_y dw ?
@@ -109,195 +93,24 @@ BARRICADE_STATE ENDS
     alien_y dw 36 dup(?)
     alien_vivo dw 36 dup(?)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    barricades BARRICADE_STATE <>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    player PLAYER_STATE <>
-
-
-
-
-
-
-    design DESIGN_STATE <>
-
-
-
-    bala BALA_STATE <>
-
-
-
-
-
-    bala_alien BALA_STATE <>
-
-
-
-
-
-    level LEVEL_STATE <>
-
-
-
-
-
-
-
-
-
-
-    menu MENU_STATE <>
-
-
 .CODE
 .STARTUP
 
 principal PROC
     call cargar_top_3_archivo
    ; Mostrar menú principal usando la macro
-    MENU_PRINCIPAL menu.opcion_menu
+    MENU_PRINCIPAL opcion_menu
 
     ; AX contiene la opción seleccionada
-    mov menu.opcion_menu, ax
+    mov opcion_menu, ax
 
-    cmp menu.opcion_menu, 1
+    cmp opcion_menu, 1
     je iniciar_juego
 
-    cmp menu.opcion_menu, 2
+    cmp opcion_menu, 2
     je mostras_diseno
 
-    cmp menu.opcion_menu, 3
+    cmp opcion_menu, 3
     je mostrar_ranking
 
     jmp salir_juego
@@ -308,7 +121,7 @@ iniciar_juego:
     mov ax, 0013h
     int 10h
 
-    mov level.nivel_actual, 1
+    mov nivel_actual, 1
     call reinicializar_juego
 
 bucle_juego:
@@ -329,7 +142,7 @@ bucle_juego:
 
     ; ___ VERIFICAR COLISIÓN BALA ALIEN CON JUGADOR ___
     call verificar_colision_jugador
-    cmp player.jugador_vivo, 0
+    cmp jugador_vivo, 0
     je verificar_vidas
 
     ; ___ VERIFICAR COLISIONES ___
@@ -339,7 +152,7 @@ bucle_juego:
     call verificar_colision_aliens_jugador
 
     ;  VERIFICAR SI NIVEL COMPLETADO
-    cmp level.cont_vivos_aliens, 0
+    cmp cont_vivos_aliens, 0
     je pasar_nivel
 
 
@@ -350,13 +163,13 @@ bucle_juego:
     call dibujar_nivel
 
     ; ___ DIBUJAR BALA DE ALIEN SI ESTÁ ACTIVA ___
-    cmp bala_alien.bala_activa, 1
+    cmp bala_alien_activa, 1
     jne salta_dibujar_bala_alien
     call dibujar_bala_alien
 salta_dibujar_bala_alien:
 
     ;___ DIBUJAR BALA DEL JUGADOR SI ESTÁ ACTIVA ___
-    cmp bala.bala_activa, 1
+    cmp bala_activa, 1
     jne salta_dibujar_bala_jugador
     call dibujar_bala
 salta_dibujar_bala_jugador:
@@ -394,12 +207,18 @@ salta_dibujar_bala_jugador:
 
 verificar_vidas:
     call control_vidas_pantalla
-    cmp player.jugador_vidas, 0
+    cmp jugador_vidas, 0
     je mostrar_game_over
     jmp reiniciar_juego
 
 pasar_nivel:
-    cmp level.nivel_actual, 10
+    mov ax, 0003h
+    int 10h
+
+    mov ax, 0013h
+    int 10h
+    
+    cmp nivel_actual, 10
     je volver_menu
     call control_niveles
     jmp bucle_juego
@@ -411,19 +230,19 @@ mostrar_game_over:
     mov ax, 0013h
     int 10h
 
-    mov ax, score.puntaje_total
-    mov score.puntaje_global, ax
+    mov ax, puntaje_total
+    mov puntaje_global, ax
     call actualizar_top_3
     call MENU_GAMEOVER          ; Mostrar menú y esperar selección
 
     ; Verificar qué opción eligió
-    cmp menu.opcion_seleccionada, 0
+    cmp opcion_seleccionada, 0
     je reiniciar_juego          ; Reintentar (volver al juego)
 
-    cmp menu.opcion_seleccionada, 1
+    cmp opcion_seleccionada, 1
     je volver_menu_sin_guardar  ; Ya se guardó al entrar al Game Over
 
-    cmp menu.opcion_seleccionada, 2
+    cmp opcion_seleccionada, 2
     je salir_juego              ; Salir
 
     jmp volver_menu_sin_guardar
@@ -443,35 +262,35 @@ reiniciar_juego:
 
 mover_izquierda:
     call limpiar_jugador
-    cmp player.jugador_x, 10
+    cmp jugador_x, 10
     jle bucle_juego
-    sub player.jugador_x, 2
+    sub jugador_x, 2
     jmp bucle_juego
 
 mover_derecha:
     call limpiar_jugador
-    mov ax, player.jugador_x
+    mov ax, jugador_x
     add ax, 15
     cmp ax, 310
     jge bucle_juego
-    add player.jugador_x, 2
+    add jugador_x, 2
     jmp bucle_juego
 
 ; ___ DISPARO ___
 
 disparar:
-    cmp bala.bala_activa, 1
+    cmp bala_activa, 1
     je bucle_juego
 
-    mov ax, player.jugador_x
+    mov ax, jugador_x
     add ax, 5
-    mov bala.bala_x, ax
+    mov bala_x, ax
 
-    mov ax, player.jugador_y
-    mov bala.bala_y, ax
-    mov bala.bala_y_anterior, ax
+    mov ax, jugador_y
+    mov bala_y, ax
+    mov bala_y_anterior, ax
 
-    mov bala.bala_activa, 1
+    mov bala_activa, 1
     jmp bucle_juego
 
 ;OPCIONES DE MENU PRINCIPAL
@@ -496,12 +315,12 @@ mostrar_ranking:
     jmp principal
 
 volver_menu:
-    mov ax, score.puntaje_total
+    mov ax, puntaje_total
     call actualizar_top_3
 
 volver_menu_sin_guardar:
-    mov score.puntaje_total,0
-    mov score.puntaje_global,0
+    mov puntaje_total,0
+    mov puntaje_global,0
     mov ax, 0003h               ; Limpiar pantalla
     int 10h
     jmp principal
@@ -519,9 +338,9 @@ principal ENDP
 
 
 control_niveles PROC
-    inc level.nivel_actual
-    sub level.delay_max_nivel, 8
-    sub level.delay_disparo, 15
+    inc nivel_actual
+    sub delay_max_nivel, 8
+    sub delay_disparo, 15
     call dibujar_nivel
     call reinicializar_juego
     ret
@@ -529,14 +348,14 @@ control_niveles ENDP
 
 
 dibujar_nivel PROC NEAR
-    mov ax, level.nivel_actual
+    mov ax, nivel_actual
     DIGITOS_PUNTAJES ax
     DIBUJAR_N_PE 146, 8, 15, 1
     DIBUJAR_I_PE 151, 8, 15, 1
     DIBUJAR_V_PE 155, 8, 15, 1
     DIBUJAR_E_PE 160, 8, 15, 1
     DIBUJAR_L 165, 8, 15, 1
-    DIBUJA_DIGITO score.digito_5, (174), (7)
+    DIBUJA_DIGITO digito_5, 174, 7
     ret
 dibujar_nivel ENDP
 
@@ -548,9 +367,9 @@ dibujar_nivel ENDP
 
 control_vidas_pantalla PROC
 
-    mov ax, player.jugador_vidas
+    mov ax, jugador_vidas
     DIGITOS_PUNTAJES ax
-    DIBUJA_DIGITO score.digito_5, 295, 9
+    DIBUJA_DIGITO digito_5, 295, 9
     DIBUJAR_CORAZON 280, 8, 4, 2
     ret
 control_vidas_pantalla ENDP
@@ -560,18 +379,18 @@ control_vidas_pantalla ENDP
 ; _______________________________
 
 actualizar_bala PROC
-    cmp bala.bala_activa, 0
+    cmp bala_activa, 0
     je salida_bala
 
-    mov ax, bala.bala_y
-    mov bala.bala_y_anterior, ax
+    mov ax, bala_y
+    mov bala_y_anterior, ax
 
-    sub bala.bala_y, 2
+    sub bala_y, 2
 
-    cmp bala.bala_y, 18 ; LIMITE SUPERIOS BALA JUGADOR
+    cmp bala_y, 18 ; LIMITE SUPERIOS BALA JUGADOR
     jge salida_bala
 
-    mov bala.bala_activa, 0
+    mov bala_activa, 0
 
 salida_bala:
     call limpiar_bala
@@ -589,12 +408,12 @@ dibujar_bala PROC
     mov al, 0Fh
     mov bh, 0
 
-    mov cx, bala.bala_x
-    mov dx, bala.bala_y
+    mov cx, bala_x
+    mov dx, bala_y
     int 10h
 
-    mov cx, bala.bala_x
-    mov dx, bala.bala_y
+    mov cx, bala_x
+    mov dx, bala_y
     add dx, 1
     int 10h
 
@@ -613,12 +432,12 @@ limpiar_bala PROC
     mov al, 00h
     mov bh, 0
 
-    mov cx, bala.bala_x
-    mov dx, bala.bala_y_anterior
+    mov cx, bala_x
+    mov dx, bala_y_anterior
     int 10h
 
-    mov cx, bala.bala_x
-    mov dx, bala.bala_y_anterior
+    mov cx, bala_x
+    mov dx, bala_y_anterior
     add dx, 1
     int 10h
 
@@ -634,18 +453,18 @@ limpiar_bala ENDP
 ; ________________________________
 
 actualizar_bala_alien PROC
-    cmp bala_alien.bala_activa, 0
+    cmp bala_alien_activa, 0
     je salida_bala_alien
 
-    mov ax, bala_alien.bala_y
-    mov bala_alien.bala_y_anterior, ax
+    mov ax, bala_alien_y
+    mov bala_alien_y_anterior, ax
 
-    add bala_alien.bala_y, 1          ; Los aliens disparan hacia abajo
+    add bala_alien_y, 1          ; Los aliens disparan hacia abajo
 
-    cmp bala_alien.bala_y, 200        ; Si llega al fondo
+    cmp bala_alien_y, 200        ; Si llega al fondo
     jl salida_bala_alien
 
-    mov bala_alien.bala_activa, 0
+    mov bala_alien_activa, 0
 
 salida_bala_alien:
     call limpiar_bala_alien
@@ -663,12 +482,12 @@ dibujar_bala_alien PROC
     mov al, 0Ch              ; Color rojo para disparos aliens
     mov bh, 0
 
-    mov cx, bala_alien.bala_x
-    mov dx, bala_alien.bala_y
+    mov cx, bala_alien_x
+    mov dx, bala_alien_y
     int 10h
 
-    mov cx, bala_alien.bala_x
-    mov dx, bala_alien.bala_y
+    mov cx, bala_alien_x
+    mov dx, bala_alien_y
     add dx, 1
     int 10h
 
@@ -687,12 +506,12 @@ limpiar_bala_alien PROC
     mov al, 00h
     mov bh, 0
 
-    mov cx, bala_alien.bala_x
-    mov dx, bala_alien.bala_y_anterior
+    mov cx, bala_alien_x
+    mov dx, bala_alien_y_anterior
     int 10h
 
-    mov cx, bala_alien.bala_x
-    mov dx, bala_alien.bala_y_anterior
+    mov cx, bala_alien_x
+    mov dx, bala_alien_y_anterior
     add dx, 1
     int 10h
 
@@ -712,17 +531,17 @@ generar_disparo_alien PROC
     push dx
 
     ; Verificar si ya hay una bala activa
-    cmp bala_alien.bala_activa, 1
+    cmp bala_alien_activa, 1
     je fin_generar_disparo
 
     ; Incrementar contador de disparo
-    inc level.contador_disparo
-    mov ax, level.contador_disparo
-    cmp ax, level.delay_disparo
+    inc contador_disparo
+    mov ax, contador_disparo
+    cmp ax, delay_disparo
     jl fin_generar_disparo
 
     ; Reiniciar contador
-    mov level.contador_disparo, 0
+    mov contador_disparo, 0
 
     ; Generar número aleatorio (0-35 para 36 aliens)
     call obtener_random
@@ -757,12 +576,12 @@ obtener_random PROC
 
     ; Combinar con la semilla anterior
     mov ax, dx
-    add ax, level.semilla_random
+    add ax, semilla_random
     mov bx, 25173        ; Constante prima
     mul bx
     add ax, 13849        ; Otra constante
 
-    mov level.semilla_random, ax
+    mov semilla_random, ax
 
     pop dx
     pop cx
@@ -785,18 +604,18 @@ seleccionar_alien_disparador PROC
     jg fin_seleccionar_alien
 
     mov si, bx
-    shl si, 1
+    add si, si
     cmp alien_vivo[si], 1
     jne fin_seleccionar_alien
 
     mov ax, alien_x[si]
     add ax, 5
-    mov bala_alien.bala_x, ax
+    mov bala_alien_x, ax
     mov ax, alien_y[si]
     add ax, 8
-    mov bala_alien.bala_y, ax
-    mov bala_alien.bala_y_anterior, ax
-    mov bala_alien.bala_activa, 1
+    mov bala_alien_y, ax
+    mov bala_alien_y_anterior, ax
+    mov bala_alien_activa, 1
 
 fin_seleccionar_alien:
     pop si
@@ -814,36 +633,36 @@ verificar_colision_jugador PROC
     push ax
     push bx
 
-    cmp bala_alien.bala_activa, 0
+    cmp bala_alien_activa, 0
     je no_colision_jugador
 
     ; Verificar X
-    mov ax, bala_alien.bala_x
-    mov bx, player.jugador_x
+    mov ax, bala_alien_x
+    mov bx, jugador_x
     cmp ax, bx
     jl no_colision_jugador
 
-    mov ax, bala_alien.bala_x
-    mov bx, player.jugador_x
+    mov ax, bala_alien_x
+    mov bx, jugador_x
     add bx, 15
     cmp ax, bx
     jg no_colision_jugador
 
     ; Verificar Y
-    mov ax, bala_alien.bala_y
-    mov bx, player.jugador_y
+    mov ax, bala_alien_y
+    mov bx, jugador_y
     cmp ax, bx
     jl no_colision_jugador
 
-    mov ax, bala_alien.bala_y
-    mov bx, player.jugador_y
+    mov ax, bala_alien_y
+    mov bx, jugador_y
     add bx, 18
     cmp ax, bx
     jg no_colision_jugador
 
-    mov player.jugador_vivo, 0
-    dec player.jugador_vidas
-    mov bala_alien.bala_activa, 0
+    mov jugador_vivo, 0
+    dec jugador_vidas
+    mov bala_alien_activa, 0
     call control_vidas_pantalla
     jmp no_colision_jugador
 
@@ -867,12 +686,12 @@ reinicializar_juego PROC
     push bp
     push di
 
-    mov player.jugador_x, 150
-    mov player.jugador_y, 170
-    mov player.jugador_vivo, 1
+    mov jugador_x, 150
+    mov jugador_y, 170
+    mov jugador_vivo, 1
 
-    mov bala.bala_activa, 0
-    mov bala_alien.bala_activa, 0
+    mov bala_activa, 0
+    mov bala_alien_activa, 0
 
     mov bp, 0
 reiniciar_alien_loop:
@@ -880,7 +699,7 @@ reiniciar_alien_loop:
     jge reiniciar_alien_done
 
     mov di, bp
-    shl di, 1
+    add di, di
 
     mov ax, bp
     mov dx, 0
@@ -907,14 +726,14 @@ reiniciar_alien_loop:
     jmp reiniciar_alien_loop
 
 reiniciar_alien_done:
-    mov level.cont_vivos_aliens, 36
-    mov level.contador_delay_global, 0
-    mov level.contador_disparo, 0
-    mov level.direccion_fila, 1
-    mov barricades.barricadas_dibu, 0
+    mov cont_vivos_aliens, 36
+    mov contador_delay_global, 0
+    mov contador_disparo, 0
+    mov direccion_fila, 1
+    mov barricadas_dibu, 0
 
-    mov ax, level.delay_max_nivel
-    mov level.delay_max, ax
+    mov ax, delay_max_nivel
+    mov delay_max, ax
     xor ax, ax
     call control_vidas_pantalla
 
@@ -929,9 +748,9 @@ reinicializar_juego ENDP
 
 
 control_puntaje PROC
-    mov ax, score.puntaje_total
+    mov ax, puntaje_total
     DIGITOS_PUNTAJES ax
-    DIBUJAR_PUNTAJE score.digito_1, score.digito_2, score.digito_3, score.digito_4, score.digito_5, 20, 9
+    DIBUJAR_PUNTAJE digito_1, digito_2, digito_3, digito_4, digito_5, 20, 9
     ret
 control_puntaje ENDP
 
@@ -954,4 +773,4 @@ esperar ENDP
 
 
 
-END principal
+END

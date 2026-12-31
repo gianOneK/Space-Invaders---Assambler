@@ -177,7 +177,7 @@ nave3_izq:
     jmp leer_opcion
 
 nave_seleccionada:
-    mov design.opcion_nave, dx
+    mov opcion_nave, dx
 
     ; Borrar bordes de naves
     mov [y1], 45
@@ -946,27 +946,27 @@ color_seleccionado:
     cmp dl, 20
     je color_20
 
-    mov design.color_nave, dl
+    mov color_nave, dl
     jmp fin_menu
 
 color_16:
-    mov design.color_nave, 160
+    mov color_nave, 160
     jmp fin_menu
 
 color_17:
-    mov design.color_nave, 32
+    mov color_nave, 32
     jmp fin_menu
 
 color_18:
-    mov design.color_nave, 64
+    mov color_nave, 64
     jmp fin_menu
 
 color_19:
-    mov design.color_nave, 128
+    mov color_nave, 128
     jmp fin_menu
 
 color_20:
-    mov design.color_nave, 200
+    mov color_nave, 200
     jmp fin_menu
 
 volver_naves:
@@ -978,7 +978,7 @@ volver_naves:
     mov [col], 0
     call Dibujar_borde_proc
 
-    mov dx, design.opcion_nave
+    mov dx, opcion_nave
 
     cmp dx, 1
     je nav1_back
@@ -3055,25 +3055,25 @@ ENDM
 ; ________________________________________
 
 dibujar_jugador PROC
-cmp design.opcion_nave, 1
+cmp opcion_nave, 1
 je dibujar_nave1
-cmp design.opcion_nave, 2
+cmp opcion_nave, 2
 je dibujar_nave2
-cmp design.opcion_nave, 3
+cmp opcion_nave, 3
 je dibujar_nave3
 jmp dibuja_jug_done
 
 dibujar_nave1:
 
-    DIBUJAR_NAV_1 player.jugador_x, player.jugador_y, design.color_nave, 1
+    DIBUJAR_NAV_1 jugador_x, jugador_y, color_nave, 1
     jmp dibuja_jug_done
 
 dibujar_nave2:
-    DIBUJAR_NAV_2 player.jugador_x, player.jugador_y, design.color_nave, 1
+    DIBUJAR_NAV_2 jugador_x, jugador_y, color_nave, 1
     jmp dibuja_jug_done
 
 dibujar_nave3:
-    DIBUJAR_NAV_3 player.jugador_x, player.jugador_y, design.color_nave, 1
+    DIBUJAR_NAV_3 jugador_x, jugador_y, color_nave, 1
     jmp dibuja_jug_done
 dibuja_jug_done:
 
@@ -3091,18 +3091,18 @@ limpiar_jugador PROC
     mov al, 00h
     mov bh, 0
 
-    mov cx, player.jugador_x
-    mov dx, player.jugador_y
+    mov cx, jugador_x
+    mov dx, jugador_y
     mov si, 0
 
 limpia_jug_y:
-    cmp si, player.jugador_size
+    cmp si, jugador_size
     jge limpia_jug_done
 
     mov di, 0
 
 limpia_jug_x:
-    cmp di, player.jugador_size
+    cmp di, jugador_size
     jge limpia_jug_siguiente_y
 
     int 10h
@@ -3111,7 +3111,7 @@ limpia_jug_x:
     jmp limpia_jug_x
 
 limpia_jug_siguiente_y:
-    mov cx, player.jugador_x
+    mov cx, jugador_x
     inc dx
     inc si
     jmp limpia_jug_y
@@ -3320,12 +3320,12 @@ Dibujar_frase_colores ENDP
 
 Dibujar_Titulo_Diseno PROC NEAR
 
-    DIBUJAR_D_PE (130), 12, 15, 2
-    DIBUJAR_I_PE (140), 12, 15,2
-    DIBUJAR_S_PE (150), 12, 15, 2
-    DIBUJAR_E_PE (160), 12, 15, 2
-    DIBUJAR_N_TILDE_PE (170), 12, 15,2
-    DIBUJAR_O_PE (180), 12, 15,2
+    DIBUJAR_D_PE 130, 12, 15, 2
+    DIBUJAR_I_PE 140, 12, 15,2
+    DIBUJAR_S_PE 150, 12, 15, 2
+    DIBUJAR_E_PE 160, 12, 15, 2
+    DIBUJAR_N_TILDE_PE 170, 12, 15,2
+    DIBUJAR_O_PE 180, 12, 15,2
     ret
 Dibujar_Titulo_Diseno ENDP
 

@@ -360,7 +360,7 @@ dibujar_alien_loop:
     jge dibujar_alien_done
 
     mov bx, si
-    shl bx, 1
+    add bx, bx
     cmp alien_vivo[bx], 1
     jne dibujar_alien_next
 
@@ -429,19 +429,19 @@ actualizar_todos_aliens PROC
     push di
     push si
 
-    inc level.contador_delay_global
-    mov ax, level.contador_delay_global
-    cmp ax, level.delay_max
+    inc contador_delay_global
+    mov ax, contador_delay_global
+    cmp ax, delay_max
     jl actualizar_alien_done
 
-    mov level.contador_delay_global, 0
+    mov contador_delay_global, 0
 
     mov bp, 0
 limpiar_alien_loop:
     cmp bp, 36
     jge limpiar_alien_done
     mov bx, bp
-    shl bx, 1
+    add bx, bx
     mov di, alien_x[bx]
     mov si, alien_y[bx]
     call limpiar_alien_generico
@@ -450,7 +450,7 @@ limpiar_alien_loop:
 
 limpiar_alien_done:
     mov bp, 0
-    mov ax, level.direccion_fila
+    mov ax, direccion_fila
     cmp ax, 1
     je mover_alien_derecha
 
@@ -458,7 +458,7 @@ mover_alien_izquierda:
     cmp bp, 36
     jge verificar_alien_paredes
     mov bx, bp
-    shl bx, 1
+    add bx, bx
     sub alien_x[bx], 5
     inc bp
     jmp mover_alien_izquierda
@@ -467,7 +467,7 @@ mover_alien_derecha:
     cmp bp, 36
     jge verificar_alien_paredes
     mov bx, bp
-    shl bx, 1
+    add bx, bx
     add alien_x[bx], 5
     inc bp
     jmp mover_alien_derecha
@@ -478,7 +478,7 @@ verificar_alien_loop:
     cmp bp, 36
     jge actualizar_alien_done
     mov bx, bp
-    shl bx, 1
+    add bx, bx
     cmp alien_vivo[bx], 0
     je verificar_alien_next
     cmp alien_x[bx], 290
@@ -491,11 +491,11 @@ verificar_alien_next:
     jmp verificar_alien_loop
 
 cambiar_direccion_izquierda:
-    mov level.direccion_fila, -1
+    mov direccion_fila, -1
     jmp bajar_alien_filas
 
 cambiar_direccion_derecha:
-    mov level.direccion_fila, 1
+    mov direccion_fila, 1
 
 bajar_alien_filas:
     mov bp, 0
@@ -503,7 +503,7 @@ bajar_limpiar_loop:
     cmp bp, 36
     jge bajar_limpiar_done
     mov bx, bp
-    shl bx, 1
+    add bx, bx
     mov di, alien_x[bx]
     mov si, alien_y[bx]
     call limpiar_alien_generico
@@ -516,7 +516,7 @@ bajar_y_loop:
     cmp bp, 36
     jge actualizar_alien_done
     mov bx, bp
-    shl bx, 1
+    add bx, bx
     add alien_y[bx], 10
     inc bp
     jmp bajar_y_loop

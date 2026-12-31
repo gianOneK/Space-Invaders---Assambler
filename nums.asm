@@ -17,7 +17,7 @@ DIGITOS_PUNTAJES MACRO puntaje_total
     xor dx, dx
     mov bx, 10
     div bx           ; AX = valor/10, DX = residuo
-    mov score.digito_5, dl
+    mov digito_5, dl
     mov cx, ax       ; CX = valor sin la última cifra
 
     ; ---- Dígito 4 (decenas) ----
@@ -25,7 +25,7 @@ DIGITOS_PUNTAJES MACRO puntaje_total
     mov ax, cx
     mov bx, 10
     div bx
-    mov score.digito_4, dl
+    mov digito_4, dl
     mov cx, ax
 
     ; ---- Dígito 3 (centenas) ----
@@ -33,7 +33,7 @@ DIGITOS_PUNTAJES MACRO puntaje_total
     mov ax, cx
     mov bx, 10
     div bx
-    mov score.digito_3, dl
+    mov digito_3, dl
     mov cx, ax
 
     ; ---- Dígito 2 (miles) ----
@@ -41,11 +41,11 @@ DIGITOS_PUNTAJES MACRO puntaje_total
     mov ax, cx
     mov bx, 10
     div bx
-    mov score.digito_2, dl
+    mov digito_2, dl
     mov cx, ax
 
     ; ---- Dígito 1 (decenas de mil) ----
-    mov score.digito_1, cl   ; Lo que queda es un solo dígito
+    mov digito_1, cl   ; Lo que queda es un solo dígito
 
     pop dx
     pop cx
@@ -57,29 +57,29 @@ ENDM
 LETRERO_punta MACRO  coor_x, coor_y
 
     DIBUJAR_P_PE coor_x, coor_y, 4, 6
-    DIBUJAR_U_PE (coor_x+30), coor_y, 4, 6
-    DIBUJAR_N_PE (coor_x+60), coor_y, 4, 6
-    DIBUJAR_T_PE (coor_x+95), coor_y, 4, 6
-    DIBUJAR_A_PE (coor_x+120), coor_y, 4, 6
-    DIBUJAR_J_PE (coor_x+150), coor_y, 4, 6
-    DIBUJAR_E_PE (coor_x+180), coor_y, 4, 6
+    DIBUJAR_U_PE coor_x+30, coor_y, 4, 6
+    DIBUJAR_N_PE coor_x+60, coor_y, 4, 6
+    DIBUJAR_T_PE coor_x+95, coor_y, 4, 6
+    DIBUJAR_A_PE coor_x+120, coor_y, 4, 6
+    DIBUJAR_J_PE coor_x+150, coor_y, 4, 6
+    DIBUJAR_E_PE coor_x+180, coor_y, 4, 6
 
  ENDM
 
 DIBUJAR_PUNTAJE MACRO digito_1, digito_2, digito_3, digito_4, digito_5, coor_x, coor_y
 
-   DIBUJA_DIGITO digito_1, (coor_x+40), (coor_y-1)
-   DIBUJA_DIGITO digito_2, (coor_x+45), (coor_y-1)
-   DIBUJA_DIGITO digito_3, (coor_x+50), (coor_y-1)
-   DIBUJA_DIGITO digito_4, (coor_x+55), (coor_y-1)
-   DIBUJA_DIGITO digito_5, (coor_x+60), (coor_y-1)
+   DIBUJA_DIGITO digito_1, coor_x+40, coor_y-1
+   DIBUJA_DIGITO digito_2, coor_x+45, coor_y-1
+   DIBUJA_DIGITO digito_3, coor_x+50, coor_y-1
+   DIBUJA_DIGITO digito_4, coor_x+55, coor_y-1
+   DIBUJA_DIGITO digito_5, coor_x+60, coor_y-1
    DIBUJAR_P_PE coor_x, coor_y, 15, 1
-   DIBUJAR_U_PE (coor_x+5), coor_y, 15, 1
-    DIBUJAR_N_PE (coor_x+10), coor_y, 15, 1
-    DIBUJAR_T_PE (coor_x+15), coor_y, 15, 1
-    DIBUJAR_A_PE (coor_x+20), coor_y, 15, 1
-    DIBUJAR_J_PE (coor_x+25), coor_y, 15, 1
-    DIBUJAR_E_PE (coor_x+30), coor_y, 15, 1
+   DIBUJAR_U_PE coor_x+5, coor_y, 15, 1
+    DIBUJAR_N_PE coor_x+10, coor_y, 15, 1
+    DIBUJAR_T_PE coor_x+15, coor_y, 15, 1
+    DIBUJAR_A_PE coor_x+20, coor_y, 15, 1
+    DIBUJAR_J_PE coor_x+25, coor_y, 15, 1
+    DIBUJAR_E_PE coor_x+30, coor_y, 15, 1
 
 
     ; Dos puntos ":" (punto superior)
